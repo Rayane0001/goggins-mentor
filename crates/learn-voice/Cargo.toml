@@ -1,0 +1,19 @@
+[package]
+name = "learn-voice"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[dependencies]
+cpal = "0.15"
+ort = { version = "=2.0.0-rc.12", default-features = false }
+reqwest = { version = "0.13", features = ["stream"] }
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2.0"
+tokio = { version = "1", features = ["rt"] }
+transcribe-rs = { version = "0.3", features = ["onnx"] }
+
+[dev-dependencies]
+tempfile = "3.27"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

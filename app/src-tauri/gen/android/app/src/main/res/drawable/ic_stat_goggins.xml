@@ -1,0 +1,6 @@
+<!-- The eyes: Android draws a status bar icon as a one-colour silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="168" android:viewportHeight="168">
+  <group android:translateX="14" android:translateY="61">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M0,0L64,26V46H14L0,32ZM140,0L76,26V46H126L140,32Z"/>
+  </group>
+</vector>

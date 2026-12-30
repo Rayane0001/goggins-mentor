@@ -1,0 +1,95 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+env:
+  TAURI_CLI: 2.12.6
+jobs:
+  version:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for v in "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" \
+                   "$(sed -n 's/^version = "\(.*\)"/\1/p' app/src-tauri/Cargo.toml | head -1)" \
+                   "$(jq -r .version app/src-tauri/tauri.conf.json)"; do
+            [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "version $v does not match $GITHUB_REF_NAME"; exit 1; }
+          done
+
+  test:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  linux:
+    needs: test
+    # The oldest supported runner: the binaries need its glibc or newer.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libasound2-dev \
+            patchelf file xdg-utils gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio
+      - run: |
+          cargo build --release --locked
+          dir=goggins-daemon-linux-x86_64
+          mkdir -p out "$dir"
+          cp target/release/goggins packaging/* LICENSE "$dir"
+          tar -czf "out/$dir.tar.gz" "$dir"
+      - run: |
+          cargo install tauri-cli --version "$TAURI_CLI" --locked
+          app/build-appimage.sh
+          cp app/src-tauri/target/release/bundle/appimage/*.AppImage out/goggins-x86_64.AppImage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: out/
+          if-no-files-found: error
+
+  android:
+    needs: test
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          : "${KEYSTORE:?secret ANDROID_KEYSTORE is missing, see docs/release.md}" "${PASSWORD:?secret ANDROID_KEYSTORE_PASSWORD is missing}"
+          base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/goggins.jks"
+          printf 'storeFile=%s\npassword=%s\nkeyAlias=upload\n' "$RUNNER_TEMP/goggins.jks" "$PASSWORD" > app/src-tauri/gen/android/keystore.properties
+      - run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi
+          cargo install tauri-cli --version "$TAURI_CLI" --locked
+          echo "NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+      - working-directory: app/src-tauri
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cargo tauri android build --apk --target aarch64 --target armv7
+          cp gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk "$GITHUB_WORKSPACE/out/goggins-android.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: out/
+          if-no-files-found: error
+
+  publish:
+    needs: [linux, android]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          sha256sum -- * > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes -- *

@@ -1,0 +1,25 @@
+# La mémoire personnelle ne doit jamais entrer dans ce dépôt.
+/memoire/
+*.sqlite
+*.sqlite-*
+prive.txt
+
+# Rust
+/target/
+**/target/
+
+# Interface
+node_modules/
+dist/
+app/src-tauri/gen/schemas/
+
+# Réglages locaux des outils
+.claude/settings.local.json
+.claude/.headroom_*
+
+# Divers
+.env
+.env.*
+*.log
+.DS_Store
+crates/wake/Cargo.lock

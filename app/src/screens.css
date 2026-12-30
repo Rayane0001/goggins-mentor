@@ -1,0 +1,406 @@
+/* Today, the show, the tab bar and the call. Layout only, as style.css. */
+
+.view-head {
+  container-type: inline-size;
+}
+
+.view-head .paint {
+  font-size: clamp(3rem, 16.5cqw, 5rem);
+}
+
+.view-head .paint--small {
+  font-size: clamp(2.25rem, 11.5cqw, 4rem);
+}
+
+.view-head .paint--word {
+  font-size: clamp(2.5rem, 13.5cqw, 4.5rem);
+}
+
+/* ── Today ── */
+/* While something is owed the head of Today is yellow; paying the last debt turns it off. */
+#view-today .view-head {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-6)) 0;
+  padding: var(--space-5) var(--space-6) var(--space-4);
+}
+
+#view-today .view-head,
+.topbar {
+  transition: background-color var(--dur-stroke) var(--ease-out);
+}
+
+body:not([data-unpaired]) #view-today[data-owed] .view-head,
+body:not([data-unpaired]) .pane:has(#view-today[data-owed]:not([hidden])) .topbar {
+  background: var(--fill-attention);
+  color: var(--on-attention);
+  --focus-ring: var(--on-attention);
+}
+
+body:not([data-unpaired]) .pane:has(#view-today[data-owed]:not([hidden])) .topbar :is(.mark, .topbar-title),
+body:not([data-unpaired]) #view-today[data-owed] #today-refresh {
+  color: inherit;
+  border-color: currentColor;
+}
+
+@media (max-width: 720px) {
+  #view-today .view-head {
+    margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+}
+
+.today {
+  display: grid;
+  grid-template-columns: minmax(0, 42rem) minmax(16rem, 20rem);
+  align-content: start;
+  gap: var(--space-7);
+}
+
+.today-rail {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+@media (max-width: 1100px) {
+  .today {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.owed-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.owed-note {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.road > [data-state='owed'] .owed-note {
+  color: var(--ink-attention);
+  font-weight: var(--weight-medium);
+}
+
+.road > [data-state='done'] .owed-text {
+  color: var(--ink-muted);
+  font-weight: var(--weight-regular);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px 0 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.tick::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line-strong);
+  border-radius: 5px;
+}
+
+.tick:disabled {
+  cursor: progress;
+}
+
+.tick[aria-pressed='true']::before {
+  background: var(--ink-human);
+  border-color: var(--ink-human);
+}
+
+.tick[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 13px;
+  margin-top: -4px;
+  border: solid var(--on-human);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+  .tick:not(:disabled):hover::before {
+    border-color: var(--ink-human);
+  }
+}
+
+#today-file {
+  justify-self: start;
+  margin-left: calc(var(--road-w) + var(--space-1));
+}
+
+.capture-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.capture-form > :is(.capture-actions, .m-hint) {
+  grid-column: 1 / -1;
+}
+
+/* ── Morning show ── */
+.play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  color: var(--on-human);
+  background: var(--ink-human);
+  border: 0;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}
+
+.play .icon {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+
+.show-track {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: var(--space-1);
+  font: 600 var(--text-xl) / 1.2 var(--font-mono);
+}
+
+.show-track input {
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+}
+
+/* The brief runs beside the road: what has been heard is solid. */
+.show-brief {
+  --heard: 0%;
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) calc(var(--road-w) + var(--space-4));
+}
+
+.show-brief::before,
+.show-brief::after {
+  content: '';
+  position: absolute;
+}
+
+.show-brief::before {
+  inset: 0 auto 0 0;
+  width: var(--road-w);
+  background: var(--road);
+  border-radius: var(--radius-control);
+}
+
+.show-brief::after {
+  inset: var(--space-2) auto var(--space-2) calc((var(--road-w) - var(--margin-rule)) / 2);
+  width: var(--margin-rule);
+  background: linear-gradient(var(--road-paint) var(--heard), var(--road-plain) var(--heard));
+}
+
+/* ── Tab bar, on a phone ── */
+.tabs {
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom, 0px));
+  background: var(--sheet);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 0;
+  font: var(--weight-medium) 0.75rem / 1 var(--font-sans);
+  color: var(--ink-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.tab:is([aria-current], [data-here]) {
+  color: var(--ink-brand);
+  font-weight: var(--weight-bold);
+}
+
+.tab-badge {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 10px);
+  width: 10px;
+  height: 10px;
+  background: var(--fill-attention);
+  border: 2px solid var(--sheet);
+  border-radius: var(--radius-round);
+  box-sizing: content-box;
+}
+
+/* The keyboard is open, or the phone is on its side: the tab bar gives its room back. */
+@media (max-height: 500px) {
+  .tabs {
+    display: none !important;
+  }
+}
+
+/* ── Incoming call: the only screen that turns yellow ── */
+.call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  justify-items: center;
+  overflow-y: auto;
+  padding: calc(var(--space-6) + env(safe-area-inset-top, 0px)) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  background: var(--fill-attention);
+  color: var(--on-attention);
+  --focus-ring: var(--on-attention);
+}
+
+.call-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, 100%);
+  max-height: 46rem;
+}
+
+.call-mark {
+  width: 100%;
+  margin-block: var(--space-5) var(--space-6);
+}
+
+.call-paint {
+  font-size: 23cqw;
+}
+
+#call-body {
+  margin-top: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.call-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.call-actions .m-btn {
+  min-height: 60px;
+  font-size: var(--text-md);
+  color: var(--on-attention);
+  border-color: var(--on-attention);
+}
+
+.call-actions .m-btn--primary {
+  background: var(--on-attention);
+  color: var(--fill-attention);
+}
+
+@media (max-height: 600px) {
+  .call-mark {
+    width: 40%;
+    margin-block: 0 var(--space-4);
+  }
+}
+
+/* On a phone the microphone keeps its icon alone, so the composer stays on one row. */
+@media (max-width: 720px) {
+  #mic-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #mic-btn {
+    width: var(--control-h);
+    padding-inline: 0;
+  }
+
+  #mic-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #mic-btn[aria-pressed='true'] {
+    background: var(--ink-human);
+    color: var(--on-human);
+  }
+}
+
+/* ── Schedules ── */
+.schedules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schedule {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+.schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.schedule-head .sw {
+  flex: none;
+}
+
+.schedule-ask {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.schedule-tools,
+.schedule-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.schedule-when > .m-field {
+  flex: 1 1 10rem;
+}
+
+.schedule .m-error:empty {
+  display: none;
+}

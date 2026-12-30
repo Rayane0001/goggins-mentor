@@ -1,0 +1,21 @@
+[package]
+name = "wake"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Offline \"hey goggins\" keyword spotting, vendored from freefall (MIT, Ivan Malison)."
+publish = false
+
+[dependencies]
+anyhow = "1"
+bzip2-rs = "0.1"
+reqwest = "0.13"
+rustfft = "6.4"
+sha2 = "0.10"
+tar = "0.4"
+tempfile = "3"
+tokio = { version = "1", features = ["rt"] }
+tract-onnx = "0.22"
+
+[dev-dependencies]
+hound = "3"

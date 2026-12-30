@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  daemon:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap espeak-ng ffmpeg gnome-keyring jq libasound2-dev unzip xdg-dbus-proxy
+          # Ubuntu forbids the user namespaces bwrap needs, and the sandbox tests need a user session.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo loginctl enable-linger "$USER"
+          # What a computer signed in to agy has, and the sandbox tests look for.
+          mkdir -p ~/.gemini/antigravity-cli && echo '{}' > ~/.gemini/antigravity-cli/settings.json
+          echo "XDG_RUNTIME_DIR=/run/user/$(id -u)" >> "$GITHUB_ENV"
+          echo "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus" >> "$GITHUB_ENV"
+      - run: cargo test --locked --no-fail-fast
+      - run: |
+          npm install --no-save --prefix "$RUNNER_TEMP" playwright-core
+          node "$RUNNER_TEMP/node_modules/playwright-core/cli.js" install --with-deps chromium
+      - run: |
+          failed=
+          for s in ui chat voice speak phase5 agent devices; do node "app/tests/$s.mjs" || failed="$failed $s"; done
+          [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }
+        env:
+          PLAYWRIGHT_CORE: ${{ runner.temp }}/node_modules/playwright-core

@@ -1,0 +1,239 @@
+/* The chats in the sidebar, and the palette. Layout only, as style.css. */
+
+/* ── The chats, in the sidebar ── */
+.chats-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 9rem;
+}
+
+.chats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--space-3);
+}
+
+.chats-head h2 {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--ink-muted);
+}
+
+.new-chat .icon {
+  width: 18px;
+  height: 18px;
+}
+
+#chats-search {
+  flex: none;
+  min-height: var(--control-h-small);
+  background: var(--desk);
+  border-color: var(--line);
+}
+
+#chats-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chats-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chats-group {
+  margin: var(--space-3) var(--space-3) var(--space-1);
+}
+
+.chats-group:first-child {
+  margin-top: 0;
+}
+
+.chat-row,
+.chat-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chat-row {
+  border-radius: var(--radius-control);
+}
+
+.chat-pick {
+  position: relative;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  height: auto;
+  min-height: var(--control-h-small);
+  padding-inline: var(--space-3);
+  font-weight: var(--weight-regular);
+}
+
+.chat-row:has([aria-current]) {
+  background: var(--wash-press);
+}
+
+.chat-pick[aria-current],
+.chat-pick[data-state='unread'] {
+  font-weight: var(--weight-medium);
+}
+
+/* The same line as the road: dashed while it works, solid once an answer waits to be read. */
+.chat-pick[data-state]::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto 6px 0;
+  width: 4px;
+  background: var(--ink-human);
+}
+
+.chat-pick[data-state='working']::before {
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.chat-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.chat-pick .chat-title {
+  max-width: 100%;
+  line-height: var(--leading-ui);
+}
+
+@media (hover: hover) {
+  .chat-row:not(:hover, :focus-within, :has([aria-expanded='true'])) > [data-action='more'] {
+    opacity: 0;
+  }
+}
+
+.chat-tools {
+  flex-basis: 100%;
+}
+
+.chat-snippet {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.chat-none {
+  padding: var(--space-2) var(--space-3);
+}
+
+@media (max-width: 720px) {
+  /* The drawer scrolls as one: a list scrolling inside it would trap the finger. */
+  .chats-panel {
+    flex: none;
+  }
+
+  #chats-list {
+    overflow: visible;
+  }
+}
+
+/* ── The palette ── */
+.palette {
+  width: min(38rem, 100vw - 2 * var(--space-4));
+  max-width: none;
+  margin: 12svh auto 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.palette::backdrop {
+  background: var(--scrim);
+}
+
+.palette-box {
+  display: flex;
+  flex-direction: column;
+  max-height: 70svh;
+  overflow: hidden;
+}
+
+.palette-field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+.palette-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: var(--optical) 0 0;
+  font: inherit;
+  font-size: var(--text-lg);
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.palette-list {
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.palette-group > .m-caption {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+}
+
+.palette-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-h);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.palette-row[aria-selected='true'] {
+  background: var(--wash-press);
+}
+
+.palette-row .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.palette-text {
+  display: grid;
+  min-width: 0;
+}
+
+.palette-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .palette-row:hover {
+    background: var(--wash-hover);
+  }
+}

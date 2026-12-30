@@ -1,0 +1,425 @@
+/* Memory, Activity, Agents and Connection, then the rules every screen shares last. Layout only, as style.css. */
+
+.memory {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 4) minmax(0, 1fr);
+  gap: var(--space-6);
+  flex: 1;
+  min-height: 0;
+}
+
+.memory-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.memory-side > .m-input {
+  flex: none;
+}
+
+.memory-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.found {
+  display: grid;
+  flex: none;
+  gap: 2px;
+  padding: var(--space-3) var(--space-2);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: var(--hairline) solid var(--line);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.found-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@media (hover: hover) {
+  .found:hover {
+    background: var(--wash-hover);
+  }
+}
+
+.memory-list h3 {
+  margin: var(--space-5) var(--space-2) var(--space-1);
+  font-weight: var(--weight-medium);
+}
+
+.file-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 46px;
+  padding: calc(var(--space-2) + var(--optical)) var(--space-2) var(--space-2);
+  font: var(--weight-medium) var(--text-md) / var(--leading-ui) var(--font-sans);
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: var(--hairline) solid var(--line);
+  cursor: pointer;
+}
+
+.file-btn .m-hint {
+  flex: none;
+}
+
+.file-btn[aria-current] .m-hint {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .file-btn:not([aria-current]):hover {
+    background: var(--wash-hover);
+  }
+}
+
+.memory-file {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.log {
+  max-width: var(--measure);
+}
+
+/* Activity, on Today and on its own screen. */
+:is(.log, #today-activity) h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+:is(.log, #today-activity) h3:first-child {
+  margin-top: 0;
+}
+
+.act {
+  font-weight: var(--weight-medium);
+}
+
+.act,
+.road .m-hint {
+  overflow-wrap: anywhere;
+}
+
+[data-undone] .act {
+  color: var(--ink-muted);
+  font-weight: var(--weight-regular);
+  text-decoration: line-through;
+}
+
+.road .m-error {
+  grid-column: 1 / -1;
+}
+
+.memory-back {
+  display: none;
+  justify-self: start;
+}
+
+.settings {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+/* Settings is one list of rows: what it is on the left, its switch or value on the right. */
+.settings-page {
+  max-width: var(--measure);
+}
+
+/* Room for the focus ring of full-width fields, which the scroller would cut. */
+.settings-page,
+#agents-form {
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+}
+
+.set,
+#appearance > .m-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 60px;
+  padding: var(--space-3) 0;
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+.set-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.set-text > b,
+#appearance > .m-field > label {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+
+.set > :is(.sw, .m-btn, .icon) {
+  flex: none;
+}
+
+:is(.set, #appearance > .m-field) > select {
+  flex: none;
+  width: auto;
+  max-width: 60%;
+  field-sizing: content;
+}
+
+.settings-page .settings {
+  padding: var(--space-4) 0 var(--space-5);
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+/* What opens in place: a chevron that turns down. */
+summary:has(> .icon) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary > .icon {
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+[open] > summary > .icon {
+  transform: rotate(90deg);
+}
+
+.settings > .m-error {
+  font-size: var(--text-xs);
+  color: var(--ink-correction);
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.roles {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.role {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.role > .m-btn {
+  justify-self: start;
+  margin-left: calc(var(--road-w) + var(--space-4));
+}
+
+.road > li > details {
+  grid-column: 1 / -1;
+}
+
+.engine-fields {
+  margin-block: var(--space-3);
+}
+
+.engine-fields,
+.engine-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.engine-fields > .m-field {
+  flex: 1 1 10rem;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .tabs {
+    display: grid;
+  }
+
+  .topbar {
+    display: flex;
+  }
+
+  /* The topbar already names the view: keep only its actions. */
+  .view-head h1:not(.paint) {
+    display: none;
+  }
+
+  .view-head:not(:has(.paint)) {
+    justify-content: flex-end;
+  }
+
+  /* A painted head already names the view; a file being read takes its room. */
+  .pane:has(.view:not([hidden], [data-title='Today']) .paint) .topbar-title {
+    visibility: hidden;
+  }
+
+  .pane:has(.view .memory[data-reading]) .topbar-title {
+    visibility: visible;
+  }
+
+  .view:has(.memory[data-reading]) .view-head {
+    display: none;
+  }
+
+  .banner {
+    margin: var(--space-4) var(--space-4) 0;
+  }
+
+  .view {
+    padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* One column: the list, or the file it opened. */
+  .memory {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .memory[data-reading] .memory-side,
+  .memory:not([data-reading]) .memory-file {
+    display: none;
+  }
+
+  .memory-side {
+    flex: 1;
+  }
+
+  .memory-back {
+    display: inline-flex;
+  }
+
+  /* The drawer is chrome the person summons: a 4px rise and fade over the scrim, never a slide. */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: calc(var(--space-8) * 4);
+    z-index: var(--z-dialog);
+    background: var(--raised);
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    transform: translateY(4px);
+    visibility: hidden;
+    transition: opacity var(--dur-quick) var(--ease-in), transform var(--dur-quick) var(--ease-in), visibility 0s var(--dur-quick);
+  }
+
+  .sidebar[data-open] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+  }
+}
+
+/* Every control a finger may press is at least 44 px tall (WCAG 2.5.5), small ones included. */
+@media (pointer: coarse), (max-width: 720px) {
+  :root {
+    --control-h: 44px;
+    --control-h-small: 44px;
+  }
+}
+
+/* Unpaired, Today has nothing to show but the banner's Connect prompt. */
+body[data-unpaired] #view-today .today {
+  display: none;
+}
+
+.nav-badge {
+  margin-left: auto;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--fill-attention);
+  color: var(--on-attention);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+.capture-actions,
+.show-head-actions,
+.approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.file-label {
+  cursor: pointer;
+}
+
+.show-page,
+.approvals-list {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.show-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.show-rate-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.show-rate-label select {
+  width: auto;
+  min-height: var(--control-h-small);
+}
+
+.show-script-wrap summary,
+.approval-diff summary {
+  cursor: pointer;
+}
+
+.approval-card {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.approval-diff pre {
+  overflow-x: auto;
+  max-width: 100%;
+}

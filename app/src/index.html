@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>goggins</title>
+    <link rel="stylesheet" href="./brand/tokens.css">
+    <link rel="stylesheet" href="./brand/base.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./chats.css">
+    <link rel="stylesheet" href="./thread.css">
+    <link rel="stylesheet" href="./chat.css">
+    <link rel="stylesheet" href="./screens.css">
+    <link rel="stylesheet" href="./views.css">
+    <link rel="icon" href="./icon.png">
+  </head>
+  <body>
+    <svg width="0" height="0" class="visually-hidden" aria-hidden="true"><defs>
+      <symbol id="wordmark" viewBox="0 0 396 120"><path fill-rule="evenodd" d="M12 0H54V20H20V100H36V72H28V56H54V120H12L0 108V12Z"/><path fill-rule="evenodd" transform="translate(62)" d="M12 0H42L54 12V108L42 120H12L0 108V12ZM20 20V100H34V20Z"/><path transform="translate(124)" d="M0 0L54 24V44L20 29V100H36V72H28V56H54V120H12L0 108Z"/><path transform="translate(186)" d="M54 0V22L20 37V100H36V72H28V56H54V108L42 120H0V24Z"/><path transform="translate(248)" d="M0 0H20V120H0Z"/><path transform="translate(276)" d="M0 0H20L36 52V0H56V120H36L20 68V120H0Z"/><path transform="translate(340)" d="M12 0H54V20H20V50H42L54 62V108L42 120H0V100H34V70H12L0 58V12Z"/></symbol>
+      <symbol id="i-today" viewBox="0 0 24 24"><path d="M5 3v18M19 3v18M12 3v4M12 10v4M12 17v4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15L19 12Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4Z"/></symbol>
+      <symbol id="i-memory" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM9 11h6M9 15h6"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M19.500 10a8 8 0 1 0 .5 4"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM15.500 15.500 21 21"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9ZM15 9V4H4v11h5"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19v-4L16 4l4 4L9 19ZM13 7l4 4"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM16.500 9a4.500 4.500 0 0 1 0 6"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7h10v10H7Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></symbol>
+      <symbol id="i-attach" viewBox="0 0 24 24"><path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.600 1.600 0 0 1-2.300-2.300L14.500 7.500"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6ZM14 3v4h4"/></symbol>
+      <symbol id="i-approvals" viewBox="0 0 24 24"><path d="M4 5h16M12 5v5M6 13.500l4 4 8-8"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+      <symbol id="i-schedules" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 8v4.500l3 2"/></symbol>
+      <symbol id="i-agents" viewBox="0 0 24 24"><path d="M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></symbol>
+    </defs></svg>
+    <div id="scrim" class="m-scrim" hidden></div>
+
+    <div class="shell">
+      <aside id="sidebar" class="sidebar" aria-label="Navigation">
+        <div class="brand">
+          <svg class="wordmark" role="img" aria-label="goggins"><use href="#wordmark"></use></svg>
+        </div>
+
+        <button type="button" id="palette-btn" class="palette-btn"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Search<kbd>Ctrl K</kbd></button>
+
+        <nav class="nav" aria-label="Views">
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="today"><svg class="icon" aria-hidden="true"><use href="#i-today"></use></svg>Today</button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="show"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>Show</button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="chat"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>Chat</button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="approvals"><svg class="icon" aria-hidden="true"><use href="#i-approvals"></use></svg>Approvals <span id="approvals-badge" class="nav-badge" hidden></span></button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="memory"><svg class="icon" aria-hidden="true"><use href="#i-memory"></use></svg>Memory</button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="activity"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg>Activity</button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="schedules"><svg class="icon" aria-hidden="true"><use href="#i-schedules"></use></svg>Schedules</button>
+        </nav>
+
+        <section id="chats-panel" class="chats-panel" aria-labelledby="chats-head">
+          <div class="chats-head">
+            <h2 id="chats-head">Chats</h2>
+            <button type="button" class="m-btn m-btn--quiet m-btn--small new-chat" aria-label="New chat" title="New chat"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          </div>
+          <input id="chats-search" class="m-input" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
+          <div id="chats-list"></div>
+        </section>
+
+        <div class="sidebar-foot">
+          <svg class="mark mark-live" viewBox="0 -7 140 90" aria-hidden="true"><path d="M0 0 66 24V40L17 22.5V59H36V48H66V76H12L0 64ZM74 24 140 0V17.5L91 35V59H110V44H140V64L128 76H74Z"></path></svg>
+          <span id="agent-status" class="m-status">Ready</span>
+          <nav class="nav nav--foot" aria-label="Set up">
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="agents" title="Agents"><svg class="icon" aria-hidden="true"><use href="#i-agents"></use></svg><span class="visually-hidden">Agents</span></button>
+          <button type="button" class="m-btn m-btn--quiet nav-btn" data-view="settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg><span class="visually-hidden">Settings</span></button>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="pane">
+        <header class="topbar">
+          <svg class="mark mark-live" viewBox="0 -7 140 90" aria-hidden="true"><path d="M0 0 66 24V40L17 22.5V59H36V48H66V76H12L0 64ZM74 24 140 0V17.5L91 35V59H110V44H140V64L128 76H74Z"></path></svg>
+          <span id="mobile-title" class="topbar-title">Today</span>
+        </header>
+
+        <div id="setup-banner" class="m-block banner" data-state="empty" hidden>
+          <h2>Connect goggins</h2>
+          <p id="setup-text" class="m-prose"></p>
+          <button type="button" class="m-btn m-btn--primary" data-view="settings">Connect</button>
+        </div>
+
+        <section id="view-today" class="view" data-title="Today" hidden>
+          <header class="view-head">
+            <h1 id="today-owed" class="paint">Today</h1>
+            <button type="button" id="today-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </header>
+          <div class="scroll today">
+            <div class="today-day card">
+              <div id="today-commitments"></div>
+              <p id="today-status" class="m-hint" role="status" hidden></p>
+              <button type="button" id="today-file" class="m-btn m-btn--quiet m-btn--small">Open the full list</button>
+              <form id="capture-form" class="capture-form" novalidate>
+                <label class="visually-hidden" for="capture-input">Journal note</label>
+                <input id="capture-input" class="m-input" type="text" placeholder="Capture a note to today’s journal…">
+                <button type="submit" class="m-btn m-btn--primary">Capture</button>
+                <div class="capture-actions">
+                  <label class="m-btn m-btn--small file-label">
+                    Scan paper
+                    <input id="scan-input" type="file" accept="image/*,application/pdf" capture="environment" hidden>
+                  </label>
+                  <label class="m-btn m-btn--small file-label">
+                    Voice note
+                    <input id="voice-note-input" type="file" accept="audio/*" hidden>
+                  </label>
+                </div>
+                <p id="capture-status" class="m-hint" role="status" hidden></p>
+              </form>
+            </div>
+            <div class="today-rail">
+              <article class="card">
+                <h2>Core</h2>
+                <div id="today-core" class="m-prose"></div>
+              </article>
+              <article class="card">
+                <h2>Latest activity</h2>
+                <div id="today-activity"></div>
+              </article>
+              <article class="card">
+                <h2>Subscription</h2>
+                <div id="quota"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-show" class="view" data-title="Morning Show" hidden>
+          <header class="view-head">
+            <h1 class="paint paint--small">Morning show</h1>
+            <div class="show-head-actions">
+              <select id="show-day" class="m-input" aria-label="Show date" hidden></select>
+              <button type="button" id="show-generate" class="m-btn m-btn--small">Generate now</button>
+              <button type="button" id="show-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+            </div>
+          </header>
+          <div class="scroll show-page">
+            <p id="show-meta" class="m-caption"></p>
+            <p id="show-status" class="m-hint" role="status" hidden></p>
+            <div id="show-player-wrap" class="show-player" hidden>
+              <audio id="show-audio" preload="metadata"></audio>
+              <button type="button" id="show-play" class="play" aria-label="Play"><svg class="icon"><use href="#i-play"></use></svg></button>
+              <div class="show-track">
+                <span id="show-time">00:00 / 00:00</span>
+                <input id="show-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Position in the show">
+              </div>
+              <label class="show-rate-label">
+                <span class="m-caption">Speed</span>
+                <select id="show-rate" class="m-input">
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                </select>
+              </label>
+            </div>
+            <article id="show-brief" class="m-prose show-brief"></article>
+            <details class="show-script-wrap">
+              <summary class="m-caption">Spoken script</summary>
+              <div id="show-script" class="m-prose"></div>
+            </details>
+          </div>
+        </section>
+
+        <section id="view-approvals" class="view" data-title="Approvals" hidden>
+          <header class="view-head">
+            <h1 class="paint paint--word">Approvals</h1>
+            <button type="button" id="approvals-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </header>
+          <div id="approvals-list" class="scroll approvals-list"></div>
+        </section>
+
+        <section id="view-chat" class="view" data-title="Chat" hidden>
+          <header class="view-head chat-head">
+            <h1 class="visually-hidden">Chat</h1>
+            <button type="button" id="chats-btn" class="m-btn m-btn--quiet chats-btn" title="Switch chat"><span id="chat-title" class="chat-title">New chat</span></button>
+            <button type="button" id="chat-new" class="m-btn m-btn--small new-chat"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>New chat</button>
+          </header>
+          <div id="thread-scroll" class="scroll">
+            <div id="chat-empty" class="m-block" data-state="empty">
+              <p class="m-prose">Your conversation with goggins appears here. Ask anything, or tell it something to remember.</p>
+              <div class="starters" role="group" aria-label="Ways to start">
+                <button type="button" class="m-btn m-btn--small starter">Plan my day:</button>
+                <button type="button" class="m-btn m-btn--small starter">Hold me to this:</button>
+                <button type="button" class="m-btn m-btn--small starter">Remember that</button>
+              </div>
+            </div>
+            <div id="thread" class="thread" role="log" aria-live="polite"></div>
+            <button type="button" id="jump-latest" class="m-btn m-btn--small jump" hidden>Jump to latest</button>
+          </div>
+          <form id="chat-form" class="composer" novalidate>
+            <div id="voice-bar" class="voice-bar" hidden>
+              <span id="voice-status" class="m-status" role="status" aria-live="polite"></span>
+              <button type="button" id="voice-download" class="m-btn m-btn--small" hidden>Download voice model</button>
+              <button type="button" id="speak-stop" class="m-btn m-btn--small" hidden>Stop reading</button>
+            </div>
+            <div id="edit-bar" class="voice-bar" hidden>
+              <span class="m-hint">Editing your last message. Sending replaces it and its reply.</span>
+              <button type="button" id="edit-cancel" class="m-btn m-btn--small">Cancel</button>
+            </div>
+            <ul id="queue" class="queue" aria-label="Waiting their turn" hidden></ul>
+            <div class="composer-box">
+              <ul id="attached" class="chips" aria-label="Attached files" hidden></ul>
+              <label class="visually-hidden" for="prompt-input">Request</label>
+              <textarea id="prompt-input" rows="1" placeholder="Ask or tell goggins…" title="Enter sends, Shift+Enter adds a line."></textarea>
+              <div class="composer-row">
+                <button type="button" id="attach-btn" class="m-btn m-btn--quiet m-btn--small" aria-label="Attach files" title="Attach files"><svg class="icon" aria-hidden="true"><use href="#i-attach"></use></svg></button>
+                <input id="attach-input" type="file" multiple hidden>
+                <div id="engine" class="engine-pick" hidden></div>
+                <div class="composer-actions">
+                  <button type="button" id="mic-btn" class="m-btn m-btn--quiet" aria-label="Start voice input" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                      <path d="M5 10a7 7 0 0 0 14 0"></path>
+                      <line x1="12" y1="17" x2="12" y2="22"></line>
+                      <line x1="8" y1="22" x2="16" y2="22"></line>
+                    </svg>
+                    <span id="mic-label">Mic</span>
+                  </button>
+                  <button type="submit" id="queue-btn" class="m-btn" title="Send next" hidden><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg><span class="visually-hidden">Send next</span></button>
+                  <button type="submit" id="send-btn" class="m-btn m-btn--primary"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg><span class="visually-hidden">Send</span></button>
+                </div>
+              </div>
+            </div>
+            <p id="attach-status" class="m-error" role="status" hidden></p>
+            <p id="engine-status" class="m-error" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section id="view-memory" class="view" data-title="Memory" hidden>
+          <header class="view-head">
+            <h1 class="paint paint--word">Memory</h1>
+            <button type="button" id="memory-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </header>
+          <div class="memory">
+            <div class="memory-side">
+              <input id="memory-search" class="m-input" type="search" placeholder="Search memory" aria-label="Search memory" autocomplete="off">
+              <nav id="memory-list" class="memory-list scroll" aria-label="Memory files"></nav>
+              <div id="memory-found" class="memory-list scroll" role="status" hidden></div>
+            </div>
+            <article id="memory-file" class="memory-file scroll">
+              <div class="m-block" data-state="empty"><p class="m-prose">Pick a file to read it here.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-activity" class="view" data-title="Activity" hidden>
+          <header class="view-head">
+            <h1 class="paint paint--word">Activity</h1>
+            <button type="button" id="activity-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </header>
+          <div class="scroll"><div id="activity-log" class="log"></div></div>
+        </section>
+
+        <section id="view-schedules" class="view" data-title="Schedules" hidden>
+          <header class="view-head">
+            <h1 class="paint paint--word">Schedules</h1>
+            <button type="button" id="schedules-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </header>
+          <div class="scroll settings-page">
+            <div id="schedules-empty" class="m-block" data-state="empty" hidden>
+              <p class="m-prose">Nothing is scheduled. goggins can do something every day by itself and tell you the result.</p>
+              <button type="button" id="schedule-ask" class="m-btn">Ask for one in chat</button>
+            </div>
+            <ul id="schedules-list" class="schedules"></ul>
+            <details id="schedule-new">
+              <summary class="set">
+                <span class="set-text"><b>New schedule</b><span class="m-hint">Or say it in chat, for any other rhythm.</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
+              </summary>
+              <form id="schedule-form" class="settings">
+                <div class="m-field">
+                  <label for="schedule-prompt">What to do</label>
+                  <textarea id="schedule-prompt" class="m-input" required></textarea>
+                </div>
+                <div class="schedule-when">
+                  <div class="m-field">
+                    <label for="schedule-days">When</label>
+                    <select id="schedule-days" class="m-input"></select>
+                  </div>
+                  <div id="schedule-time-field" class="m-field">
+                    <label for="schedule-time">Time</label>
+                    <input id="schedule-time" class="m-input" type="time" value="07:00" required>
+                  </div>
+                </div>
+                <div class="m-field">
+                  <label for="schedule-title">Name <span class="m-hint">(optional)</span></label>
+                  <input id="schedule-title" class="m-input" type="text" autocomplete="off">
+                </div>
+                <p id="schedule-error" class="m-error" role="alert" hidden></p>
+                <div class="settings-actions"><button type="submit" id="schedule-save" class="m-btn m-btn--primary">Add schedule</button></div>
+              </form>
+            </details>
+          </div>
+        </section>
+
+        <section id="view-agents" class="view" data-title="Agents" hidden>
+          <header class="view-head">
+            <h1 class="paint paint--word">Agents</h1>
+            <button type="button" id="agents-refresh" class="m-btn m-btn--icon" aria-label="Refresh" title="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          </header>
+          <form id="agents-form" class="scroll settings" novalidate>
+            <p class="m-hint">Each agent tries its engines from the top down. Open one to change, move or remove it.</p>
+            <div id="agents-roles" class="roles"></div>
+            <p id="agents-error" class="m-error" role="alert" hidden></p>
+            <div class="settings-actions">
+              <span id="agents-saved" class="m-status" role="status" hidden>Saved</span>
+              <button type="submit" id="agents-save" class="m-btn m-btn--primary" disabled>Save agents</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="view-settings" class="view" data-title="Settings" hidden>
+          <header class="view-head"><h1 class="paint paint--word">Settings</h1></header>
+          <div class="scroll settings-page">
+            <details id="connection">
+              <summary class="set">
+                <span class="set-text"><b>Connection</b><span id="connection-state" class="m-hint"></span></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
+              </summary>
+              <form id="settings-form" class="settings" novalidate>
+                <p id="settings-source" class="m-hint" hidden>Filled in from the goggins installed on this computer.</p>
+                <div class="m-field">
+                  <label for="server-url">Server address</label>
+                  <input id="server-url" class="m-input" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:7717">
+                  <span class="m-hint">goggins on this computer: <code>http://127.0.0.1:7717</code> or its own port. goggins on another computer: the <code>https://…ts.net</code> address from <code>tailscale serve</code> there.</span>
+                </div>
+                <div class="m-field">
+                  <label for="api-token">Pairing key</label>
+                  <input id="api-token" class="m-input" type="password" autocomplete="off" spellcheck="false">
+                  <span class="m-hint">The output of <code>goggins token</code> on the computer that runs goggins. On a computer with goggins installed, leave it empty to use that one. It only lets this device talk to goggins; goggins itself runs on your agy and Claude subscriptions.</span>
+                </div>
+                <p id="settings-error" class="m-error" hidden></p>
+                <div class="settings-actions">
+                  <span id="settings-saved" class="m-status" data-state="verified" hidden>Connected</span>
+                  <button type="submit" class="m-btn m-btn--primary">Save connection</button>
+                </div>
+              </form>
+            </details>
+            <div id="wake-field" class="set" hidden>
+              <span class="set-text"><b id="wake-label">Hey Goggins</b><span id="wake-status" class="m-hint">Say it from anywhere on this computer to start talking. The listening stays on this computer.</span></span>
+              <button type="button" id="wake-btn" class="sw" aria-pressed="false" aria-labelledby="wake-label" aria-describedby="wake-status"></button>
+            </div>
+            <div id="shortcuts-field" class="set" hidden>
+              <span class="set-text"><b>Keyboard shortcuts</b><span id="shortcuts-status" class="m-hint">Hold a key from anywhere on this computer to talk to goggins, and press another to stop it.</span></span>
+              <button type="button" id="shortcuts-btn" class="m-btn" aria-describedby="shortcuts-status">Set up</button>
+            </div>
+            <div class="set">
+              <label class="set-text" for="eos-select"><b>Pause before it answers</b><span class="m-hint">How long you can stop talking when your hands are free.</span></label>
+              <select id="eos-select" class="m-input">
+                <option value="0.8">0.8 s</option>
+                <option value="1.2" selected>1.2 s</option>
+                <option value="1.8">1.8 s</option>
+              </select>
+            </div>
+            <div class="set">
+              <span class="set-text"><b id="early-tx-label">Early phone transcription</b><span id="early-tx-hint" class="m-hint">Sends partial phone audio every 2.5 s while speaking so text appears faster.</span></span>
+              <button type="button" id="early-tx-btn" class="sw" aria-pressed="false" aria-labelledby="early-tx-label" aria-describedby="early-tx-hint"></button>
+            </div>
+            <div class="set">
+              <span class="set-text"><b id="full-rights-label">Full rights</b><span id="full-rights-hint" class="m-hint">Runs directly on this computer, and can edit, rebuild and restart itself and its apps without asking.</span></span>
+              <button type="button" id="full-rights-btn" class="sw" aria-pressed="true" aria-labelledby="full-rights-label" aria-describedby="full-rights-hint"></button>
+            </div>
+            <div class="set">
+              <span class="set-text"><b id="screen-privacy-label">Screen access</b><span id="screen-privacy-hint" class="m-hint"></span></span>
+              <button type="button" id="screen-privacy-btn" class="sw" aria-pressed="true" aria-labelledby="screen-privacy-label" aria-describedby="screen-privacy-hint"></button>
+            </div>
+            <div id="android-sources-field" class="set" hidden>
+              <span class="set-text"><b>Phone messages</b><span class="m-hint">SMS, calls and notifications, sent to goggins.</span><span id="android-sources-status" class="m-hint" role="status" hidden></span></span>
+              <button type="button" id="android-sync-btn" class="m-btn">Sync</button>
+            </div>
+            <div id="appearance"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabs" aria-label="Main views">
+        <button type="button" class="tab" data-view="today"><svg class="icon" aria-hidden="true"><use href="#i-today"></use></svg>Today</button>
+        <button type="button" class="tab" data-view="show"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>Show</button>
+        <button type="button" class="tab" data-view="chat"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>Chat</button>
+        <button type="button" class="tab" data-view="memory"><svg class="icon" aria-hidden="true"><use href="#i-memory"></use></svg>Memory</button>
+        <button type="button" id="menu-btn" class="tab" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg>More<span id="more-badge" class="tab-badge" hidden><span class="visually-hidden">Approval waiting</span></span></button>
+      </nav>
+    </div>
+
+    <div id="toast" class="m-float toast" role="status" hidden>
+      <span id="toast-text"></span>
+      <button type="button" id="toast-undo" class="m-btn m-btn--quiet m-btn--small">Undo</button>
+    </div>
+
+    <dialog id="palette" class="palette" aria-label="Search and go">
+      <div class="palette-box m-float">
+        <label class="palette-field"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span class="visually-hidden">Search chats, memory and screens</span><input id="palette-input" type="text" placeholder="Search chats, memory and screens" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list"></label>
+        <div id="palette-list" class="palette-list" role="listbox" aria-label="Results"></div>
+      </div>
+    </dialog>
+
+    <div id="call-overlay" class="call-overlay" role="alertdialog" aria-modal="true" aria-labelledby="call-title" hidden>
+      <div class="call-card">
+        <svg class="mark mark-live call-mark" viewBox="0 -7 140 90" aria-hidden="true"><path d="M0 0 66 24V40L17 22.5V59H36V48H66V76H12L0 64ZM74 24 140 0V17.5L91 35V59H110V44H140V64L128 76H74Z"></path></svg>
+        <p class="paint call-paint">Pick up</p>
+        <h2 id="call-title">Goggins</h2>
+        <p id="call-body"></p>
+        <div class="call-actions">
+          <button type="button" id="call-decline" class="m-btn">Decline</button>
+          <button type="button" id="call-answer" class="m-btn m-btn--primary">Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
