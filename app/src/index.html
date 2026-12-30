@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>goggins</title>
+    <title>Dogged</title>
     <link rel="stylesheet" href="./brand/tokens.css">
     <link rel="stylesheet" href="./brand/base.css">
     <link rel="stylesheet" href="./style.css">
@@ -16,7 +16,7 @@
   </head>
   <body>
     <svg width="0" height="0" class="visually-hidden" aria-hidden="true"><defs>
-      <symbol id="wordmark" viewBox="0 0 396 120"><path fill-rule="evenodd" d="M12 0H54V20H20V100H36V72H28V56H54V120H12L0 108V12Z"/><path fill-rule="evenodd" transform="translate(62)" d="M12 0H42L54 12V108L42 120H12L0 108V12ZM20 20V100H34V20Z"/><path transform="translate(124)" d="M0 0L54 24V44L20 29V100H36V72H28V56H54V120H12L0 108Z"/><path transform="translate(186)" d="M54 0V22L20 37V100H36V72H28V56H54V108L42 120H0V24Z"/><path transform="translate(248)" d="M0 0H20V120H0Z"/><path transform="translate(276)" d="M0 0H20L36 52V0H56V120H36L20 68V120H0Z"/><path transform="translate(340)" d="M12 0H54V20H20V50H42L54 62V108L42 120H0V100H34V70H12L0 58V12Z"/></symbol>
+      <symbol id="wordmark" viewBox="0 0 358 120"><path fill-rule="evenodd" d="M0 0H42L54 12V108L42 120H0ZM20 20V100H34V20Z"/><path fill-rule="evenodd" transform="translate(62)" d="M12 0H42L54 12V108L42 120H12L0 108V12ZM20 20V100H34V20Z"/><path transform="translate(124)" d="M0 0L54 24V44L20 29V100H36V72H28V56H54V120H12L0 108Z"/><path transform="translate(186)" d="M54 0V22L20 37V100H36V72H28V56H54V108L42 120H0V24Z"/><path transform="translate(248)" d="M0 0H48V20H20V50H42V70H20V100H48V120H0Z"/><path fill-rule="evenodd" transform="translate(304)" d="M0 0H42L54 12V108L42 120H0ZM20 20V100H34V20Z"/></symbol>
       <symbol id="i-today" viewBox="0 0 24 24"><path d="M5 3v18M19 3v18M12 3v4M12 10v4M12 17v4"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15L19 12Z"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4Z"/></symbol>
@@ -47,7 +47,7 @@
     <div class="shell">
       <aside id="sidebar" class="sidebar" aria-label="Navigation">
         <div class="brand">
-          <svg class="wordmark" role="img" aria-label="goggins"><use href="#wordmark"></use></svg>
+          <svg class="wordmark" role="img" aria-label="Dogged"><use href="#wordmark"></use></svg>
         </div>
 
         <button type="button" id="palette-btn" class="palette-btn"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Search<kbd>Ctrl K</kbd></button>
@@ -88,7 +88,7 @@
         </header>
 
         <div id="setup-banner" class="m-block banner" data-state="empty" hidden>
-          <h2>Connect goggins</h2>
+          <h2>Connect Dogged</h2>
           <p id="setup-text" class="m-prose"></p>
           <button type="button" class="m-btn m-btn--primary" data-view="settings">Connect</button>
         </div>
@@ -189,7 +189,7 @@
           </header>
           <div id="thread-scroll" class="scroll">
             <div id="chat-empty" class="m-block" data-state="empty">
-              <p class="m-prose">Your conversation with goggins appears here. Ask anything, or tell it something to remember.</p>
+              <p class="m-prose">Your conversation with Dogged appears here. Ask anything, or tell it something to remember.</p>
               <div class="starters" role="group" aria-label="Ways to start">
                 <button type="button" class="m-btn m-btn--small starter">Plan my day:</button>
                 <button type="button" class="m-btn m-btn--small starter">Hold me to this:</button>
@@ -213,7 +213,7 @@
             <div class="composer-box">
               <ul id="attached" class="chips" aria-label="Attached files" hidden></ul>
               <label class="visually-hidden" for="prompt-input">Request</label>
-              <textarea id="prompt-input" rows="1" placeholder="Ask or tell goggins…" title="Enter sends, Shift+Enter adds a line."></textarea>
+              <textarea id="prompt-input" rows="1" placeholder="Ask or tell Dogged…" title="Enter sends, Shift+Enter adds a line."></textarea>
               <div class="composer-row">
                 <button type="button" id="attach-btn" class="m-btn m-btn--quiet m-btn--small" aria-label="Attach files" title="Attach files"><svg class="icon" aria-hidden="true"><use href="#i-attach"></use></svg></button>
                 <input id="attach-input" type="file" multiple hidden>
@@ -270,7 +270,7 @@
           </header>
           <div class="scroll settings-page">
             <div id="schedules-empty" class="m-block" data-state="empty" hidden>
-              <p class="m-prose">Nothing is scheduled. goggins can do something every day by itself and tell you the result.</p>
+              <p class="m-prose">Nothing is scheduled. Dogged can do something every day by itself and tell you the result.</p>
               <button type="button" id="schedule-ask" class="m-btn">Ask for one in chat</button>
             </div>
             <ul id="schedules-list" class="schedules"></ul>
@@ -330,16 +330,16 @@
                 <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
               </summary>
               <form id="settings-form" class="settings" novalidate>
-                <p id="settings-source" class="m-hint" hidden>Filled in from the goggins installed on this computer.</p>
+                <p id="settings-source" class="m-hint" hidden>Filled in from the Dogged installed on this computer.</p>
                 <div class="m-field">
                   <label for="server-url">Server address</label>
                   <input id="server-url" class="m-input" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:7717">
-                  <span class="m-hint">goggins on this computer: <code>http://127.0.0.1:7717</code> or its own port. goggins on another computer: the <code>https://…ts.net</code> address from <code>tailscale serve</code> there.</span>
+                  <span class="m-hint">Dogged on this computer: <code>http://127.0.0.1:7717</code> or its own port. Dogged on another computer: the <code>https://…ts.net</code> address from <code>tailscale serve</code> there.</span>
                 </div>
                 <div class="m-field">
                   <label for="api-token">Pairing key</label>
                   <input id="api-token" class="m-input" type="password" autocomplete="off" spellcheck="false">
-                  <span class="m-hint">The output of <code>goggins token</code> on the computer that runs goggins. On a computer with goggins installed, leave it empty to use that one. It only lets this device talk to goggins; goggins itself runs on your agy and Claude subscriptions.</span>
+                  <span class="m-hint">The output of <code>dogged token</code> on the computer that runs Dogged. On a computer with Dogged installed, leave it empty to use that one. It only lets this device talk to Dogged; Dogged itself runs on your agy and Claude subscriptions.</span>
                 </div>
                 <p id="settings-error" class="m-error" hidden></p>
                 <div class="settings-actions">
@@ -349,11 +349,11 @@
               </form>
             </details>
             <div id="wake-field" class="set" hidden>
-              <span class="set-text"><b id="wake-label">Hey Goggins</b><span id="wake-status" class="m-hint">Say it from anywhere on this computer to start talking. The listening stays on this computer.</span></span>
+              <span class="set-text"><b id="wake-label">Hey Dogged</b><span id="wake-status" class="m-hint">Say it from anywhere on this computer to start talking. The listening stays on this computer.</span></span>
               <button type="button" id="wake-btn" class="sw" aria-pressed="false" aria-labelledby="wake-label" aria-describedby="wake-status"></button>
             </div>
             <div id="shortcuts-field" class="set" hidden>
-              <span class="set-text"><b>Keyboard shortcuts</b><span id="shortcuts-status" class="m-hint">Hold a key from anywhere on this computer to talk to goggins, and press another to stop it.</span></span>
+              <span class="set-text"><b>Keyboard shortcuts</b><span id="shortcuts-status" class="m-hint">Hold a key from anywhere on this computer to talk to Dogged, and press another to stop it.</span></span>
               <button type="button" id="shortcuts-btn" class="m-btn" aria-describedby="shortcuts-status">Set up</button>
             </div>
             <div class="set">
@@ -377,7 +377,7 @@
               <button type="button" id="screen-privacy-btn" class="sw" aria-pressed="true" aria-labelledby="screen-privacy-label" aria-describedby="screen-privacy-hint"></button>
             </div>
             <div id="android-sources-field" class="set" hidden>
-              <span class="set-text"><b>Phone messages</b><span class="m-hint">SMS, calls and notifications, sent to goggins.</span><span id="android-sources-status" class="m-hint" role="status" hidden></span></span>
+              <span class="set-text"><b>Phone messages</b><span class="m-hint">SMS, calls and notifications, sent to Dogged.</span><span id="android-sources-status" class="m-hint" role="status" hidden></span></span>
               <button type="button" id="android-sync-btn" class="m-btn">Sync</button>
             </div>
             <div id="appearance"></div>
@@ -410,7 +410,7 @@
       <div class="call-card">
         <svg class="mark mark-live call-mark" viewBox="0 -7 140 90" aria-hidden="true"><path d="M0 0 66 24V40L17 22.5V59H36V48H66V76H12L0 64ZM74 24 140 0V17.5L91 35V59H110V44H140V64L128 76H74Z"></path></svg>
         <p class="paint call-paint">Pick up</p>
-        <h2 id="call-title">Goggins</h2>
+        <h2 id="call-title">Dogged</h2>
         <p id="call-body"></p>
         <div class="call-actions">
           <button type="button" id="call-decline" class="m-btn">Decline</button>

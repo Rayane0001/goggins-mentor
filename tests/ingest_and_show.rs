@@ -7,12 +7,12 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
-use goggins::db::Db;
-use goggins::ingest::{self, config as ingest_config};
-use goggins::markdown::{format_date, today_days};
-use goggins::paths::Paths;
-use goggins::speak;
-use goggins::{creds, graph, index, memory, show, triage};
+use dogged::db::Db;
+use dogged::ingest::{self, config as ingest_config};
+use dogged::markdown::{format_date, today_days};
+use dogged::paths::Paths;
+use dogged::speak;
+use dogged::{creds, graph, index, memory, show, triage};
 use tempfile::TempDir;
 
 const TOKEN: &str = "test-phase3-token";
@@ -321,14 +321,14 @@ jq -nc '{event:"result",result:{status:"SUCCESS",response:"Drafts written."}}'
     let addr = listener.local_addr().unwrap();
     drop(listener);
 
-    let child = Command::new(env!("CARGO_BIN_EXE_goggins"))
+    let child = Command::new(env!("CARGO_BIN_EXE_dogged"))
         .arg("serve")
-        .env("GOGGINS_DATA", &p.data)
-        .env("GOGGINS_CREDS", &p.creds)
-        .env("GOGGINS_CONFIG", &p.config)
-        .env("GOGGINS_AGY", &fake_agy)
-        .env("GOGGINS_ADDR", addr.to_string())
-        .env("GOGGINS_TOKEN", TOKEN)
+        .env("DOGGED_DATA", &p.data)
+        .env("DOGGED_CREDS", &p.creds)
+        .env("DOGGED_CONFIG", &p.config)
+        .env("DOGGED_AGY", &fake_agy)
+        .env("DOGGED_ADDR", addr.to_string())
+        .env("DOGGED_TOKEN", TOKEN)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()

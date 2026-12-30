@@ -2,9 +2,9 @@
 import { $, api, settings } from './core.js';
 import { mergeRemoteChats } from './sync.js';
 
-const OUTBOX_KEY = 'goggins.outbox';
-const SYNC_KEY = 'goggins.lastSync';
-const BRIEF_CACHE_KEY = 'goggins.briefCache';
+const OUTBOX_KEY = 'dogged.outbox';
+const SYNC_KEY = 'dogged.lastSync';
+const BRIEF_CACHE_KEY = 'dogged.briefCache';
 
 const loadOutbox = () => {
   try {
@@ -82,13 +82,13 @@ export async function syncNow() {
     if (data?.approvals) updateApprovalsBadge(data.approvals);
     if (data?.brief) localStorage.setItem(BRIEF_CACHE_KEY, JSON.stringify(data.brief));
     if (data?.notifications?.length) {
-      document.dispatchEvent(new CustomEvent('goggins-notifications', { detail: data.notifications }));
+      document.dispatchEvent(new CustomEvent('dogged-notifications', { detail: data.notifications }));
     }
     if (typeof data?.now === 'number') localStorage.setItem(SYNC_KEY, String(Math.max(0, data.now - 5)));
-    if (window.GogginsAndroid?.configureSync) {
-      window.GogginsAndroid.configureSync(settings().serverUrl, settings().token);
+    if (window.DoggedAndroid?.configureSync) {
+      window.DoggedAndroid.configureSync(settings().serverUrl, settings().token);
     }
-    document.dispatchEvent(new CustomEvent('goggins-synced', { detail: data }));
+    document.dispatchEvent(new CustomEvent('dogged-synced', { detail: data }));
     return data;
   } catch {
     return null;

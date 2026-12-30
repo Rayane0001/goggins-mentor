@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use anyhow::Context;
 use base64::prelude::{BASE64_STANDARD, Engine};
 use clap::{Parser, Subcommand};
-use goggins::{creds, graph, index, markdown, memory, net_proxy, paths::Paths, serve, show};
+use dogged::{creds, graph, index, markdown, memory, net_proxy, paths::Paths, serve, show};
 use serde_json::json;
 
 mod client;
@@ -17,7 +17,7 @@ use schedule_cli::ScheduleCmd;
 const DEFAULT_ADDR: &str = "127.0.0.1:7717";
 
 #[derive(Parser)]
-#[command(name = "goggins")]
+#[command(name = "dogged")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -82,7 +82,7 @@ enum Command {
         #[command(subcommand)]
         command: SkillCmd,
     },
-    /// List, add or remove requests goggins runs by itself.
+    /// List, add or remove requests Dogged runs by itself.
     Schedule {
         #[command(subcommand)]
         command: ScheduleCmd,
@@ -273,7 +273,7 @@ fn main() -> anyhow::Result<()> {
                         let b64 = res["wav"].as_str().context("missing wav payload")?;
                         let bytes = BASE64_STANDARD.decode(b64).context("decoding audio wav")?;
                         let tmp = std::env::temp_dir()
-                            .join(format!("goggins-brief-{}.wav", uuid::Uuid::new_v4()));
+                            .join(format!("dogged-brief-{}.wav", uuid::Uuid::new_v4()));
                         std::fs::write(&tmp, bytes)?;
                         (tmp.clone(), Some(tmp))
                     }
@@ -303,7 +303,7 @@ fn main() -> anyhow::Result<()> {
         }
         Command::EmailSelf { subject, body } => {
             let payload = json!({ "subject": subject, "body": body.join(" ") });
-            if std::env::var_os("GOGGINS_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
+            if std::env::var_os("DOGGED_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
                 post_agent("/agents/email-self", &payload)?;
             } else {
                 let (addr, token) = (api_addr()?, creds::api_token(&paths)?);
@@ -312,7 +312,7 @@ fn main() -> anyhow::Result<()> {
             }
         }
         Command::Skill { command } => {
-            let has_task = std::env::var_os("GOGGINS_TASK_TOKEN").is_some_and(|v| !v.is_empty());
+            let has_task = std::env::var_os("DOGGED_TASK_TOKEN").is_some_and(|v| !v.is_empty());
             match command {
                 SkillCmd::List => {
                     if has_task {
@@ -357,7 +357,7 @@ fn main() -> anyhow::Result<()> {
         }
         Command::Build { mode, need } => {
             let payload = json!({ "mode": mode, "need": need.join(" ") });
-            if std::env::var_os("GOGGINS_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
+            if std::env::var_os("DOGGED_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
                 post_agent("/agents/build", &payload)?;
             } else {
                 let (addr, token) = (api_addr()?, creds::api_token(&paths)?);
@@ -419,7 +419,7 @@ fn main() -> anyhow::Result<()> {
         }
         Command::Notify { title, body } => {
             let payload = json!({ "kind": "alert", "title": title, "body": body.join(" ") });
-            if std::env::var_os("GOGGINS_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
+            if std::env::var_os("DOGGED_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
                 post_agent("/agents/notify", &payload)?;
             } else {
                 let (addr, token) = (api_addr()?, creds::api_token(&paths)?);
@@ -428,8 +428,8 @@ fn main() -> anyhow::Result<()> {
             }
         }
         Command::Call { message } => {
-            let payload = json!({ "kind": "call", "title": "Goggins", "body": message.join(" ") });
-            if std::env::var_os("GOGGINS_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
+            let payload = json!({ "kind": "call", "title": "Dogged", "body": message.join(" ") });
+            if std::env::var_os("DOGGED_TASK_TOKEN").is_some_and(|v| !v.is_empty()) {
                 post_agent("/agents/notify", &payload)?;
             } else {
                 let (addr, token) = (api_addr()?, creds::api_token(&paths)?);

@@ -1,6 +1,6 @@
 use std::process::Command;
 
-use goggins::{memory, paths::Paths};
+use dogged::{memory, paths::Paths};
 use tempfile::TempDir;
 
 #[test]
@@ -50,5 +50,5 @@ fn init_creates_vault_and_is_idempotent() {
         .output()
         .unwrap();
     assert!(name.status.success());
-    assert_eq!(String::from_utf8_lossy(&name.stdout).trim(), "goggins");
+    assert_eq!(String::from_utf8_lossy(&name.stdout).trim(), "dogged");
 }

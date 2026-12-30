@@ -32,7 +32,7 @@ await Promise.all(VIEWPORTS.map(async (vp) => {
     await shot('steps');
   });
   await check(g, 'a second message goes on from the job before it', async () => {
-    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('goggins.chats'))[0].messages.at(-1).id);
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('dogged.chats'))[0].messages.at(-1).id);
     await send('and then');
     assert((await lastAsk()).after === before, `after ${(await lastAsk()).after}, wanted ${before}`);
   });
@@ -113,7 +113,7 @@ await Promise.all(VIEWPORTS.map(async (vp) => {
     await hold(true);
     await press('send it');
     await agent.last().locator('.step').first().waitFor(T);
-    await page.evaluate(() => { window.__approvals[0].task_id = JSON.parse(localStorage.getItem('goggins.chats'))[0].messages.at(-1).id; });
+    await page.evaluate(() => { window.__approvals[0].task_id = JSON.parse(localStorage.getItem('dogged.chats'))[0].messages.at(-1).id; });
     await hold(false);
     const asked = agent.last().locator('.msg-approvals');
     await asked.getByText('Send the note').waitFor(T);
@@ -143,7 +143,7 @@ await Promise.all(VIEWPORTS.map(async (vp) => {
     await page.locator('#thread [data-author="agent"][data-state="error"]').last().waitFor(T);
     const count = await agent.count();
     await page.evaluate(async () => {
-      const chat = JSON.parse(localStorage.getItem('goggins.chats'))[0];
+      const chat = JSON.parse(localStorage.getItem('dogged.chats'))[0];
       const failed = chat.messages.at(-1);
       const was = { ...failed, ended: false, status: 'pending', text: '' };
       (await import('./sync.js')).mergeRemoteChats([{ ...chat, updated: Date.now() + 1000, messages: [...chat.messages.slice(0, -1), was] }]);

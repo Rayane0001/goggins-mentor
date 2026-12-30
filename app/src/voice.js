@@ -104,7 +104,7 @@ function onSilence() {
 
 function onLocalVoiceEvent(ev) {
   if (!ev || !['waiting', 'listening', 'transcribing'].includes(voice.state)) return;
-  // Words said right after "Hey Goggins" arrive with no level of their own: the silence that ends the turn counts from here.
+  // Words said right after "Hey Dogged" arrive with no level of their own: the silence that ends the turn counts from here.
   if (ev.text?.trim()) voice.heardAt ||= Date.now();
   if (ev.kind === 'level') {
     // learn-voice reports 0 in silence.
@@ -173,7 +173,7 @@ async function startAndroidCapture(run) {
 /** Start dictating; a hands-free turn ends on a pause and sends what is said by itself even over a draft. */
 export async function startVoice(handsFree = false) {
   if (voice.starting || voice.state === 'listening' || voice.state === 'transcribing' || voice.state === 'downloading') return;
-  // Before the reply being read is silenced: the wake word must see a turn starting, not goggins idle.
+  // Before the reply being read is silenced: the wake word must see a turn starting, not Dogged idle.
   voice.starting = true;
   stopSpeaking();
   // The reply to a voice turn is spoken later, outside this click: sound is only allowed to start here.

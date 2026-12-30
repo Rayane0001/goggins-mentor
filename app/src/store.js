@@ -3,13 +3,13 @@ import { $, api } from './core.js';
 // Chats live on this device, like learn-app's. A reply still pending resumes on the next launch; a message
 // the app never got to save (Android killed it first) comes back from the daemon by its idempotency key,
 // `device/chat/uuid`.
-const CHATS_KEY = 'goggins.chats';
-const CURRENT_KEY = 'goggins.currentChat';
-const DELETED_KEY = 'goggins.deletedChats';
+const CHATS_KEY = 'dogged.chats';
+const CURRENT_KEY = 'dogged.currentChat';
+const DELETED_KEY = 'dogged.deletedChats';
 export const KEPT = 200;
 const shortId = () => crypto.randomUUID().slice(0, 8);
-export const device = localStorage.getItem('goggins.device') || shortId();
-localStorage.setItem('goggins.device', device);
+export const device = localStorage.getItem('dogged.device') || shortId();
+localStorage.setItem('dogged.device', device);
 
 const load = (key, fallback) => {
   try {
@@ -35,12 +35,12 @@ const stamp = (c) => Math.max(Date.now(), (c.updated ?? 0) + 1, (c.edited ?? 0) 
 /** What makes two copies the same message: a reply its key, a question the first key it was asked under. */
 export const msgId = (m) => (m.key ? `k:${m.key}` : m.turn ? `t:${m.turn}` : `${m.role}:${m.time || 0}:${m.text || ''}`);
 // The single thread of earlier versions becomes the first chat.
-const legacy = load('goggins.chat', []);
+const legacy = load('dogged.chat', []);
 if (legacy.length) {
   chats.push({ ...blank(), title: titleOf(legacy), messages: legacy, updated: legacy.at(-1).time });
   localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
 }
-localStorage.removeItem('goggins.chat');
+localStorage.removeItem('dogged.chat');
 
 /** The open chat. */
 export let chat = chats.find((c) => c.id === localStorage.getItem(CURRENT_KEY)) ?? chats[0] ?? blank();
@@ -91,7 +91,7 @@ export function drop(c) {
   chats.splice(at, 1);
   deleted.push({ id: c.id, at: stamp(c) });
   deleted.splice(0, deleted.length - 100);
-  localStorage.removeItem(`goggins.draft.${c.id}`);
+  localStorage.removeItem(`dogged.draft.${c.id}`);
   return at;
 }
 

@@ -1,7 +1,7 @@
 use super::label::{LABEL_CHARS, command_label, label, truncate};
 use super::*;
 
-const ROOT: &str = "/var/home/u/.local/share/goggins/memory";
+const ROOT: &str = "/var/home/u/.local/share/dogged/memory";
 
 fn run(lines: &[&str]) -> (Registry, Option<String>) {
     let r = Registry::default();
@@ -19,9 +19,9 @@ fn agy_stream_gives_steps_draft_and_answer() {
         r#"{"event":"init","conversation_id":"c","init":{"cwd":"/tmp"}}"#,
         r#"{"event":"step_update","step_update":{"step_index":0,"state":"DONE","step_type":"user_input"}}"#,
         r#"{"event":"step_update","step_update":{"step_index":1,"state":"ACTIVE","step_type":"agent_response","text_delta":"Let me look."}}"#,
-        r#"{"event":"step_update","step_update":{"step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"run_command","tool_info":{"name":"run_command","parameters":{"CommandLine":"goggins search \"running plan\""}}}}"#,
-        r#"{"event":"step_update","step_update":{"step_index":2,"state":"DONE","step_type":"tool","tool_name":"run_command","tool_info":{"name":"run_command","parameters":{"CommandLine":"goggins search \"running plan\""},"output":"x"}}}"#,
-        r#"{"event":"step_update","step_update":{"step_index":3,"state":"ACTIVE","step_type":"tool","tool_info":{"name":"view_file","parameters":{"AbsolutePath":"/var/home/u/.local/share/goggins/memory/commitments.md"}}}}"#,
+        r#"{"event":"step_update","step_update":{"step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"run_command","tool_info":{"name":"run_command","parameters":{"CommandLine":"dogged search \"running plan\""}}}}"#,
+        r#"{"event":"step_update","step_update":{"step_index":2,"state":"DONE","step_type":"tool","tool_name":"run_command","tool_info":{"name":"run_command","parameters":{"CommandLine":"dogged search \"running plan\""},"output":"x"}}}"#,
+        r#"{"event":"step_update","step_update":{"step_index":3,"state":"ACTIVE","step_type":"tool","tool_info":{"name":"view_file","parameters":{"AbsolutePath":"/var/home/u/.local/share/dogged/memory/commitments.md"}}}}"#,
         r#"{"event":"step_update","step_update":{"step_index":4,"state":"ACTIVE","step_type":"agent_response","text_delta":"The current "}}"#,
         r#"{"event":"step_update","step_update":{"step_index":4,"state":"DONE","step_type":"agent_response","text_delta":"plan holds.\n"}}"#,
         r#"{"event":"result","result":{"status":"SUCCESS","response":"The current plan holds.\n"}}"#,
@@ -35,7 +35,7 @@ fn agy_stream_gives_steps_draft_and_answer() {
             "Reading commitments.md"
         ]
     );
-    assert_eq!(v.steps[1].input, "goggins search \"running plan\"");
+    assert_eq!(v.steps[1].input, "dogged search \"running plan\"");
     assert_eq!(v.steps[1].output, "x");
     assert_eq!(v.steps[1].state, StepState::Done);
     assert_eq!(v.steps[2].state, StepState::Running);
@@ -45,17 +45,17 @@ fn agy_stream_gives_steps_draft_and_answer() {
 }
 
 #[test]
-fn a_chained_line_is_named_by_its_goggins_command_or_its_first() {
+fn a_chained_line_is_named_by_its_dogged_command_or_its_first() {
     assert_eq!(
-        command_label(r#"ls -la && goggins search "push-up" || true"#),
+        command_label(r#"ls -la && dogged search "push-up" || true"#),
         "Searching memory for push-up"
     );
     assert_eq!(
         command_label("ls -la domains; find journal | head"),
         "Running ls -la domains"
     );
-    assert_eq!(command_label("goggins screen"), "Looking at your screen");
-    assert_eq!(command_label("goggins schedule add x y z"), "Setting up a schedule");
+    assert_eq!(command_label("dogged screen"), "Looking at your screen");
+    assert_eq!(command_label("dogged schedule add x y z"), "Setting up a schedule");
     let outside = serde_json::json!({"Path": "/home/me/data/attachments/1/list.txt"});
     assert_eq!(label("read_file", &outside, Path::new("/m")), "Reading list.txt");
     let root = Path::new(ROOT);
@@ -67,7 +67,7 @@ fn a_chained_line_is_named_by_its_goggins_command_or_its_first() {
 fn agy_answer_leaves_out_what_was_said_before_the_tools() {
     let (_, answer) = run(&[
         r#"{"event":"step_update","step_update":{"step_index":1,"state":"DONE","step_type":"agent_response","text_delta":"Hold on, taking a look."}}"#,
-        r#"{"event":"step_update","step_update":{"step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"run_command","tool_info":{"name":"run_command","parameters":{"CommandLine":"goggins screen"}}}}"#,
+        r#"{"event":"step_update","step_update":{"step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"run_command","tool_info":{"name":"run_command","parameters":{"CommandLine":"dogged screen"}}}}"#,
         r#"{"event":"step_update","step_update":{"step_index":3,"state":"DONE","step_type":"agent_response","text_delta":"You are on YouTube."}}"#,
         r#"{"event":"result","result":{"status":"SUCCESS","response":"Hold on, taking a look.You are on YouTube."}}"#,
     ]);
@@ -94,7 +94,7 @@ fn claude_stream_gives_steps_draft_and_answer() {
     let (r, answer) = run(&[
         r#"{"type":"system","subtype":"init","session_id":"s1"}"#,
         &a,
-        r#"{"type":"assistant","message":{"content":[{"type":"text","text":"Checking."},{"type":"tool_use","name":"Edit","input":{"file_path":"/var/home/u/.local/share/goggins/memory/journal/today.md"}}]}}"#,
+        r#"{"type":"assistant","message":{"content":[{"type":"text","text":"Checking."},{"type":"tool_use","name":"Edit","input":{"file_path":"/var/home/u/.local/share/dogged/memory/journal/today.md"}}]}}"#,
         r#"{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","input":{"command":"git log --oneline\nwc -l x"}}]}}"#,
         &b,
         r#"{"type":"result","subtype":"success","is_error":false,"result":"Done."}"#,

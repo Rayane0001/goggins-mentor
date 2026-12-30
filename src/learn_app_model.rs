@@ -25,7 +25,7 @@ pub fn adopt(dir: &Path, from: &Path) -> io::Result<bool> {
     if !whole || dest.exists() {
         return Ok(false);
     }
-    let stage = dir.join(".goggins-adopt");
+    let stage = dir.join(".dogged-adopt");
     let _ = fs::remove_dir_all(&stage);
     fs::create_dir_all(&stage)?;
     for f in MODEL_FILES {

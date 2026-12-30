@@ -91,7 +91,7 @@ for (const vp of VIEWPORTS) {
       window.__turns = [];
       document.addEventListener('voiceturn', (e) => window.__turns.push(e.detail.text));
     });
-    await page.evaluate(() => window.dispatchEvent(new Event('goggins-voice-trigger')));
+    await page.evaluate(() => window.dispatchEvent(new Event('dogged-voice-trigger')));
     await voiceStatus.getByText('Waiting for the microphone').waitFor(T);
     // Quiet, half a second of voice, then quiet for good.
     await page.evaluate(() => {
@@ -178,7 +178,7 @@ for (const vp of VIEWPORTS) {
     await listen.getByText('Stop reading').waitFor(T);
     await listen.getByText('Listen').waitFor({ timeout: 15000 });
     const spoken = await page.evaluate(() => window.__spoken);
-    assert(spoken[0] === 'Plan' && spoken.includes('Do the hard thing first, then rest.') && !spoken.some((s) => s.includes('goggins ask')), JSON.stringify(spoken.slice(0, 4)));
+    assert(spoken[0] === 'Plan' && spoken.includes('Do the hard thing first, then rest.') && !spoken.some((s) => s.includes('dogged ask')), JSON.stringify(spoken.slice(0, 4)));
     await page.evaluate(() => { window.__spoken = []; });
     await listen.click(T);
     await listen.getByText('Stop reading').waitFor(T);
@@ -210,14 +210,14 @@ for (const vp of VIEWPORTS) {
     const orig = window.__TAURI__.core.invoke;
     const local = { voice_status: () => ({ mode: 'local', model: { status: 'ready' } }), voice_start: () => null,
       voice_stop: () => { window.__stops = (window.__stops || 0) + 1; return 'hello from the desk'; },
-      shortcuts_bind: () => 'Hold to talk to goggins: Ctrl+Space. Stop goggins: no keys yet',
+      shortcuts_bind: () => 'Hold to talk to Dogged: Ctrl+Space. Stop Dogged: no keys yet',
       wake_set: (a) => { window.__wakeOn = a.enabled; return null; }, wake_listen: (a) => { window.__wakeFor = a.listenFor; (window.__wakeLog ??= []).push(a.listenFor); return null; } };
     window.__TAURI__.core.invoke = (cmd, a) => (local[cmd] ? Promise.resolve(local[cmd](a)) : orig(cmd, a));
     window.__TAURI__.event.listen = async (name, cb) => { if (name === 'voice-event') window.__voiceEvent = cb; return () => {}; };
     window.__turns = [];
     document.addEventListener('voiceturn', (e) => window.__turns.push(e.detail.text));
   });
-  const handsFree = () => page.evaluate(() => window.dispatchEvent(new Event('goggins-voice-trigger')));
+  const handsFree = () => page.evaluate(() => window.dispatchEvent(new Event('dogged-voice-trigger')));
   await check('desktop', 'voice: the mic stays on through a long pause, and Stop sends the turn', async () => {
     await page.click('#mic-btn', T);
     await page.locator('#voice-status').getByText('Listening').waitFor(T);
@@ -257,15 +257,15 @@ for (const vp of VIEWPORTS) {
     });
     await page.waitForFunction(() => window.__turns.length === 1, null, T);
   });
-  await check('desktop', 'wake: turned on in Settings, "Hey Goggins" opens the chat into a voice turn it does not hear', async () => {
+  await check('desktop', 'wake: turned on in Settings, "Hey Dogged" opens the chat into a voice turn it does not hear', async () => {
     await go('settings');
     await page.click('#wake-btn', T);
     await page.locator('#wake-btn[aria-pressed="true"]').waitFor(T);
-    assert(await page.evaluate(() => window.__wakeOn === true && localStorage.getItem('goggins.wake')), 'not turned on and kept');
+    assert(await page.evaluate(() => window.__wakeOn === true && localStorage.getItem('dogged.wake')), 'not turned on and kept');
     await go('today');
     await page.evaluate(() => { window.__wakeLog = []; window.__events.wake({ payload: null }); });
     await page.locator('#view-chat #voice-status').getByText('Listening').waitFor(T);
-    // "name" while the turn starts would drop the words said right after "Hey Goggins".
+    // "name" while the turn starts would drop the words said right after "Hey Dogged".
     const log = await page.evaluate(() => window.__wakeLog);
     assert(log.length && log.every((m) => m === 'nothing'), `during the turn the spotter was told ${log}`);
     await page.locator('#prompt-input').press('Escape');
@@ -287,7 +287,7 @@ for (const vp of VIEWPORTS) {
     await page.evaluate(() => window.__events.shortcut({ payload: { id: 'talk', pressed: false } }));
     await page.waitForFunction(() => window.__turns.length === 1, null, T);
   });
-  await check('desktop', 'stop: the stop shortcut or "stop goggins" silences a reply read aloud, and a turn saying only "stop" is not sent', async () => {
+  await check('desktop', 'stop: the stop shortcut or "stop Dogged" silences a reply read aloud, and a turn saying only "stop" is not sent', async () => {
     await page.evaluate(async () => {
       const orig = window.__TAURI__.core.invoke;
       window.__TAURI__.core.invoke = (cmd, a) => (a?.path === '/speak' ? new Promise(() => {}) : orig(cmd, a));

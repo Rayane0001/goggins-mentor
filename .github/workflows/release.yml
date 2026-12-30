@@ -35,14 +35,14 @@ jobs:
             patchelf file xdg-utils gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio
       - run: |
           cargo build --release --locked
-          dir=goggins-daemon-linux-x86_64
+          dir=dogged-daemon-linux-x86_64
           mkdir -p out "$dir"
-          cp target/release/goggins packaging/* LICENSE "$dir"
+          cp target/release/dogged packaging/* LICENSE "$dir"
           tar -czf "out/$dir.tar.gz" "$dir"
       - run: |
           cargo install tauri-cli --version "$TAURI_CLI" --locked
           app/build-appimage.sh
-          cp app/src-tauri/target/release/bundle/appimage/*.AppImage out/goggins-x86_64.AppImage
+          cp app/src-tauri/target/release/bundle/appimage/*.AppImage out/dogged-x86_64.AppImage
       - uses: actions/upload-artifact@v7
         with:
           name: linux
@@ -60,8 +60,8 @@ jobs:
           PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           : "${KEYSTORE:?secret ANDROID_KEYSTORE is missing, see docs/release.md}" "${PASSWORD:?secret ANDROID_KEYSTORE_PASSWORD is missing}"
-          base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/goggins.jks"
-          printf 'storeFile=%s\npassword=%s\nkeyAlias=upload\n' "$RUNNER_TEMP/goggins.jks" "$PASSWORD" > app/src-tauri/gen/android/keystore.properties
+          base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/dogged.jks"
+          printf 'storeFile=%s\npassword=%s\nkeyAlias=upload\n' "$RUNNER_TEMP/dogged.jks" "$PASSWORD" > app/src-tauri/gen/android/keystore.properties
       - run: |
           rustup target add aarch64-linux-android armv7-linux-androideabi
           cargo install tauri-cli --version "$TAURI_CLI" --locked
@@ -70,7 +70,7 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out"
           cargo tauri android build --apk --target aarch64 --target armv7
-          cp gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk "$GITHUB_WORKSPACE/out/goggins-android.apk"
+          cp gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk "$GITHUB_WORKSPACE/out/dogged-android.apk"
       - uses: actions/upload-artifact@v7
         with:
           name: android

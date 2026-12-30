@@ -44,8 +44,8 @@ pub fn init(p: &Paths) -> anyhow::Result<()> {
     if !p.memory.join(".git").exists() {
         git(p, &["init"])?;
     }
-    git(p, &["config", "user.name", "goggins"])?;
-    git(p, &["config", "user.email", "goggins@localhost"])?;
+    git(p, &["config", "user.name", "dogged"])?;
+    git(p, &["config", "user.email", "dogged@localhost"])?;
 
     for &(name, content) in SEED_FILES {
         let path = p.memory.join(name);
@@ -156,8 +156,8 @@ pub enum Refused {
 impl std::fmt::Display for Refused {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            Refused::Invalid => "That is not a change goggins made.",
-            Refused::Unknown => "goggins has no record of that change.",
+            Refused::Invalid => "That is not a change Dogged made.",
+            Refused::Unknown => "Dogged has no record of that change.",
             Refused::AlreadyUndone => "That change is already undone.",
             Refused::Conflict => {
                 "Later changes edited the same lines, so this one cannot be undone alone. Undo the later ones first."

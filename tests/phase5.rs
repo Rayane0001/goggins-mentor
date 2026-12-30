@@ -3,7 +3,7 @@ use std::time::Instant;
 
 use axum::http::StatusCode;
 use base64::prelude::{BASE64_STANDARD, Engine};
-use goggins::markdown::{format_date, today_days};
+use dogged::markdown::{format_date, today_days};
 use serde_json::json;
 
 mod common;
@@ -81,7 +81,7 @@ async fn sync_chats_notifications_and_screen_privacy() {
             "/notify",
             Some(TOKEN),
             &[],
-            Some(json!({ "kind": "call", "title": "Goggins", "body": "Get up now." })),
+            Some(json!({ "kind": "call", "title": "Dogged", "body": "Get up now." })),
         )
         .await
     });

@@ -50,7 +50,7 @@ function renderCommitments({ today, items }, fresh = null) {
   if (!rows.length) {
     const block = el('div', 'm-block');
     block.dataset.state = 'empty';
-    block.append(el('p', 'm-prose', 'Nothing to hold you to yet. Tell goggins what you will do, and by when.'));
+    block.append(el('p', 'm-prose', 'Nothing to hold you to yet. Tell Dogged what you will do, and by when.'));
     list.replaceChildren(block);
     return;
   }
@@ -94,7 +94,7 @@ async function setKept(c, btn) {
       await enqueue('POST', '/commitments', change);
       renderCommitments(shown);
       delete status.dataset.state;
-      status.textContent = 'Saved on this device. It will be sent when goggins is reachable.';
+      status.textContent = 'Saved on this device. It will be sent when Dogged is reachable.';
       return;
     }
     renderCommitments(before);
@@ -115,7 +115,7 @@ async function loadCommitments() {
   }
 }
 
-/** The agy subscription quota, read on the computer that runs goggins. */
+/** The agy subscription quota, read on the computer that runs Dogged. */
 async function loadQuota() {
   const box = $('quota');
   box.textContent = '';

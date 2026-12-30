@@ -39,7 +39,7 @@ impl Drop for PocketServer {
 }
 
 fn find_pocket_voice(voice_dir: &Path, voices_dir: &Path) -> Option<(PathBuf, bool)> {
-    let preferred = voices_dir.join("goggins.safetensors");
+    let preferred = voices_dir.join("dogged.safetensors");
     if preferred.is_file() {
         return Some((preferred, true));
     }
@@ -54,7 +54,7 @@ fn find_pocket_voice(voice_dir: &Path, voices_dir: &Path) -> Option<(PathBuf, bo
                     && p.extension().and_then(|e| e.to_str()) == Some("safetensors")
                     && p.file_stem()
                         .and_then(|s| s.to_str())
-                        .is_some_and(|s| s.starts_with("goggins"))
+                        .is_some_and(|s| s.starts_with("dogged"))
             })
             .collect();
         files.sort();
@@ -63,7 +63,7 @@ fn find_pocket_voice(voice_dir: &Path, voices_dir: &Path) -> Option<(PathBuf, bo
         }
     }
     let data_dir = voice_dir.parent()?;
-    for name in ["tts/goggins_ref.wav", "tts/ref.wav"] {
+    for name in ["tts/dogged_ref.wav", "tts/ref.wav"] {
         let candidate = data_dir.join(name);
         if candidate.is_file() {
             return Some((candidate, false));
@@ -87,7 +87,7 @@ fn pocket_paths(voice_dir: &Path) -> Option<(PathBuf, PathBuf, PathBuf)> {
 impl PocketServer {
     fn start(voice_dir: &Path, bin: &Path, model: &Path, voices_dir: &Path) -> anyhow::Result<Self> {
         let (voice_path, is_state) = find_pocket_voice(voice_dir, voices_dir)
-            .ok_or_else(|| anyhow!("no Goggins voice state or reference wav found"))?;
+            .ok_or_else(|| anyhow!("no Dogged voice state or reference wav found"))?;
 
         let listener = TcpListener::bind("127.0.0.1:0").context("binding port for tts-server")?;
         let port = listener.local_addr()?.port();
@@ -115,7 +115,7 @@ impl PocketServer {
         let mut server = Self {
             child,
             port,
-            voice: "goggins".into(),
+            voice: "dogged".into(),
             last_used: Instant::now(),
         };
 
@@ -140,7 +140,7 @@ impl PocketServer {
             ("wav_b64", Duration::from_secs(30))
         };
         let body = json!({
-            "name": "goggins",
+            "name": "dogged",
             field: BASE64_STANDARD.encode(bytes),
         })
         .to_string();
@@ -901,7 +901,7 @@ fn phonemes(text: &str) -> anyhow::Result<String> {
                 .output()
                 .map_err(|e| match e.kind() {
                     std::io::ErrorKind::NotFound => {
-                        anyhow!("Speaking needs espeak-ng on the computer that runs goggins. Install the espeak-ng package.")
+                        anyhow!("Speaking needs espeak-ng on the computer that runs Dogged. Install the espeak-ng package.")
                     }
                     _ => anyhow!("Could not run espeak-ng: {e}"),
                 })?;
@@ -1087,7 +1087,7 @@ mod tests {
         *speaker.pocket.lock().unwrap() = Some(PocketServer {
             child,
             port: 1,
-            voice: "goggins".into(),
+            voice: "dogged".into(),
             last_used: Instant::now() - Duration::from_secs(600),
         });
         let guard = StreamGuard::acquire(speaker.active_streams.clone(), speaker.pocket.clone());

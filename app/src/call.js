@@ -6,7 +6,7 @@ import { syncNow } from './offline.js';
 import { speak, stopSpeaking, unlockAudio } from './speak.js';
 import { startVoice } from './voice.js';
 
-const SEEN_KEY = 'goggins.seenNotifications';
+const SEEN_KEY = 'dogged.seenNotifications';
 let activeCall = null;
 let ringTimer = 0;
 let pollTimer = 0;
@@ -53,7 +53,7 @@ function stopRingtone() {
 export function showIncomingCall(notif) {
   if (!notif) return;
   activeCall = notif;
-  $('call-title').textContent = notif.title || 'Goggins';
+  $('call-title').textContent = notif.title || 'Dogged';
   $('call-body').textContent = notif.body || 'Incoming voice call';
   $('call-overlay').hidden = false;
   setCalling(true);
@@ -82,7 +82,7 @@ async function handleNotifications(list = []) {
       $('more-badge').hidden = false;
       invoke('desktop_notify', { title: n.title || 'Approval needed', body: n.body || '' }).catch(() => {});
     } else {
-      invoke('desktop_notify', { title: n.title || 'goggins', body: n.body || '' }).catch(() => {});
+      invoke('desktop_notify', { title: n.title || 'Dogged', body: n.body || '' }).catch(() => {});
     }
   }
 }
@@ -121,8 +121,8 @@ export async function checkNotifications() {
   } catch {}
 }
 
-document.addEventListener('goggins-notifications', ({ detail }) => handleNotifications(detail));
-window.addEventListener('goggins-voice-trigger', async () => {
+document.addEventListener('dogged-notifications', ({ detail }) => handleNotifications(detail));
+window.addEventListener('dogged-voice-trigger', async () => {
   await showView('chat');
   startVoice(true);
 });

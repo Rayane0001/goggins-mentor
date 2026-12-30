@@ -1,4 +1,4 @@
-package dev.rayane.goggins
+package dev.rayane.dogged
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -15,8 +15,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Foreground service polling goggins notifications and calls over Tailscale (no FCM). */
-class GogginsSyncService : Service() {
+/** Foreground service polling Dogged notifications and calls over Tailscale (no FCM). */
+class DoggedSyncService : Service() {
   private val running = AtomicBoolean(false)
   private var worker: Thread? = null
   private val seen = LinkedHashSet<String>()
@@ -82,7 +82,7 @@ class GogginsSyncService : Service() {
               postNotification(
                 id = id,
                 kind = item.optString("kind", "alert"),
-                title = item.optString("title", "goggins"),
+                title = item.optString("title", "dogged"),
                 body = item.optString("body", ""),
               )
             }
@@ -126,8 +126,8 @@ class GogginsSyncService : Service() {
       PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
     return NotificationCompat.Builder(this, CH_SYNC)
-      .setSmallIcon(R.drawable.ic_stat_goggins)
-      .setContentTitle("goggins connected")
+      .setSmallIcon(R.drawable.ic_stat_dogged)
+      .setContentTitle("Dogged connected")
       .setContentText("Listening over Tailscale")
       .setOngoing(true)
       .setContentIntent(open)
@@ -139,9 +139,9 @@ class GogginsSyncService : Service() {
     val intent = Intent(this, MainActivity::class.java).apply {
       flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
       if (kind == "call") {
-        putExtra("goggins_call_id", id)
-        putExtra("goggins_call_title", title)
-        putExtra("goggins_call_body", body)
+        putExtra("dogged_call_id", id)
+        putExtra("dogged_call_title", title)
+        putExtra("dogged_call_body", body)
       }
     }
     val pi = PendingIntent.getActivity(
@@ -152,7 +152,7 @@ class GogginsSyncService : Service() {
     )
     val channel = if (kind == "call") CH_CALLS else CH_ALERTS
     val builder = NotificationCompat.Builder(this, channel)
-      .setSmallIcon(R.drawable.ic_stat_goggins)
+      .setSmallIcon(R.drawable.ic_stat_dogged)
       .setContentTitle(title)
       .setContentText(body)
       .setAutoCancel(true)
@@ -166,12 +166,12 @@ class GogginsSyncService : Service() {
   }
 
   companion object {
-    const val PREFS_NAME = "goggins_sync"
+    const val PREFS_NAME = "dogged_sync"
     const val KEY_SERVER_URL = "server_url"
     const val KEY_TOKEN = "token"
     private const val FG_ID = 7717
-    private const val CH_SYNC = "goggins_sync"
-    private const val CH_ALERTS = "goggins_alerts"
-    private const val CH_CALLS = "goggins_calls"
+    private const val CH_SYNC = "dogged_sync"
+    private const val CH_ALERTS = "dogged_alerts"
+    private const val CH_CALLS = "dogged_calls"
   }
 }

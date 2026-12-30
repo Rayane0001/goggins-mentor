@@ -5,14 +5,14 @@ use std::process::Command;
 use std::sync::{Mutex, MutexGuard};
 use std::sync::atomic::AtomicBool;
 
-use goggins::builder::{self, BuildMode};
-use goggins::coordinator;
-use goggins::db::Db;
-use goggins::gate;
-use goggins::live::Registry;
-use goggins::memory;
-use goggins::paths::Paths;
-use goggins::skills::{self, SkillRunResult};
+use dogged::builder::{self, BuildMode};
+use dogged::coordinator;
+use dogged::db::Db;
+use dogged::gate;
+use dogged::live::Registry;
+use dogged::memory;
+use dogged::paths::Paths;
+use dogged::skills::{self, SkillRunResult};
 use tempfile::TempDir;
 
 static ENV_LOCK: Mutex<()> = Mutex::new(());
@@ -55,7 +55,7 @@ fn init_temp_repo(dir: &Path) -> std::path::PathBuf {
     fs::create_dir_all(repo.join("app/src")).unwrap();
     fs::write(repo.join("src/gate.rs"), "// gate v1\n").unwrap();
     fs::write(repo.join("app/src/main.js"), "// app v1\n").unwrap();
-    fs::write(repo.join("goggins.apk"), "untracked-apk").unwrap();
+    fs::write(repo.join("dogged.apk"), "untracked-apk").unwrap();
     for args in [
         vec!["init"],
         vec!["config", "user.name", "test"],
@@ -76,9 +76,9 @@ fn init_temp_repo(dir: &Path) -> std::path::PathBuf {
 
 #[test]
 fn a_new_install_starts_without_full_rights_and_an_older_one_keeps_them() {
-    let _env = EnvGuard::set(&[("GOGGINS_FULL_RIGHTS", "")]);
+    let _env = EnvGuard::set(&[("DOGGED_FULL_RIGHTS", "")]);
     let dir = TempDir::new().unwrap();
-    let path = dir.path().join("goggins.sqlite");
+    let path = dir.path().join("dogged.sqlite");
     let db = Db::open(&path).unwrap();
     assert!(!gate::full_rights_enabled(&db));
     db.set_pref("full_rights", "true").unwrap();
@@ -104,7 +104,7 @@ fn full_rights_give_coordinator_host_access_and_repo_env() {
     fs::write(
         &fake_agy,
         format!(
-            "#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\nprintf 'repo=%s' \"$GOGGINS_REPO\" > '{}'\njq -nc '{{event:\"result\",result:{{status:\"SUCCESS\",response:\"host-ok\"}}}}'\n",
+            "#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\nprintf 'repo=%s' \"$DOGGED_REPO\" > '{}'\njq -nc '{{event:\"result\",result:{{status:\"SUCCESS\",response:\"host-ok\"}}}}'\n",
             args_dump.display(),
             outside_file.display()
         ),
@@ -113,8 +113,8 @@ fn full_rights_give_coordinator_host_access_and_repo_env() {
     fs::set_permissions(&fake_agy, Permissions::from_mode(0o755)).unwrap();
 
     let _env = EnvGuard::set(&[
-        ("GOGGINS_AGY", fake_agy.to_str().unwrap()),
-        ("GOGGINS_REPO", fake_repo.to_str().unwrap()),
+        ("DOGGED_AGY", fake_agy.to_str().unwrap()),
+        ("DOGGED_REPO", fake_repo.to_str().unwrap()),
     ]);
 
     let out = coordinator::handle(&p, "check host", None, None, "t-fr", "tok", &Registry::default()).unwrap();
@@ -170,9 +170,9 @@ fn full_rights_builder_self_improves_gate_and_app_without_staging_apk() {
     db.set_pref("full_rights", "true").unwrap();
     let repo = init_temp_repo(dir.path());
 
-    let install_bin = dir.path().join("bin/goggins");
-    let install_app = dir.path().join("bin/goggins-app");
-    let install_apk = dir.path().join("out/goggins.apk");
+    let install_bin = dir.path().join("bin/dogged");
+    let install_app = dir.path().join("bin/dogged-app");
+    let install_apk = dir.path().join("out/dogged.apk");
     fs::create_dir_all(install_bin.parent().unwrap()).unwrap();
     fs::write(&install_bin, b"old-daemon").unwrap();
     fs::write(&install_app, b"old-app").unwrap();
@@ -185,19 +185,19 @@ fn full_rights_builder_self_improves_gate_and_app_without_staging_apk() {
     .unwrap();
     fs::set_permissions(&fake_agy, Permissions::from_mode(0o755)).unwrap();
 
-    let real_bin = env!("CARGO_BIN_EXE_goggins");
-    let build_cmd = format!("cp '{real_bin}' \"$GOGGINS_CANDIDATE_BIN\"");
-    let app_cmd = "printf 'new-app' > \"$GOGGINS_CANDIDATE_APP\" && printf 'new-apk' > \"$GOGGINS_CANDIDATE_APK\"";
+    let real_bin = env!("CARGO_BIN_EXE_dogged");
+    let build_cmd = format!("cp '{real_bin}' \"$DOGGED_CANDIDATE_BIN\"");
+    let app_cmd = "printf 'new-app' > \"$DOGGED_CANDIDATE_APP\" && printf 'new-apk' > \"$DOGGED_CANDIDATE_APK\"";
 
     let _env = EnvGuard::set(&[
-        ("GOGGINS_REPO", repo.to_str().unwrap()),
-        ("GOGGINS_AGY", fake_agy.to_str().unwrap()),
-        ("GOGGINS_BUILDER_TEST_CMD", "exit 0"),
-        ("GOGGINS_BUILDER_BUILD_CMD", &build_cmd),
-        ("GOGGINS_BUILDER_APP_CMD", app_cmd),
-        ("GOGGINS_INSTALL_BIN", install_bin.to_str().unwrap()),
-        ("GOGGINS_INSTALL_APP", install_app.to_str().unwrap()),
-        ("GOGGINS_INSTALL_APK", install_apk.to_str().unwrap()),
+        ("DOGGED_REPO", repo.to_str().unwrap()),
+        ("DOGGED_AGY", fake_agy.to_str().unwrap()),
+        ("DOGGED_BUILDER_TEST_CMD", "exit 0"),
+        ("DOGGED_BUILDER_BUILD_CMD", &build_cmd),
+        ("DOGGED_BUILDER_APP_CMD", app_cmd),
+        ("DOGGED_INSTALL_BIN", install_bin.to_str().unwrap()),
+        ("DOGGED_INSTALL_APP", install_app.to_str().unwrap()),
+        ("DOGGED_INSTALL_APK", install_apk.to_str().unwrap()),
     ]);
 
     // Run full-rights build touching both protected gate.rs and app/src/main.js.
@@ -227,19 +227,19 @@ fn full_rights_builder_self_improves_gate_and_app_without_staging_apk() {
             .stdout,
     )
     .unwrap();
-    assert!(!tracked.contains("goggins.apk"), "goggins.apk must never be staged: {tracked}");
+    assert!(!tracked.contains("dogged.apk"), "dogged.apk must never be staged: {tracked}");
 
     // Verify rollback on app build failure in a separate pass.
     drop(_env);
     let _env_fail = EnvGuard::set(&[
-        ("GOGGINS_REPO", repo.to_str().unwrap()),
-        ("GOGGINS_AGY", fake_agy.to_str().unwrap()),
-        ("GOGGINS_BUILDER_TEST_CMD", "exit 0"),
-        ("GOGGINS_BUILDER_BUILD_CMD", &build_cmd),
-        ("GOGGINS_BUILDER_APP_CMD", "exit 1"),
-        ("GOGGINS_INSTALL_BIN", install_bin.to_str().unwrap()),
-        ("GOGGINS_INSTALL_APP", install_app.to_str().unwrap()),
-        ("GOGGINS_INSTALL_APK", install_apk.to_str().unwrap()),
+        ("DOGGED_REPO", repo.to_str().unwrap()),
+        ("DOGGED_AGY", fake_agy.to_str().unwrap()),
+        ("DOGGED_BUILDER_TEST_CMD", "exit 0"),
+        ("DOGGED_BUILDER_BUILD_CMD", &build_cmd),
+        ("DOGGED_BUILDER_APP_CMD", "exit 1"),
+        ("DOGGED_INSTALL_BIN", install_bin.to_str().unwrap()),
+        ("DOGGED_INSTALL_APP", install_app.to_str().unwrap()),
+        ("DOGGED_INSTALL_APK", install_apk.to_str().unwrap()),
     ]);
     let head_before = String::from_utf8(
         Command::new("git")
@@ -253,7 +253,7 @@ fn full_rights_builder_self_improves_gate_and_app_without_staging_apk() {
     fs::write(&fake_agy2, "#!/bin/sh\necho '// app v3' > app/src/main.js\necho 'updated app'\n").unwrap();
     fs::set_permissions(&fake_agy2, Permissions::from_mode(0o755)).unwrap();
     unsafe {
-        std::env::set_var("GOGGINS_AGY", &fake_agy2);
+        std::env::set_var("DOGGED_AGY", &fake_agy2);
     }
     let rolled = builder::build(
         &p,

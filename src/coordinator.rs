@@ -24,7 +24,7 @@ const DEFAULT_TIMEOUT_SECS: u64 = 3660;
 const PRINT_TIMEOUT: &str = "3600s";
 const SESSION_LOST: &str =
     "The earlier session could not be resumed, so this reply starts from the chat's text.";
-/// Claude tools for a Coordinator session: its memory files and the `goggins` commands.
+/// Claude tools for a Coordinator session: its memory files and the `dogged` commands.
 const CLAUDE_TOOLS: &str = "Bash,Read,Write,Edit,Glob,Grep";
 const CLAUDE_TOOLS_FULL: &str = "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch";
 const DEFAULT_ADDR: &str = "127.0.0.1:7717";
@@ -167,10 +167,10 @@ pub fn agy_args_full_rights(model: &str, prompt: &str) -> Vec<String> {
 }
 
 fn session_timeout() -> anyhow::Result<Duration> {
-    let secs = match std::env::var("GOGGINS_TIMEOUT_SECS") {
+    let secs = match std::env::var("DOGGED_TIMEOUT_SECS") {
         Ok(v) if !v.is_empty() => v
             .parse::<u64>()
-            .with_context(|| format!("parsing GOGGINS_TIMEOUT_SECS={v:?}"))?,
+            .with_context(|| format!("parsing DOGGED_TIMEOUT_SECS={v:?}"))?,
         _ => DEFAULT_TIMEOUT_SECS,
     };
     Ok(Duration::from_secs(secs))
@@ -187,7 +187,7 @@ pub fn handle(
     task_token: &str,
     live: &Registry,
 ) -> anyhow::Result<Outcome> {
-    // Changes made outside goggins get their own commit, so a stopped session can discard only its own.
+    // Changes made outside Dogged get their own commit, so a stopped session can discard only its own.
     memory::commit(p, "changes made outside a request")?;
     index::update(p)?;
 
@@ -199,16 +199,16 @@ pub fn handle(
         .next()
         .context("no coordinator engine configured")?;
     let timeout = session_timeout()?;
-    let addr = std::env::var("GOGGINS_ADDR")
+    let addr = std::env::var("DOGGED_ADDR")
         .ok()
         .filter(|v| !v.is_empty())
         .unwrap_or_else(|| DEFAULT_ADDR.into());
     let daemon_addr = addr.parse().ok();
     let env: Vec<(String, String)> = vec![
-        ("GOGGINS_TASK_TOKEN".into(), task_token.into()),
-        ("GOGGINS_ADDR".into(), addr),
+        ("DOGGED_TASK_TOKEN".into(), task_token.into()),
+        ("DOGGED_ADDR".into(), addr),
         (
-            "GOGGINS_REPO".into(),
+            "DOGGED_REPO".into(),
             builder::repo_root().to_string_lossy().into_owned(),
         ),
     ];
@@ -279,7 +279,7 @@ pub fn handle(
                 args.extend(["--conversation".into(), id.into()]);
             }
             Launch {
-                program: agents::program("GOGGINS_AGY", "agy"),
+                program: agents::program("DOGGED_AGY", "agy"),
                 args,
                 timeout,
                 extra_ro: agents::ssl_cert_ro(),

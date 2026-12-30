@@ -1,5 +1,5 @@
 // One chat on two devices against a real daemon with a fake agent: `node app/tests/devices.mjs`.
-// The daemon is target/debug/goggins, or GOGGINS_BIN.
+// The daemon is target/debug/dogged, or DOGGED_BIN.
 import { spawn } from 'node:child_process';
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { chromium, url, check, assert, finish } from './mock.mjs';
 
 const T = { timeout: 8000 };
-const dir = mkdtempSync(join(tmpdir(), 'goggins-devices-'));
+const dir = mkdtempSync(join(tmpdir(), 'dogged-devices-'));
 const agy = join(dir, 'agy');
 // Says which session it was given; SLOW works until the file `go` exists.
 writeFileSync(agy, `#!/bin/sh
@@ -24,11 +24,11 @@ echo '{"event":"result","result":{"status":"SUCCESS","response":"session '$seen'
 chmodSync(agy, 0o755);
 const port = await new Promise((r) => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 const base = `http://127.0.0.1:${port}`;
-const env = { ...process.env, GOGGINS_DATA: join(dir, 'data'), GOGGINS_CONFIG: join(dir, 'config'), GOGGINS_CREDS: join(dir, 'config/credentials'), GOGGINS_ADDR: `127.0.0.1:${port}`, GOGGINS_TOKEN: 'tok', GOGGINS_AGY: agy,
+const env = { ...process.env, DOGGED_DATA: join(dir, 'data'), DOGGED_CONFIG: join(dir, 'config'), DOGGED_CREDS: join(dir, 'config/credentials'), DOGGED_ADDR: `127.0.0.1:${port}`, DOGGED_TOKEN: 'tok', DOGGED_AGY: agy,
   // The stand-in agent waits for a file the sandbox would hide.
-  GOGGINS_FULL_RIGHTS: '1' };
-const bin = process.env.GOGGINS_BIN || new URL('../../target/debug/goggins', import.meta.url).pathname;
-await new Promise((r, no) => spawn(bin, ['init'], { env }).on('error', no).on('exit', (code) => (code ? no(new Error(`goggins init: ${code}`)) : r())));
+  DOGGED_FULL_RIGHTS: '1' };
+const bin = process.env.DOGGED_BIN || new URL('../../target/debug/dogged', import.meta.url).pathname;
+await new Promise((r, no) => spawn(bin, ['init'], { env }).on('error', no).on('exit', (code) => (code ? no(new Error(`dogged init: ${code}`)) : r())));
 const start = async () => {
   const p = spawn(bin, ['serve'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
   for (let i = 0; ; i += 1) {
@@ -53,11 +53,11 @@ async function device(size) {
       const r = await fetch(base + path, { method, headers: { ...auth, ...(idempotencyKey && { 'idempotency-key': idempotencyKey }) }, body: body ? JSON.stringify(body) : undefined });
       const text = await r.text();
       return r.ok ? { ok: JSON.parse(text) } : { err: { kind: 'http', status: r.status, message: text } };
-    } catch { return { err: { kind: 'unreachable', status: 0, message: 'Cannot reach goggins.' } }; }
+    } catch { return { err: { kind: 'unreachable', status: 0, message: 'Cannot reach Dogged.' } }; }
   });
   await ctx.addInitScript((at) => {
     const commands = { local_daemon: () => ({ token: 'tok', url: at }), voice_status: () => ({ mode: 'local', model: { status: 'missing' } }),
-      daemon_request: async (args) => { if (window.__cut) throw { kind: 'unreachable', status: 0, message: 'Cannot reach goggins.' }; const { ok, err } = await window.__request(args); if (err) throw err; return ok; } };
+      daemon_request: async (args) => { if (window.__cut) throw { kind: 'unreachable', status: 0, message: 'Cannot reach Dogged.' }; const { ok, err } = await window.__request(args); if (err) throw err; return ok; } };
     window.__TAURI__ = { core: { invoke: async (cmd, args) => commands[cmd]?.(args) ?? null }, event: { listen: async () => () => {} } };
   }, base);
   const page = await ctx.newPage();
@@ -149,7 +149,7 @@ await check(g, 'a phone that loses the network mid-job picks the answer up by it
   daemon.kill('SIGSTOP');
   await phone.page.waitForTimeout(500);
   daemon.kill('SIGCONT');
-  await phone.agent.last().getByText('Cannot reach goggins').waitFor({ timeout: 30000 });
+  await phone.agent.last().getByText('Cannot reach Dogged').waitFor({ timeout: 30000 });
   go();
   await phone.page.evaluate(() => { window.__cut = false; });
   await phone.agent.last().getByText('session conv-1').waitFor({ timeout: 40000 });

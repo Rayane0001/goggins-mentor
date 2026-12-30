@@ -1,7 +1,7 @@
 [Unit]
-Description=goggins weekly review
+Description=Dogged morning show
 
 [Service]
 Type=oneshot
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=%h/.local/bin/goggins ritual weekly --nowait
+ExecStart=%h/.local/bin/dogged ritual morning --nowait

@@ -1,4 +1,4 @@
-// Files sent with a message: picked, pasted or dropped, kept on the computer goggins runs on.
+// Files sent with a message: picked, pasted or dropped, kept on the computer Dogged runs on.
 import { $, api, el, icon } from './core.js';
 import { chat } from './store.js';
 

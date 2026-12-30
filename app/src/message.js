@@ -118,7 +118,7 @@ function fill(entry, v, animate) {
   const pending = entry.status === 'pending';
   v.byline.textContent = '';
   if (entry.role === 'agent') v.byline.append(markSvg(pending));
-  v.byline.append(el('strong', 'visually-hidden', entry.role === 'human' ? 'You' : 'goggins'), el('time', '', clock(entry.time)));
+  v.byline.append(el('strong', 'visually-hidden', entry.role === 'human' ? 'You' : 'Dogged'), el('time', '', clock(entry.time)));
   if (entry.models) v.byline.append(el('span', '', entry.models));
   v.files.replaceChildren(...(entry.role === 'human' ? entry.files ?? [] : []).map((f) => fileChip(f)));
   v.files.hidden = !v.files.childElementCount;

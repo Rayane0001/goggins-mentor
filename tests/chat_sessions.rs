@@ -4,8 +4,8 @@ mod common;
 
 use axum::http::StatusCode;
 use common::{TOKEN, send, setup};
-use goggins::api::AppState;
-use goggins::{schedule, serve};
+use dogged::api::AppState;
+use dogged::{schedule, serve};
 use serde_json::{Value, json};
 
 async fn post(state: &AppState, uri: &str, key: &str, body: Value) -> (StatusCode, Value) {
@@ -114,7 +114,7 @@ async fn an_answer_nobody_waited_for_is_notified() {
     }
     let notes = state.db().notifications_since(0).unwrap();
     assert_eq!(notes.len(), 1);
-    assert_eq!(notes[0].title, "goggins answered");
+    assert_eq!(notes[0].title, "Dogged answered");
 
     let waited = ask(&state, "b", json!({ "text": "SLOW" })).await;
     get(&state, &format!("/jobs/{waited}?wait=25&after=0")).await;

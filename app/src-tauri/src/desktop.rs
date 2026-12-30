@@ -31,7 +31,7 @@ pub fn desktop_notify(title: String, body: String) {
         let _ = std::process::Command::new("notify-send")
             .env_remove("LD_LIBRARY_PATH")
             .env_remove("LD_PRELOAD")
-            .args(["-a", "goggins", &title, &body])
+            .args(["-a", "dogged", &title, &body])
             .spawn();
     }
     #[cfg(not(target_os = "linux"))]

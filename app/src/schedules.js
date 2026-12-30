@@ -1,4 +1,4 @@
-// Requests goggins runs by itself: when, what, and the chat its answers land in.
+// Requests Dogged runs by itself: when, what, and the chat its answers land in.
 import { $, api, confirmButton, el, showError } from './core.js';
 import { openChat, newChat } from './chat.js';
 import { refreshCurrent, screen } from './nav.js';
@@ -12,7 +12,7 @@ const EVERY = [['*-*-*', 'Every day'], ['Mon..Fri', 'Monday to Friday'], ...DAYS
 /** A calendar expression in words, when it is one this screen writes; else as it is. */
 function inWords(calendar) {
   if (calendar === 'hourly') return 'Every hour';
-  // goggins writes the long form systemd prints: `Mon *-*-* 07:00:00`.
+  // Dogged writes the long form systemd prints: `Mon *-*-* 07:00:00`.
   const [, days = '*-*-*', time] = calendar.match(/^(?:(\S+) )?(?:\*-\*-\* )?(\d\d:\d\d)(?::00)?$/) ?? [];
   const every = EVERY.find(([v]) => v === days)?.[1];
   return time && every ? `${every} at ${time}` : calendar;

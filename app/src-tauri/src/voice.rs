@@ -38,11 +38,11 @@ impl Default for VoiceModel {
 
 #[cfg(not(target_os = "android"))]
 pub(crate) fn voice_dir() -> Result<PathBuf, String> {
-    let base = match std::env::var_os("GOGGINS_DATA").filter(|v| !v.is_empty()) {
+    let base = match std::env::var_os("DOGGED_DATA").filter(|v| !v.is_empty()) {
         Some(dir) => PathBuf::from(dir),
         None => {
             let home = std::env::var_os("HOME").ok_or("HOME is not set")?;
-            PathBuf::from(home).join(".local/share/goggins")
+            PathBuf::from(home).join(".local/share/dogged")
         }
     };
     Ok(base.join("voice"))
@@ -75,7 +75,7 @@ pub async fn voice_download_model(app: AppHandle) -> Result<(), String> {
         match learn_app_model::adopt(&dir, &from) {
             Ok(true) => return Ok(()),
             Ok(false) => {}
-            Err(e) => eprintln!("goggins voice: taking learn-app's speech model failed, downloading it: {e}"),
+            Err(e) => eprintln!("Dogged voice: taking learn-app's speech model failed, downloading it: {e}"),
         }
     }
     download_model(&dir, |pct| {
@@ -107,7 +107,7 @@ pub async fn voice_start(
     let res = tauri::async_runtime::spawn_blocking(move || {
         let on_event = move |ev: VoiceEvent| emit_voice_event(&app_cb, &ev);
         #[cfg(debug_assertions)]
-        if let Some(wav) = std::env::var_os("GOGGINS_TEST_VOICE_WAV")
+        if let Some(wav) = std::env::var_os("DOGGED_TEST_VOICE_WAV")
             .map(PathBuf::from)
             .filter(|p| p.is_absolute() && p.is_file())
         {
@@ -120,7 +120,7 @@ pub async fn voice_start(
 
     match res {
         Ok(dict) => {
-            // Said between "Hey Goggins" and this microphone opening: the wake word's own was already recording.
+            // Said between "Hey Dogged" and this microphone opening: the wake word's own was already recording.
             for chunk in wake.take_early().chunks(1_600) {
                 dict.push_samples(chunk);
             }

@@ -77,7 +77,7 @@ impl Voice {
         let adopted = crate::learn_app_model::learn_app_voice_dir()
             .map(|from| crate::learn_app_model::adopt(&dir, &from));
         if let Some(Err(e)) = &adopted {
-            eprintln!("goggins voice: taking learn-app's speech model failed, downloading it: {e}");
+            eprintln!("Dogged voice: taking learn-app's speech model failed, downloading it: {e}");
         }
         if matches!(learn_voice::model_status(&dir), ModelStatus::Ready) {
             return self.status(&dir);
@@ -99,7 +99,7 @@ impl Voice {
                 s.active = false;
                 if let Err(e) = res {
                     s.percent = 0;
-                    eprintln!("goggins voice download: {e:#}");
+                    eprintln!("Dogged voice download: {e:#}");
                 }
             });
         }

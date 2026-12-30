@@ -57,7 +57,7 @@ pub fn start_egress(
     allowed_hosts: Vec<String>,
     daemon_addr: Option<SocketAddr>,
 ) -> anyhow::Result<(NetProxyGuard, PathBuf, Option<PathBuf>)> {
-    let dir = std::env::temp_dir().join(format!("goggins-netproxy-{}", uuid::Uuid::new_v4()));
+    let dir = std::env::temp_dir().join(format!("dogged-netproxy-{}", uuid::Uuid::new_v4()));
     fs::DirBuilder::new()
         .recursive(true)
         .mode(0o700)
@@ -196,7 +196,7 @@ fn handle_egress(mut client: UnixStream, allowed_hosts: &[String]) -> anyhow::Re
 }
 
 fn reply_forbidden(w: &mut impl Write) -> io::Result<()> {
-    let body = "Host blocked by goggins sandbox";
+    let body = "Host blocked by Dogged sandbox";
     write!(
         w,
         "HTTP/1.1 403 Forbidden\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",

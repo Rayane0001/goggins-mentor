@@ -10,7 +10,7 @@ const root = resolve(here, '../..');
 const src = join(root, 'app/src');
 export const { chromium } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_CORE || resolve(root, '../learn-app/node_modules/playwright-core'));
-export const SHOTS = process.env.GOGGINS_SHOTS || '/tmp/goggins-ui';
+export const SHOTS = process.env.DOGGED_SHOTS || '/tmp/dogged-ui';
 await mkdir(SHOTS, { recursive: true });
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
@@ -27,7 +27,7 @@ export const url = `http://127.0.0.1:${server.address().port}/index.html`;
 // The daemon behind `daemon_request`. `window.__fail = n` makes the next n jobs fail.
 export function mockTauri() {
   const ANSWER = ['# Plan', 'Do the **hard** thing first, then `rest`.', '', '- run 5 km', '- read 20 pages', '',
-    '1. wake at 5', '2. cold shower', '', '| Day | Run |', '|---|:-:|', `| Monday | **6** km ${'far'.repeat(60)} |`, '', '```sh', 'goggins ask "what now"', `echo ${'very-long-code-line-'.repeat(12)}`, '```', '',
+    '1. wake at 5', '2. cold shower', '', '| Day | Run |', '|---|:-:|', `| Monday | **6** km ${'far'.repeat(60)} |`, '', '```sh', 'dogged ask "what now"', `echo ${'very-long-code-line-'.repeat(12)}`, '```', '',
     ...Array.from({ length: 30 }, (_, i) => `Line ${i + 1} of a long reply that keeps going to fill the phone screen.`)].join('\n');
   const ids = [];
   const now = Math.floor(Date.now() / 1000);
@@ -41,7 +41,7 @@ export function mockTauri() {
       throw { kind: 'invalid_url', status: 0, message: 'Allowed server addresses: http://127.0.0.1:*, http://localhost:* or https://*.ts.net/*.' };
     }
     if (token !== 'tok') {
-      const refused = { kind: 'unauthorized', status: 401, message: 'goggins refused the pairing key.' };
+      const refused = { kind: 'unauthorized', status: 401, message: 'Dogged refused the pairing key.' };
       // `__slowRefusal` keeps a refused request in flight while the person pairs anew.
       if (window.__slowRefusal) return new Promise((_, no) => setTimeout(() => no(refused), window.__slowRefusal));
       throw refused;
@@ -101,7 +101,7 @@ export function mockTauri() {
         { line: 6, status: 'kept', text: 'An old one', due: null, closed: day(-30) },
       ];
       if (method === 'POST') {
-        if (window.__offline) throw { kind: 'unreachable', status: 0, message: 'Cannot reach goggins (offline).' };
+        if (window.__offline) throw { kind: 'unreachable', status: 0, message: 'Cannot reach Dogged (offline).' };
         if (window.__stale) throw { kind: 'http', status: 409, message: 'That commitment changed since this screen loaded. Refresh and try again.' };
         window.__commitments = window.__commitments.map((c) => (c.line === body.line ? { ...c, status: body.kept ? 'kept' : 'open', closed: body.kept ? today : null } : c));
       }
@@ -166,7 +166,7 @@ export function mockTauri() {
       return btoa(String.fromCharCode(...new Uint8Array(wav.buffer)));
     };
     if (window.__offline && ['/capture', '/sync', '/brief', '/brief/audio', '/approvals', '/chats', '/chats/sync', '/notifications'].includes(p)) {
-      throw { kind: 'unreachable', status: 0, message: 'Cannot reach goggins (offline).' };
+      throw { kind: 'unreachable', status: 0, message: 'Cannot reach Dogged (offline).' };
     }
     if (method === 'POST' && p === '/capture') {
       const seen = (window.__capturedKeys ??= new Set());

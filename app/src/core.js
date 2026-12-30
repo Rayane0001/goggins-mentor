@@ -1,7 +1,7 @@
 // Shared helpers: the daemon bridge, DOM helpers and the Markdown renderer.
 export const DEFAULT_URL = 'http://127.0.0.1:7717';
-export const URL_KEY = 'goggins.serverUrl';
-export const TOKEN_KEY = 'goggins.apiToken';
+export const URL_KEY = 'dogged.serverUrl';
+export const TOKEN_KEY = 'dogged.apiToken';
 export const $ = (id) => document.getElementById(id);
 export const invoke = (cmd, args) => window.__TAURI__.core.invoke(cmd, args);
 export const el = (tag, cls, text) => {
@@ -50,7 +50,7 @@ export async function api(method, path, body = null, key = null) {
 
 // ── Pairing banner ────────────────────────────────────────────────
 
-const NO_KEY = 'This device is not paired yet. Run "goggins token" on your computer and paste its output in Settings.';
+const NO_KEY = 'This device is not paired yet. Run "dogged token" on your computer and paste its output in Settings.';
 // Failures that mean the pairing itself is wrong, not one request.
 export const PAIRING_KINDS = ['missing_config', 'unauthorized', 'unreachable', 'invalid_url'];
 let pairingError = null;
@@ -83,7 +83,7 @@ export function updateBanner() {
 export function pair(serverUrl, token, error = null, source = 'manual') {
   localStorage.setItem(URL_KEY, serverUrl);
   localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem('goggins.source', source);
+  localStorage.setItem('dogged.source', source);
   pairingError = error;
   showBanner();
 }
@@ -118,7 +118,7 @@ function link(text, href) {
   a.rel = 'noreferrer';
   a.addEventListener('click', (event) => {
     event.preventDefault();
-    if (window.GogginsAndroid?.openUrl) window.GogginsAndroid.openUrl(href);
+    if (window.DoggedAndroid?.openUrl) window.DoggedAndroid.openUrl(href);
     else invoke('open_url', { url: href }).catch((err) => setStatus('error', `Could not open the link: ${err}`));
   });
   return a;

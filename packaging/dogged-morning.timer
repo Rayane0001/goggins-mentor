@@ -1,5 +1,5 @@
 [Unit]
-Description=goggins morning show schedule
+Description=Dogged morning show schedule
 
 [Timer]
 OnCalendar=*-*-* 06:30:00

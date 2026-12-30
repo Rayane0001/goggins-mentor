@@ -7,9 +7,9 @@ use anyhow::Context;
 
 use crate::paths::Paths;
 
-/// Return `GOGGINS_TOKEN` when set, otherwise decrypt the `api-token` credential.
+/// Return `DOGGED_TOKEN` when set, otherwise decrypt the `api-token` credential.
 pub fn api_token(p: &Paths) -> anyhow::Result<String> {
-    if let Some(t) = std::env::var("GOGGINS_TOKEN")
+    if let Some(t) = std::env::var("DOGGED_TOKEN")
         .ok()
         .filter(|v| !v.is_empty())
     {

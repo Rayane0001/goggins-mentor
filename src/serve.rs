@@ -63,7 +63,7 @@ fn start_ingest_loop(state: AppState) {
                     }
                 }
                 Ok(_) => {}
-                Err(e) => eprintln!("goggins ingest loop: {e:#}"),
+                Err(e) => eprintln!("dogged ingest loop: {e:#}"),
             }
         }
     });
@@ -80,7 +80,7 @@ fn start_scheduler(state: AppState) {
             match queued {
                 Ok(true) => state.wake.notify_one(),
                 Ok(false) => {}
-                Err(e) => eprintln!("goggins schedules: {e:#}"),
+                Err(e) => eprintln!("Dogged schedules: {e:#}"),
             }
         }
     });
@@ -119,7 +119,7 @@ pub fn start_worker(state: AppState) -> anyhow::Result<JoinHandle<()>> {
                 Err(e) => Err(e),
             };
             if let Err(e) = result {
-                eprintln!("goggins worker: {e:#}");
+                eprintln!("Dogged worker: {e:#}");
                 tokio::time::sleep(Duration::from_secs(1)).await;
             }
         }
@@ -171,7 +171,7 @@ async fn run(state: &AppState, id: &str, request: &str) -> anyhow::Result<()> {
     if let Err(e) = std::fs::remove_dir_all(&screens)
         && e.kind() != std::io::ErrorKind::NotFound
     {
-        eprintln!("goggins worker: removing {}: {e}", screens.display());
+        eprintln!("Dogged worker: removing {}: {e}", screens.display());
     }
 
     let is_morning = state
@@ -233,7 +233,7 @@ async fn run(state: &AppState, id: &str, request: &str) -> anyhow::Result<()> {
     {
         // Asked from an app that has since closed or slept: its device is told.
         let text = failure.or(answer).unwrap_or_default();
-        db.add_notification("alert", "goggins answered", &schedule::preview(&text))?;
+        db.add_notification("alert", "Dogged answered", &schedule::preview(&text))?;
     }
     Ok(())
 }

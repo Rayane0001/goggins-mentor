@@ -156,7 +156,7 @@ await Promise.all(VIEWPORTS.map(async (vp) => {
     await page.setViewportSize({ width: 875, height: 387 });
     await page.evaluate(() => {
       document.querySelector('.banner').hidden = false;
-      document.getElementById('setup-text').textContent = 'Cannot reach goggins. '.repeat(8);
+      document.getElementById('setup-text').textContent = 'Cannot reach Dogged. '.repeat(8);
     });
     const below = () => page.evaluate(() => document.querySelector('.composer-actions').getBoundingClientRect().bottom - innerHeight);
     assert(await below() > 1, 'the banner no longer pushes the composer: this check tests nothing');

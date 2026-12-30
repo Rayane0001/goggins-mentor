@@ -3,11 +3,11 @@ use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::process::Command;
 
-use goggins::db::Db;
-use goggins::ingest::{audio, bank, browser, config, discord, learn_app, whatsapp};
-use goggins::markdown::{format_date, today_days};
-use goggins::paths::Paths;
-use goggins::{archive, graph, index, memory};
+use dogged::db::Db;
+use dogged::ingest::{audio, bank, browser, config, discord, learn_app, whatsapp};
+use dogged::markdown::{format_date, today_days};
+use dogged::paths::Paths;
+use dogged::{archive, graph, index, memory};
 use rusqlite::Connection;
 use tempfile::TempDir;
 
@@ -118,8 +118,8 @@ fn bank_csv_and_ofx_scrubbed_and_in_facts() {
 
     let csv_items = bank::import_file(&csv).unwrap();
     assert_eq!(csv_items.len(), 3);
-    assert!(csv_items[0].body.contains("[removed by goggins: iban]"));
-    assert!(csv_items[1].body.contains("[removed by goggins: card number]"));
+    assert!(csv_items[0].body.contains("[removed by Dogged: iban]"));
+    assert!(csv_items[1].body.contains("[removed by Dogged: card number]"));
     assert!(!csv_items[0].body.contains("FR76 3000"));
     assert!(!csv_items[1].body.contains("4111 1111"));
 

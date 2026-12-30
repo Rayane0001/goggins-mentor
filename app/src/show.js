@@ -2,8 +2,8 @@
 import { $, api, el, renderText, showError } from './core.js';
 import { screen } from './nav.js';
 
-const BRIEF_CACHE_KEY = 'goggins.briefCache';
-const IDB_NAME = 'goggins-cache';
+const BRIEF_CACHE_KEY = 'dogged.briefCache';
+const IDB_NAME = 'dogged-cache';
 const IDB_STORE = 'audio';
 const memAudio = new Map();
 let currentObjectUrl = null;
@@ -35,7 +35,7 @@ async function putAudio(day, b64) {
     db.close();
   } catch {
     if (b64.length < 200_000) {
-      try { localStorage.setItem(`goggins.briefAudio.${day}`, b64); } catch {}
+      try { localStorage.setItem(`dogged.briefAudio.${day}`, b64); } catch {}
     }
   }
 }
@@ -56,7 +56,7 @@ async function getAudio(day) {
       return val;
     }
   } catch {}
-  return localStorage.getItem(`goggins.briefAudio.${day}`) || null;
+  return localStorage.getItem(`dogged.briefAudio.${day}`) || null;
 }
 
 function setAudioSource(b64) {

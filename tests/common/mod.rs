@@ -7,9 +7,9 @@ use std::sync::OnceLock;
 
 use axum::body::{Body, to_bytes};
 use axum::http::{Request, StatusCode, header::AUTHORIZATION};
-use goggins::api::{self, AppState};
-use goggins::memory;
-use goggins::paths::Paths;
+use dogged::api::{self, AppState};
+use dogged::memory;
+use dogged::paths::Paths;
 use serde_json::{Value, json};
 use tempfile::TempDir;
 use tower::ServiceExt;
@@ -26,7 +26,7 @@ case \" $* \" in *' stream-json '*) say() { jq -nc --arg r \"$1\" '{event:\"resu
 echo run >> runs.md
 case \"$2\" in *WRITE-CARD*) echo 'card 4111 1111 1111 1111' > journal/card.md;; esac
 case \"$2\" in *'Earlier in this conversation'*'User: My name is Sam'*) say 'Noted, Sam.'; exit 0;; esac
-case \"$2\" in *SLOW*) echo half >> core.md; jq -nc '{event:\"step_update\",step_update:{step_index:1,state:\"ACTIVE\",step_type:\"tool\",tool_info:{name:\"run_command\",parameters:{CommandLine:\"goggins search sleep\"}}}}'; sleep 10;; esac
+case \"$2\" in *SLOW*) echo half >> core.md; jq -nc '{event:\"step_update\",step_update:{step_index:1,state:\"ACTIVE\",step_type:\"tool\",tool_info:{name:\"run_command\",parameters:{CommandLine:\"dogged search sleep\"}}}}'; sleep 10;; esac
 case \"$2\" in *SHOW-CALL*) jq -nc '{event:\"init\",conversation_id:\"conv-1\"}'; say \"$*\"; exit 0;; esac
 case \"$2\" in *TAKE-SCREEN*) mkdir -p .screens && echo png > .screens/a.png;; esac
 case \"$2\" in *FAIL-SCOUT*) echo 'scout exploded' >&2; exit 1;; esac
@@ -50,8 +50,8 @@ pub fn setup() -> (TempDir, AppState) {
     AGENT_DIR.get_or_init(|| {
         let dir = tempfile::tempdir().unwrap();
         for (name, body, var) in [
-            ("fake-agy.sh", FAKE_AGY, "GOGGINS_AGY"),
-            ("fake-claude.sh", FAKE_CLAUDE, "GOGGINS_CLAUDE"),
+            ("fake-agy.sh", FAKE_AGY, "DOGGED_AGY"),
+            ("fake-claude.sh", FAKE_CLAUDE, "DOGGED_CLAUDE"),
         ] {
             let path = dir.path().join(name);
             fs::write(&path, body).unwrap();

@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::{Mutex, MutexGuard};
 
-use goggins::coordinator;
-use goggins::live::Registry;
-use goggins::memory;
-use goggins::paths::Paths;
+use dogged::coordinator;
+use dogged::live::Registry;
+use dogged::memory;
+use dogged::paths::Paths;
 use serde_json::Value;
 use tempfile::TempDir;
 
@@ -118,11 +118,11 @@ fn answer_and_commit() {
     let (dir, p) = setup();
     let script = write_fake_agy(
         dir.path(),
-        "printf '%s %s\\n' \"$GOGGINS_TASK_TOKEN\" \"$GOGGINS_ADDR\" > journal/2026-11-17.md\njq -nc '{event:\"result\",result:{status:\"SUCCESS\",response:\"Done. See core.md:1\"}}'",
+        "printf '%s %s\\n' \"$DOGGED_TASK_TOKEN\" \"$DOGGED_ADDR\" > journal/2026-11-17.md\njq -nc '{event:\"result\",result:{status:\"SUCCESS\",response:\"Done. See core.md:1\"}}'",
     );
     let _env = EnvGuard::set(&[
-        ("GOGGINS_AGY", script.to_str().unwrap()),
-        ("GOGGINS_ADDR", "127.0.0.1:17717"),
+        ("DOGGED_AGY", script.to_str().unwrap()),
+        ("DOGGED_ADDR", "127.0.0.1:17717"),
     ]);
 
     let out = coordinator::handle(
@@ -161,7 +161,7 @@ fn refusal_is_failure() {
             dir.path(),
             &format!("echo 'jetski: no output produced — tool denied' {redirect}\nexit 0"),
         );
-        let _env = EnvGuard::set(&[("GOGGINS_AGY", script.to_str().unwrap())]);
+        let _env = EnvGuard::set(&[("DOGGED_AGY", script.to_str().unwrap())]);
 
         let out =
             coordinator::handle(&p, "Do something", None, None, "t-2", "", &Registry::default()).unwrap();
@@ -178,7 +178,7 @@ fn refusal_is_failure() {
 fn empty_output_is_failure() {
     let (dir, p) = setup();
     let script = write_fake_agy(dir.path(), "exit 0");
-    let _env = EnvGuard::set(&[("GOGGINS_AGY", script.to_str().unwrap())]);
+    let _env = EnvGuard::set(&[("DOGGED_AGY", script.to_str().unwrap())]);
 
     let out =
         coordinator::handle(&p, "Say something", None, None, "t-3", "", &Registry::default()).unwrap();
@@ -194,8 +194,8 @@ fn timeout_still_commits() {
         "echo 'partial note' > journal/partial.md\nsleep 10",
     );
     let _env = EnvGuard::set(&[
-        ("GOGGINS_AGY", script.to_str().unwrap()),
-        ("GOGGINS_TIMEOUT_SECS", "2"),
+        ("DOGGED_AGY", script.to_str().unwrap()),
+        ("DOGGED_TIMEOUT_SECS", "2"),
     ]);
 
     let out = coordinator::handle(
@@ -245,12 +245,12 @@ fn steps_show_while_running_and_a_result_line_is_the_answer() {
     let (dir, p) = setup();
     let script = write_fake_agy(
         dir.path(),
-        r#"echo '{"event":"step_update","step_update":{"step_index":1,"state":"ACTIVE","step_type":"tool","tool_info":{"name":"run_command","parameters":{"CommandLine":"goggins search sleep"}}}}'
+        r#"echo '{"event":"step_update","step_update":{"step_index":1,"state":"ACTIVE","step_type":"tool","tool_info":{"name":"run_command","parameters":{"CommandLine":"dogged search sleep"}}}}'
 echo '{"event":"step_update","step_update":{"step_index":2,"state":"DONE","step_type":"agent_response","text_delta":"Sleep more."}}'
 echo 'not json'
 echo '{"event":"result","result":{"status":"SUCCESS","response":"Sleep more."}}'"#,
     );
-    let _env = EnvGuard::set(&[("GOGGINS_AGY", script.to_str().unwrap())]);
+    let _env = EnvGuard::set(&[("DOGGED_AGY", script.to_str().unwrap())]);
     let live = Registry::default();
     live.begin("t-5");
 
@@ -265,7 +265,7 @@ echo '{"event":"result","result":{"status":"SUCCESS","response":"Sleep more."}}'
 fn output_without_a_result_line_is_a_failure() {
     let (dir, p) = setup();
     let script = write_fake_agy(dir.path(), "echo 'plain words'");
-    let _env = EnvGuard::set(&[("GOGGINS_AGY", script.to_str().unwrap())]);
+    let _env = EnvGuard::set(&[("DOGGED_AGY", script.to_str().unwrap())]);
 
     let out =
         coordinator::handle(&p, "Say something", None, None, "t-6", "", &Registry::default()).unwrap();
@@ -285,7 +285,7 @@ fn stop_discards_the_session_changes_and_keeps_earlier_edits() {
         dir.path(),
         "echo 'half' >> core.md\necho 'new' > journal/half.md\necho '{\"event\":\"init\"}'\nsleep 10",
     );
-    let _env = EnvGuard::set(&[("GOGGINS_AGY", script.to_str().unwrap())]);
+    let _env = EnvGuard::set(&[("DOGGED_AGY", script.to_str().unwrap())]);
     let live = Registry::default();
     let flag = live.begin("t-7");
     let stopper = std::thread::spawn(move || {
@@ -323,9 +323,9 @@ case "$2" in *'Earlier in this conversation'*) resumed="$resumed with-history";;
 echo '{"event":"init","conversation_id":"c-9"}'
 jq -nc --arg r "$resumed" '{event:"result",result:{status:"SUCCESS",response:$r}}'"#,
     );
-    let _env = EnvGuard::set(&[("GOGGINS_AGY", script.to_str().unwrap())]);
+    let _env = EnvGuard::set(&[("DOGGED_AGY", script.to_str().unwrap())]);
     let ask = |task: &str, subscription: &str, id: &str| {
-        let session = goggins::live::Session {
+        let session = dogged::live::Session {
             subscription: subscription.into(),
             id: id.into(),
         };

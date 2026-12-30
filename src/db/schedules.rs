@@ -1,4 +1,4 @@
-//! Requests goggins runs by itself at set times.
+//! Requests Dogged runs by itself at set times.
 
 use super::*;
 

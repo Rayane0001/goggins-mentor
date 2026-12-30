@@ -1,4 +1,4 @@
-package dev.rayane.goggins
+package dev.rayane.dogged
 
 import android.app.Notification
 import android.service.notification.NotificationListenerService
@@ -10,7 +10,7 @@ import java.util.Date
 import java.util.Locale
 
 /** Captures incoming notifications (including Discord) into an in-memory ring queue for phone sync. */
-class GogginsNotificationListener : NotificationListenerService() {
+class DoggedNotificationListener : NotificationListenerService() {
   override fun onNotificationPosted(sbn: StatusBarNotification?) {
     if (sbn == null) return
     val pkg = sbn.packageName ?: return

@@ -1,4 +1,4 @@
-//! Desktop-wide shortcuts through the xdg portal: hold to talk to goggins, and stop it.
+//! Desktop-wide shortcuts through the xdg portal: hold to talk to Dogged, and stop it.
 
 use ashpd::desktop::global_shortcuts::{GlobalShortcuts, NewShortcut};
 use futures_util::StreamExt;
@@ -8,7 +8,7 @@ use tauri::{AppHandle, Emitter, State};
 #[derive(Default)]
 pub struct Shortcuts(tauri::async_runtime::Mutex<Option<String>>);
 
-/// Ask the desktop for goggins' shortcuts (it asks the person to confirm the first time) and say what they are.
+/// Ask the desktop for Dogged's shortcuts (it asks the person to confirm the first time) and say what they are.
 #[tauri::command]
 pub async fn shortcuts_bind(app: AppHandle, state: State<'_, Shortcuts>) -> Result<String, String> {
     let mut bound = state.0.lock().await;
@@ -22,8 +22,8 @@ pub async fn shortcuts_bind(app: AppHandle, state: State<'_, Shortcuts>) -> Resu
     let portal = GlobalShortcuts::new().await.map_err(fail)?;
     let session = portal.create_session(Default::default()).await.map_err(fail)?;
     let wanted = [
-        NewShortcut::new("talk", "Hold to talk to goggins").preferred_trigger("CTRL+space"),
-        NewShortcut::new("stop", "Stop goggins"),
+        NewShortcut::new("talk", "Hold to talk to Dogged").preferred_trigger("CTRL+space"),
+        NewShortcut::new("stop", "Stop Dogged"),
     ];
     let given = portal
         .bind_shortcuts(&session, &wanted, None, Default::default())

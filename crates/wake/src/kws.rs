@@ -683,12 +683,12 @@ mod tests {
         assert_ne!(s_again, 0);
     }
 
-    /// WAKE_MODEL_DIR: the unpacked model; WAKE_TEST_WAVS: WAVs saying "hey goggins" (two thirds must wake it);
+    /// WAKE_MODEL_DIR: the unpacked model; WAKE_TEST_WAVS: WAVs saying "hey dogged" (two thirds must wake it);
     /// WAKE_TEST_NEG_WAVS: WAVs that do not (none may).
     /// Both lists are colon-separated paths.
     #[test]
     #[ignore = "requires WAKE_MODEL_DIR and WAV lists"]
-    fn hey_goggins_wakes_and_nothing_else_does() -> Result<()> {
+    fn hey_dogged_wakes_and_nothing_else_does() -> Result<()> {
         let dir = std::env::var("WAKE_MODEL_DIR").context("Set WAKE_MODEL_DIR to run this test")?;
         let files = ModelFiles::from_dir(std::path::Path::new(&dir))?;
         let phrases: Vec<String> = crate::PHRASES.iter().map(|p| p.to_string()).collect();

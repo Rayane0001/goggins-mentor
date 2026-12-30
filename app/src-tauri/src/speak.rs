@@ -104,7 +104,7 @@ pub async fn speak_stream(
             .map_err(|_| {
                 ApiError::new(
                     "unreachable",
-                    format!("Cannot reach goggins at {origin}. Check that your computer is on and the server address in Settings is right."),
+                    format!("Cannot reach Dogged at {origin}. Check that your computer is on and the server address in Settings is right."),
                 )
             })?;
 
@@ -114,7 +114,7 @@ pub async fn speak_stream(
                 status,
                 ..ApiError::new(
                     "unauthorized",
-                    "goggins refused the pairing key. Run \"goggins token\" on your computer and paste its output in Settings.",
+                    "Dogged refused the pairing key. Run \"dogged token\" on your computer and paste its output in Settings.",
                 )
             });
         }

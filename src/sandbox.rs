@@ -136,13 +136,13 @@ fn resolve_program(program: &Path) -> anyhow::Result<PathBuf> {
     fs::canonicalize(&candidate).with_context(|| format!("canonicalizing {}", candidate.display()))
 }
 
-fn goggins_exe() -> anyhow::Result<PathBuf> {
+fn dogged_exe() -> anyhow::Result<PathBuf> {
     let exe = std::env::current_exe().context("locating current executable")?;
-    if exe.file_name() != Some(std::ffi::OsStr::new("goggins"))
+    if exe.file_name() != Some(std::ffi::OsStr::new("dogged"))
         && let Some(bin) = exe
             .ancestors()
             .skip(1)
-            .map(|dir| dir.join("goggins"))
+            .map(|dir| dir.join("dogged"))
             .find(|p| p.is_file())
     {
         return Ok(bin);
@@ -165,9 +165,9 @@ fn bwrap_args_with_net(
     let home = std::env::var("HOME").context("HOME is not set")?;
     let prog = resolve_program(&launch.program)?;
     let prog_s = path_str(&prog)?;
-    let exe = goggins_exe()?;
+    let exe = dogged_exe()?;
     let exe_s = path_str(&exe)?;
-    let goggins_dst = format!("{home}/.local/bin/goggins");
+    let dogged_dst = format!("{home}/.local/bin/dogged");
     let uid = unsafe { libc::getuid() };
 
     let mut args = Vec::new();
@@ -188,7 +188,7 @@ fn bwrap_args_with_net(
         let s = path_str(&resolved)?;
         push_bind(&mut args, "--ro-bind", &s, &s);
     }
-    push_bind(&mut args, "--ro-bind", &exe_s, &goggins_dst);
+    push_bind(&mut args, "--ro-bind", &exe_s, &dogged_dst);
 
     if launch.claude {
         for name in [".claude", ".claude.json"] {
@@ -287,7 +287,7 @@ fn bwrap_args_with_net(
     {
         let e_dst = format!("{run_user}/egress.sock");
         push_bind(&mut args, "--bind", &path_str(esock)?, &e_dst);
-        let mut cmd = vec![goggins_dst, "_netbridge".into(), "--egress".into(), e_dst];
+        let mut cmd = vec![dogged_dst, "_netbridge".into(), "--egress".into(), e_dst];
         if let (Some(dsock), Some(daddr)) = (daemon_sock, daemon_addr) {
             let d_dst = format!("{run_user}/daemon.sock");
             push_bind(&mut args, "--bind", &path_str(dsock)?, &d_dst);
@@ -307,7 +307,7 @@ fn bwrap_args_with_net(
         "PATH",
         &format!("{home}/.local/bin:/usr/bin:/bin"),
     );
-    push_env(&mut args, "GOGGINS_DATA", &path_str(&p.data)?);
+    push_env(&mut args, "DOGGED_DATA", &path_str(&p.data)?);
     for (k, v) in &launch.env {
         push_env(&mut args, k, v);
     }
@@ -322,7 +322,7 @@ fn bwrap_args_with_net(
 }
 
 fn start_dbus_proxy(addr: &str) -> anyhow::Result<(ProxyGuard, PathBuf)> {
-    let dir = std::env::temp_dir().join(format!("goggins-dbus-{}", uuid::Uuid::new_v4()));
+    let dir = std::env::temp_dir().join(format!("dogged-dbus-{}", uuid::Uuid::new_v4()));
     fs::DirBuilder::new()
         .recursive(true)
         .mode(0o700)

@@ -1,4 +1,4 @@
-/* The Goggins design system: base and components. Needs tokens.css; the rules are in DESIGN.md.
+/* The Dogged design system: base and components. Needs tokens.css; the rules are in DESIGN.md.
  * Block and status states: idle (no attribute), thinking, attention, verified, error, empty. */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,7 +32,7 @@ svg { display: block; }
 
 /* ── The mark, the wordmark and the icons ───────────────────────── */
 .mark { width: 44px; aspect-ratio: 140 / 90; flex: none; fill: currentColor; }
-.wordmark { aspect-ratio: 396 / 120; fill: currentColor; }
+.wordmark { aspect-ratio: 358 / 120; fill: currentColor; }
 .icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 
 /* ── Painted words: one line, four words at most, once per screen ─── */

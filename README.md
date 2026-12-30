@@ -1,8 +1,8 @@
-# Goggins
+# Dogged
 
-A global personal assistant with the standards of a Goggins-style coach: there for your good, not your comfort. It runs on your own Linux computer and answers from a desktop app and an Android app.
+A global personal assistant with the standards of a hard coach: there for your good, not your comfort. It runs on your own Linux computer and answers from a desktop app and an Android app.
 
-An AI playing a character, not the man: not affiliated with or endorsed by David Goggins.
+Its coach is an AI character. Not affiliated with or endorsed by anyone it may remind you of.
 
 ## In short
 
@@ -11,11 +11,11 @@ An AI playing a character, not the man: not affiliated with or endorsed by David
 - It builds the skills it lacks and changes its own code and memory.
 - Every morning a spoken show covers what you promised, what you did, your day, your mail, the news, and your orders.
 - A thin Rust host owns memory (Markdown and git), search, sources, the activity log and the API. The computer and Android share one Tauri 2 client.
-- Personal memory does not live in this repository. It is in `~/.local/share/goggins/memory/`, with its own local git repository.
+- Personal memory does not live in this repository. It is in `~/.local/share/dogged/memory/`, with its own local git repository.
 
 ## How it fits together
 
-- **The daemon** (`goggins serve`) holds the memory, the chats and the schedules. It runs the agents through your own subscriptions: `agy`, Claude Code, or both. There is no hosted service: without a daemon the apps do nothing.
+- **The daemon** (`dogged serve`) holds the memory, the chats and the schedules. It runs the agents through your own subscriptions: `agy`, Claude Code, or both. There is no hosted service: without a daemon the apps do nothing.
 - **The apps** talk only to your daemon: on the same computer, or from anywhere through your own [Tailscale](https://tailscale.com) network.
 
 ## Before you install
@@ -30,9 +30,9 @@ Needs x86-64 Linux with systemd 256 or newer (Ubuntu 26.04, Fedora 41), `agy` or
 
 From the release page:
 
-1. Unpack `goggins-daemon-linux-x86_64.tar.gz` and run its `install.sh`.
+1. Unpack `dogged-daemon-linux-x86_64.tar.gz` and run its `install.sh`.
 2. Make the AppImage executable and open it. It finds the daemon on the same computer.
-3. On Android, install the APK. On the computer run `tailscale serve --bg 7717`, then enter its `https://….ts.net` address and the output of `goggins token` in Settings, Connection.
+3. On Android, install the APK. On the computer run `tailscale serve --bg 7717`, then enter its `https://….ts.net` address and the output of `dogged token` in Settings, Connection.
 
 The app and the daemon must be the same version.
 
@@ -45,7 +45,7 @@ The first use of voice downloads the speech models (about 730 MB) from Hugging F
 - Android app: `cd app/src-tauri && cargo tauri android build --apk`
 - Tests: `cargo test`, then `node app/tests/<suite>.mjs` with `PLAYWRIGHT_CORE` pointing at an installed `playwright-core`
 
-goggins can change its own code only when it runs from a checkout: set `GOGGINS_REPO` to it in the service.
+Dogged can change its own code only when it runs from a checkout: set `DOGGED_REPO` to it in the service.
 
 Publishing a version: [docs/release.md](docs/release.md).
 

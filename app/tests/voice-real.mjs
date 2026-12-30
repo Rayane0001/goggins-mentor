@@ -1,7 +1,7 @@
 // Real voice transcription, end to end: the app page in Chromium records a speech WAV as its microphone,
-// sends it through the phone path (POST /transcribe) to a real `goggins serve` with the real Parakeet model.
+// sends it through the phone path (POST /transcribe) to a real `dogged serve` with the real Parakeet model.
 // Needs a built daemon (`cargo build --release`) and the model directory; run `node app/tests/voice-real.mjs`.
-// GOGGINS_BIN, VOICE_MODEL (a parakeet model directory) and VOICE_WAV override the defaults.
+// DOGGED_BIN, VOICE_MODEL (a parakeet model directory) and VOICE_WAV override the defaults.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -15,7 +15,7 @@ const root = resolve(here, '../..');
 const src = join(root, 'app/src');
 const { chromium } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_CORE || resolve(root, '../learn-app/node_modules/playwright-core'));
-const bin = process.env.GOGGINS_BIN || join(root, 'target/release/goggins');
+const bin = process.env.DOGGED_BIN || join(root, 'target/release/dogged');
 const model = process.env.VOICE_MODEL || join(homedir(), '.local/share/dev.learnapp.desktop/voice-model/parakeet-tdt-0.6b-v3-ultra-int8');
 // learn-voice's fixture says "binary search".
 const wav = process.env.VOICE_WAV || resolve(root, 'crates/learn-voice/tests/fixtures/sample.wav');
@@ -26,7 +26,7 @@ await mkdir(join(data, 'voice'));
 await symlink(model, join(data, 'voice', basename(model)));
 const port = 20000 + Math.floor(Math.random() * 20000);
 const daemon = spawn(bin, ['serve'], {
-  env: { ...process.env, GOGGINS_DATA: data, GOGGINS_CREDS: join(data, 'creds'), GOGGINS_TOKEN: TOKEN, GOGGINS_ADDR: `127.0.0.1:${port}` },
+  env: { ...process.env, DOGGED_DATA: data, DOGGED_CREDS: join(data, 'creds'), DOGGED_TOKEN: TOKEN, DOGGED_ADDR: `127.0.0.1:${port}` },
   stdio: ['ignore', 'inherit', 'inherit'],
 });
 const base = `http://127.0.0.1:${port}`;
@@ -58,7 +58,7 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.once('listening', r));
 
 function bridge(token) {
-  localStorage.setItem('goggins.apiToken', token);
+  localStorage.setItem('dogged.apiToken', token);
   const commands = {
     voice_status: () => ({ mode: 'remote' }),
     daemon_request: async (args) => {

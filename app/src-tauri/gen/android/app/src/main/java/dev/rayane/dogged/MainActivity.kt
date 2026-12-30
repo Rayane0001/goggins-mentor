@@ -1,4 +1,4 @@
-package dev.rayane.goggins
+package dev.rayane.dogged
 
 import android.Manifest
 import android.content.Context
@@ -45,7 +45,7 @@ class MainActivity : TauriActivity() {
   override fun onWebViewCreate(webView: WebView) {
     super.onWebViewCreate(webView)
     bridgeWebView = webView
-    webView.addJavascriptInterface(AndroidBridge(), "GogginsAndroid")
+    webView.addJavascriptInterface(AndroidBridge(), "DoggedAndroid")
     dispatchIntent(intent)
   }
 
@@ -59,16 +59,16 @@ class MainActivity : TauriActivity() {
     if (intent == null) return
     val web = bridgeWebView ?: return
     if (intent.action == Intent.ACTION_ASSIST) {
-      web.post { web.evaluateJavascript("window.dispatchEvent(new Event('goggins-voice-trigger'))", null) }
+      web.post { web.evaluateJavascript("window.dispatchEvent(new Event('dogged-voice-trigger'))", null) }
       return
     }
-    val callId = intent.getStringExtra("goggins_call_id") ?: return
+    val callId = intent.getStringExtra("dogged_call_id") ?: return
     val payload = JSONObject()
       .put("id", callId)
       .put("kind", "call")
-      .put("title", intent.getStringExtra("goggins_call_title") ?: "Goggins")
-      .put("body", intent.getStringExtra("goggins_call_body") ?: "Incoming call")
-    val js = "document.dispatchEvent(new CustomEvent('goggins-notifications',{detail:[${payload}]}))"
+      .put("title", intent.getStringExtra("dogged_call_title") ?: "Dogged")
+      .put("body", intent.getStringExtra("dogged_call_body") ?: "Incoming call")
+    val js = "document.dispatchEvent(new CustomEvent('dogged-notifications',{detail:[${payload}]}))"
     web.post { web.evaluateJavascript(js, null) }
   }
 
@@ -98,12 +98,12 @@ class MainActivity : TauriActivity() {
 
     @JavascriptInterface
     fun configureSync(serverUrl: String, token: String) {
-      val prefs = getSharedPreferences(GogginsSyncService.PREFS_NAME, Context.MODE_PRIVATE)
+      val prefs = getSharedPreferences(DoggedSyncService.PREFS_NAME, Context.MODE_PRIVATE)
       prefs.edit()
-        .putString(GogginsSyncService.KEY_SERVER_URL, serverUrl)
-        .putString(GogginsSyncService.KEY_TOKEN, token)
+        .putString(DoggedSyncService.KEY_SERVER_URL, serverUrl)
+        .putString(DoggedSyncService.KEY_TOKEN, token)
         .apply()
-      val svc = Intent(this@MainActivity, GogginsSyncService::class.java)
+      val svc = Intent(this@MainActivity, DoggedSyncService::class.java)
       if (serverUrl.isNotBlank() && token.isNotBlank()) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) ask(Manifest.permission.POST_NOTIFICATIONS)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc)
@@ -114,7 +114,7 @@ class MainActivity : TauriActivity() {
     }
 
     @JavascriptInterface
-    fun drainNotifications(): String = GogginsNotificationListener.drainJson()
+    fun drainNotifications(): String = DoggedNotificationListener.drainJson()
 
     @JavascriptInterface
     fun readSms(sinceMs: Long): String {

@@ -1,5 +1,5 @@
 [Unit]
-Description=goggins weekly review schedule
+Description=Dogged weekly review schedule
 
 [Timer]
 OnCalendar=Sun *-*-* 19:00:00

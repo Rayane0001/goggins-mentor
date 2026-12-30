@@ -1,7 +1,7 @@
-//! `goggins schedule`: requests goggins runs by itself.
+//! `dogged schedule`: requests Dogged runs by itself.
 
 use clap::Subcommand;
-use goggins::{creds, paths::Paths};
+use dogged::{creds, paths::Paths};
 use serde_json::{Value, json};
 
 use crate::client::{api_addr, request, task_token};

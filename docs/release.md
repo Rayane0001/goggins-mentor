@@ -4,7 +4,7 @@ A `v*` tag runs `.github/workflows/release.yml`: tests, then the daemon, the App
 
 ## Once
 
-- Create the Android key with `keytool -genkeypair -keystore goggins.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000`. Keep it and its password outside the repository, with a backup: an APK signed with another key cannot update an installed one.
+- Create the Android key with `keytool -genkeypair -keystore dogged.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000`. Keep it and its password outside the repository, with a backup: an APK signed with another key cannot update an installed one.
 - Add the repository secrets `ANDROID_KEYSTORE` (the file in base64) and `ANDROID_KEYSTORE_PASSWORD`.
 - To sign on this computer, write `app/src-tauri/gen/android/keystore.properties` (ignored by git) with `storeFile`, `password` and `keyAlias`.
 - A debug build has another signature: uninstall it before the first release APK.

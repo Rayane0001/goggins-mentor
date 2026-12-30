@@ -1,7 +1,7 @@
 use std::fs;
 
-use goggins::commitments::{self, Status};
-use goggins::markdown::parse_date;
+use dogged::commitments::{self, Status};
+use dogged::markdown::parse_date;
 use tempfile::TempDir;
 
 #[test]

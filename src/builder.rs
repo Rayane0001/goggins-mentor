@@ -151,7 +151,7 @@ fn classify_mode(need: &str) -> BuildMode {
         "coordinator",
         "builder",
         "skill runner",
-        "goggins code",
+        "dogged code",
         "edit src",
         "modify gate",
         "gate.rs",
@@ -261,7 +261,7 @@ fn run_builder_agent(
             };
             let _ = settings;
             Launch {
-                program: agents::program("GOGGINS_AGY", "agy"),
+                program: agents::program("DOGGED_AGY", "agy"),
                 args,
                 timeout: BUILDER_TIMEOUT,
                 extra_ro: agents::ssl_cert_ro(),
@@ -300,7 +300,7 @@ fn build_skill(
     cancel: &AtomicBool,
 ) -> anyhow::Result<BuildOutcome> {
     skills::init(p)?;
-    let work = TempDirGuard::new("goggins-skill-build")?;
+    let work = TempDirGuard::new("dogged-skill-build")?;
     copy_dir_skip_git(&p.skills, work.path())?;
 
     let prompt = format!(
@@ -312,7 +312,7 @@ fn build_skill(
         db,
         work.path(),
         &prompt,
-        vec![("GOGGINS_SKILLS_DIR".into(), work.path().display().to_string())],
+        vec![("DOGGED_SKILLS_DIR".into(), work.path().display().to_string())],
         full_rights,
         cancel,
     )?;
@@ -395,7 +395,7 @@ fn build_skill(
 }
 
 pub fn repo_root() -> PathBuf {
-    std::env::var_os("GOGGINS_REPO")
+    std::env::var_os("DOGGED_REPO")
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")))
@@ -404,7 +404,7 @@ pub fn repo_root() -> PathBuf {
 fn worktree_path(repo: &Path) -> PathBuf {
     repo.parent()
         .unwrap_or_else(|| Path::new("/tmp"))
-        .join(format!(".goggins-wt-{}", uuid::Uuid::new_v4()))
+        .join(format!(".dogged-wt-{}", uuid::Uuid::new_v4()))
 }
 
 fn build_code(
@@ -578,7 +578,7 @@ fn verify_and_deploy(
     builder_summary: &str,
 ) -> anyhow::Result<BuildOutcome> {
     // 1. Tests in isolated worktree.
-    let test_out = if let Ok(cmd) = std::env::var("GOGGINS_BUILDER_TEST_CMD")
+    let test_out = if let Ok(cmd) = std::env::var("DOGGED_BUILDER_TEST_CMD")
         && !cmd.trim().is_empty()
     {
         run_shell_cmd(wt, &cmd, &[])?
@@ -599,17 +599,17 @@ fn verify_and_deploy(
     let rust_changed = changed
         .iter()
         .any(|f| f.ends_with(".rs") || f == "Cargo.toml" || f == "Cargo.lock" || f.starts_with("roles/"));
-    let build_override = std::env::var("GOGGINS_BUILDER_BUILD_CMD")
+    let build_override = std::env::var("DOGGED_BUILDER_BUILD_CMD")
         .ok()
         .filter(|s| !s.trim().is_empty());
-    let candidate_bin = wt.join("target/release/goggins");
+    let candidate_bin = wt.join("target/release/dogged");
     let mut built_candidate = false;
     if rust_changed || build_override.is_some() {
         if let Some(parent) = candidate_bin.parent() {
             fs::create_dir_all(parent)?;
         }
         let build_out = match build_override {
-            Some(cmd) => run_shell_cmd(wt, &cmd, &[("GOGGINS_CANDIDATE_BIN", &candidate_bin)])?,
+            Some(cmd) => run_shell_cmd(wt, &cmd, &[("DOGGED_CANDIDATE_BIN", &candidate_bin)])?,
             None => run_shell_cmd(wt, "cargo build --release", &[])?,
         };
         if !build_out.status.success() || !candidate_bin.is_file() {
@@ -637,7 +637,7 @@ fn verify_and_deploy(
     let app_changed = changed
         .iter()
         .any(|f| f.starts_with("app/") || f.starts_with("crates/wake/"));
-    let app_override = std::env::var("GOGGINS_BUILDER_APP_CMD")
+    let app_override = std::env::var("DOGGED_BUILDER_APP_CMD")
         .ok()
         .filter(|s| !s.trim().is_empty());
     let mut candidate_app: Option<PathBuf> = None;
@@ -654,8 +654,8 @@ fn verify_and_deploy(
                     wt,
                     &cmd,
                     &[
-                        ("GOGGINS_CANDIDATE_APP", &staged_app),
-                        ("GOGGINS_CANDIDATE_APK", &staged_apk),
+                        ("DOGGED_CANDIDATE_APP", &staged_app),
+                        ("DOGGED_CANDIDATE_APK", &staged_apk),
                     ],
                 )?;
                 if !app_out.status.success() {
@@ -675,9 +675,9 @@ fn verify_and_deploy(
                 }
             }
             None => {
-                let shots = TempDirGuard::new("goggins-builder-shots")?;
-                let ui_cmd = "node app/tests/ui.mjs && node app/tests/chat.mjs && node app/tests/voice.mjs && node app/tests/speak.mjs && node app/tests/phase5.mjs && node app/tests/agent.mjs && GOGGINS_BIN=target/release/goggins node app/tests/devices.mjs";
-                let ui_out = run_shell_cmd(wt, ui_cmd, &[("GOGGINS_SHOTS", shots.path())])?;
+                let shots = TempDirGuard::new("dogged-builder-shots")?;
+                let ui_cmd = "node app/tests/ui.mjs && node app/tests/chat.mjs && node app/tests/voice.mjs && node app/tests/speak.mjs && node app/tests/phase5.mjs && node app/tests/agent.mjs && DOGGED_BIN=target/release/dogged node app/tests/devices.mjs";
+                let ui_out = run_shell_cmd(wt, ui_cmd, &[("DOGGED_SHOTS", shots.path())])?;
                 if !ui_out.status.success() {
                     db.log(task_id, "builder", "rollback", "ui tests failed")?;
                     return Ok(BuildOutcome {
@@ -704,7 +704,7 @@ fn verify_and_deploy(
                     &wt.join("app/src-tauri/target/release/bundle/appimage"),
                     "AppImage",
                 );
-                let skip_apk = std::env::var("GOGGINS_BUILDER_SKIP_APK")
+                let skip_apk = std::env::var("DOGGED_BUILDER_SKIP_APK")
                     .is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
                 let android_dir = wt.join("app/src-tauri/gen/android");
                 if android_dir.is_dir() && !skip_apk {
@@ -729,20 +729,20 @@ fn verify_and_deploy(
         }
     }
 
-    // 4. Commit patch to main repo (never staging goggins.apk) and swap installed artifacts atomically.
+    // 4. Commit patch to main repo (never staging dogged.apk) and swap installed artifacts atomically.
     apply_patch(repo, patch)?;
-    git(repo, &["add", "-A", "--", ":!goggins.apk"])?;
+    git(repo, &["add", "-A", "--", ":!dogged.apk"])?;
     git(repo, &["commit", "-m", &format!("builder: {}", truncate(need, 60))])?;
     let commit = git(repo, &["rev-parse", "HEAD"])?.trim().to_string();
 
-    let install_bin_override = std::env::var_os("GOGGINS_INSTALL_BIN").filter(|v| !v.is_empty());
+    let install_bin_override = std::env::var_os("DOGGED_INSTALL_BIN").filter(|v| !v.is_empty());
     if built_candidate {
         let install_target = install_bin_override
             .clone()
             .map(PathBuf::from)
             .or_else(|| {
                 std::env::var_os("HOME")
-                    .map(|h| PathBuf::from(h).join(".local/bin/goggins"))
+                    .map(|h| PathBuf::from(h).join(".local/bin/dogged"))
                     .filter(|p| p.exists())
             });
         if let Some(target) = install_target {
@@ -766,7 +766,7 @@ fn verify_and_deploy(
                         "systemctl",
                         "--user",
                         "restart",
-                        "goggins",
+                        "dogged",
                     ])
                     .spawn();
             }
@@ -774,11 +774,11 @@ fn verify_and_deploy(
     }
 
     if let Some(ref app_bin) = candidate_app {
-        let app_target = std::env::var_os("GOGGINS_INSTALL_APP")
+        let app_target = std::env::var_os("DOGGED_INSTALL_APP")
             .filter(|v| !v.is_empty())
             .map(PathBuf::from)
             .or_else(|| {
-                std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/bin/goggins-app"))
+                std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/bin/dogged-app"))
             });
         if let Some(target) = app_target {
             if let Err(e) = swap_binary(app_bin, &target) {
@@ -795,10 +795,10 @@ fn verify_and_deploy(
     }
 
     if let Some(ref apk_file) = candidate_apk {
-        let apk_target = std::env::var_os("GOGGINS_INSTALL_APK")
+        let apk_target = std::env::var_os("DOGGED_INSTALL_APK")
             .filter(|v| !v.is_empty())
             .map(PathBuf::from)
-            .unwrap_or_else(|| repo.join("goggins.apk"));
+            .unwrap_or_else(|| repo.join("dogged.apk"));
         if let Err(e) = swap_binary(apk_file, &apk_target) {
             let _ = git(repo, &["revert", "--no-edit", &commit]);
             db.log(task_id, "builder", "rollback", &format!("apk swap failed: {e:#}"))?;
@@ -842,15 +842,15 @@ fn health_probe(bin: &Path) -> bool {
         return false;
     };
     drop(listener);
-    let Ok(dir) = TempDirGuard::new("goggins-health-probe") else {
+    let Ok(dir) = TempDirGuard::new("dogged-health-probe") else {
         return false;
     };
     let Ok(child) = Command::new(bin)
         .arg("serve")
-        .env("GOGGINS_DATA", dir.path().join("data"))
-        .env("GOGGINS_CREDS", dir.path().join("creds"))
-        .env("GOGGINS_ADDR", addr.to_string())
-        .env("GOGGINS_TOKEN", "health-probe-token")
+        .env("DOGGED_DATA", dir.path().join("data"))
+        .env("DOGGED_CREDS", dir.path().join("creds"))
+        .env("DOGGED_ADDR", addr.to_string())
+        .env("DOGGED_TOKEN", "health-probe-token")
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()

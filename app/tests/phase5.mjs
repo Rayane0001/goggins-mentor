@@ -15,7 +15,7 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
   const g = vp.label;
   const { ctx, page, errors, go } = await openApp(browser, vp);
 
-  await check(g, 'the mark rests between moves while goggins works, and the composer keeps its height', async () => {
+  await check(g, 'the mark rests between moves while Dogged works, and the composer keeps its height', async () => {
     await go('chat');
     const height = () => page.locator('#chat-form').evaluate((f) => f.offsetHeight);
     await page.locator('#engine select').first().waitFor(T);
@@ -111,8 +111,8 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
 
   await check(g, 'incoming call overlay opens on call notification and Answer acks + speaks', async () => {
     await page.evaluate(() => {
-      document.dispatchEvent(new CustomEvent('goggins-notifications', {
-        detail: [{ id: 'call-42', kind: 'call', title: 'Goggins', body: 'Time to run.' }],
+      document.dispatchEvent(new CustomEvent('dogged-notifications', {
+        detail: [{ id: 'call-42', kind: 'call', title: 'Dogged', body: 'Time to run.' }],
       }));
     });
     await page.locator('#call-overlay').waitFor({ state: 'visible', ...T });
@@ -138,7 +138,7 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
       window.dispatchEvent(new Event('online'));
     });
     await page.waitForTimeout(300);
-    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('goggins.chats') || '[]'));
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('dogged.chats') || '[]'));
     assert(stored.some((c) => c.id === 'remote-99' && c.title === 'From Phone'), `chats=${JSON.stringify(stored)}`);
   });
 
@@ -183,18 +183,18 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
   });
 
   await check(g, 'pairing starts the phone\'s background service at once', async () => {
-    await page.evaluate(() => { window.GogginsAndroid = { configureSync: (url, token) => { window.__sync = [url, token]; } }; });
+    await page.evaluate(() => { window.DoggedAndroid = { configureSync: (url, token) => { window.__sync = [url, token]; } }; });
     if (!await page.locator('#connection').evaluate((d) => d.open)) await page.click('#connection summary', T);
     await page.click('#settings-form [type="submit"]', T);
     await page.waitForFunction(() => window.__sync?.[1] === 'tok', null, T);
-    await page.evaluate(() => { delete window.GogginsAndroid; });
+    await page.evaluate(() => { delete window.DoggedAndroid; });
   });
 
   await check(g, 'phone messages: Android is asked first, and the next tap syncs', async () => {
     await page.evaluate(() => {
       let asked = 0;
       window.__reads = 0;
-      window.GogginsAndroid = {
+      window.DoggedAndroid = {
         askPhoneSources: () => asked++ === 0, drainNotifications: () => '[]', readCallLog: () => '[]',
         readSms: () => { window.__reads += 1; return '[]'; },
       };
@@ -205,7 +205,7 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     assert(await page.evaluate(() => window.__reads) === 0, 'read before Android answered');
     await page.click('#android-sync-btn', T);
     await page.locator('#android-sources-status').getByText('No new SMS').waitFor(T);
-    await page.evaluate(() => { delete window.GogginsAndroid; });
+    await page.evaluate(() => { delete window.DoggedAndroid; });
   });
 
   await check(g, 'no console or page errors', async () => {

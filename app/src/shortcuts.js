@@ -1,9 +1,9 @@
-// Desktop-wide keys from the system's shortcut settings: hold to talk to goggins, press to stop it.
+// Desktop-wide keys from the system's shortcut settings: hold to talk to Dogged, press to stop it.
 import { $, invoke } from './core.js';
 import { showView } from './nav.js';
 import { startVoice, stopVoice, voice } from './voice.js';
 
-const KEY = 'goggins.shortcuts';
+const KEY = 'dogged.shortcuts';
 
 async function bind() {
   const btn = $('shortcuts-btn');
@@ -21,7 +21,7 @@ async function bind() {
 }
 
 function onShortcut({ id, pressed }) {
-  if (id === 'stop' && pressed) document.dispatchEvent(new Event('goggins-stop'));
+  if (id === 'stop' && pressed) document.dispatchEvent(new Event('dogged-stop'));
   if (id !== 'talk') return;
   voice.held = pressed;
   if (pressed) {

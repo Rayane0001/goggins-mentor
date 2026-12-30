@@ -1,7 +1,7 @@
 {
-  "productName": "goggins",
-  "version": "0.1.0",
-  "identifier": "dev.rayane.goggins",
+  "productName": "Dogged",
+  "version": "0.2.0",
+  "identifier": "dev.rayane.dogged",
   "build": {
     "frontendDist": "../src"
   },
@@ -9,7 +9,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "goggins",
+        "title": "Dogged",
         "width": 1180,
         "height": 780,
         "minWidth": 360,

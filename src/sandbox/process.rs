@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::Context;
 
-use super::{Launch, RunOutput, goggins_exe};
+use super::{Launch, RunOutput, dogged_exe};
 use crate::paths::Paths;
 
 fn spawn_reader<R: Read + Send + 'static>(pipe: Option<R>) -> JoinHandle<Vec<u8>> {
@@ -58,7 +58,7 @@ pub fn run_host(
     }
 
     let mut path_parts = Vec::new();
-    if let Ok(exe) = goggins_exe()
+    if let Ok(exe) = dogged_exe()
         && let Some(parent) = exe.parent()
     {
         path_parts.push(parent.to_string_lossy().into_owned());
@@ -70,7 +70,7 @@ pub fn run_host(
         path_parts.push(cur.to_string_lossy().into_owned());
     }
     cmd.env("PATH", path_parts.join(":"));
-    cmd.env("GOGGINS_DATA", &p.data);
+    cmd.env("DOGGED_DATA", &p.data);
     for (k, v) in &launch.env {
         cmd.env(k, v);
     }
