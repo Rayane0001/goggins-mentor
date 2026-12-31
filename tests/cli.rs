@@ -6,8 +6,8 @@ use std::process::{Child, Command, Output, Stdio};
 use std::thread;
 use std::time::Duration;
 
-use dogged::memory;
-use dogged::paths::Paths;
+use goggins::memory;
+use goggins::paths::Paths;
 
 const TOKEN: &str = "test-cli-token";
 const ANSWER: &str = "Noted. See core.md:1";
@@ -25,12 +25,12 @@ impl Drop for Server {
 }
 
 fn cli(dir: &Path, addr: SocketAddr, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_dogged"))
+    Command::new(env!("CARGO_BIN_EXE_goggins"))
         .args(args)
-        .env("DOGGED_DATA", dir.join("data"))
-        .env("DOGGED_CREDS", dir.join("creds"))
-        .env("DOGGED_ADDR", addr.to_string())
-        .env("DOGGED_TOKEN", TOKEN)
+        .env("GOGGINS_DATA", dir.join("data"))
+        .env("GOGGINS_CREDS", dir.join("creds"))
+        .env("GOGGINS_ADDR", addr.to_string())
+        .env("GOGGINS_TOKEN", TOKEN)
         .output()
         .unwrap()
 }
@@ -49,13 +49,13 @@ fn cli_ask_prints_answer() {
     let addr = listener.local_addr().unwrap();
     drop(listener);
 
-    let child = Command::new(env!("CARGO_BIN_EXE_dogged"))
+    let child = Command::new(env!("CARGO_BIN_EXE_goggins"))
         .arg("serve")
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
-        .env("DOGGED_AGY", &agy)
-        .env("DOGGED_ADDR", addr.to_string())
-        .env("DOGGED_TOKEN", TOKEN)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
+        .env("GOGGINS_AGY", &agy)
+        .env("GOGGINS_ADDR", addr.to_string())
+        .env("GOGGINS_TOKEN", TOKEN)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()

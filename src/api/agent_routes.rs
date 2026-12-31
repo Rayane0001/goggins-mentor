@@ -100,7 +100,7 @@ pub(super) async fn screen(
     // The folder ignores itself, so a screenshot is never committed, even in a memory made before it existed.
     std::fs::write(dir.join(".gitignore"), "*\n").context("writing the screenshots' .gitignore")?;
     let file = dir.join(format!("{}.png", uuid::Uuid::new_v4()));
-    let run = tokio::process::Command::new(agents::program("DOGGED_SPECTACLE", "spectacle"))
+    let run = tokio::process::Command::new(agents::program("GOGGINS_SPECTACLE", "spectacle"))
         .args(["-b", "-n", "-f", "-o"])
         .arg(&file)
         .kill_on_drop(true)
@@ -110,7 +110,7 @@ pub(super) async fn screen(
         .map_err(|_| anyhow!("Taking the screenshot did not finish within {} s.", SCREEN_TIMEOUT.as_secs()))?
         .map_err(|e| match e.kind() {
             std::io::ErrorKind::NotFound => anyhow!(
-                "Looking at the screen needs spectacle, KDE's screenshot tool, on the computer that runs Dogged."
+                "Looking at the screen needs spectacle, KDE's screenshot tool, on the computer that runs Goggins."
             ),
             _ => anyhow!("Could not run spectacle: {e}"),
         })?;

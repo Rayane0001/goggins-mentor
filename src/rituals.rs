@@ -93,7 +93,7 @@ pub fn prepare(p: &Paths, ritual: Ritual, today: i64) -> anyhow::Result<String> 
                 .with_context(|| format!("writing {}", dossier_path.display()))?;
             Ok(format!(
                 "Roadmap audit for {day}.\n\
-                 Goal: run `dogged strategist {rel_dossier}`, evaluate every goal against five-year success and observed behaviour, \
+                 Goal: run `goggins strategist {rel_dossier}`, evaluate every goal against five-year success and observed behaviour, \
                  identify missing or conflicting goals, order priorities back from five years to this week, \
                  and rewrite core.md (and growth.md where needed) with the revised roadmap. Report the changes concisely.\n\
                  Hard limits: send nothing to anyone; keep the change confined to memory so it remains undoable."

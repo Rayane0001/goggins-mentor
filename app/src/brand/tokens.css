@@ -1,4 +1,4 @@
-/* The Dogged design system: tokens. The rules are in DESIGN.md beside this file.
+/* The Goggins design system: tokens. The rules are in DESIGN.md beside this file.
  * Every colour is declared once as light-dark(day, night). The mode follows the OS,
  * or is forced with <html data-theme="light|dark">. */
 

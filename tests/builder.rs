@@ -8,10 +8,10 @@ use std::sync::atomic::AtomicBool;
 use std::thread;
 use std::time::Duration;
 
-use dogged::builder::{self, BuildMode};
-use dogged::db::Db;
-use dogged::memory;
-use dogged::paths::Paths;
+use goggins::builder::{self, BuildMode};
+use goggins::db::Db;
+use goggins::memory;
+use goggins::paths::Paths;
 use tempfile::TempDir;
 
 const TOKEN: &str = "test-builder-token";
@@ -73,21 +73,21 @@ if [ "$1" = "models" ]; then
   printf 'gemini-4-hydrogen-high\tH\n'
   exit 0
 fi
-if [ -n "$DOGGED_SKILLS_DIR" ]; then
-  mkdir -p "$DOGGED_SKILLS_DIR/hello"
-  cat > "$DOGGED_SKILLS_DIR/hello/skill.toml" <<'TOML'
+if [ -n "$GOGGINS_SKILLS_DIR" ]; then
+  mkdir -p "$GOGGINS_SKILLS_DIR/hello"
+  cat > "$GOGGINS_SKILLS_DIR/hello/skill.toml" <<'TOML'
 name = "hello"
 description = "Greet argument"
 sensitivity = "none"
 TOML
-  printf '#!/bin/sh\necho "hello:$1"\n' > "$DOGGED_SKILLS_DIR/hello/run.sh"
-  printf '#!/bin/sh\n[ "$(sh "$(dirname "$0")/run.sh" t)" = "hello:t" ]\n' > "$DOGGED_SKILLS_DIR/hello/test.sh"
-  chmod +x "$DOGGED_SKILLS_DIR/hello/run.sh" "$DOGGED_SKILLS_DIR/hello/test.sh"
+  printf '#!/bin/sh\necho "hello:$1"\n' > "$GOGGINS_SKILLS_DIR/hello/run.sh"
+  printf '#!/bin/sh\n[ "$(sh "$(dirname "$0")/run.sh" t)" = "hello:t" ]\n' > "$GOGGINS_SKILLS_DIR/hello/test.sh"
+  chmod +x "$GOGGINS_SKILLS_DIR/hello/run.sh" "$GOGGINS_SKILLS_DIR/hello/test.sh"
   echo "built hello"
   exit 0
 fi
-dogged build --mode skill "hello greeter" >/dev/null 2>&1 || exit 2
-out=$(dogged skill run hello world) || exit 3
+goggins build --mode skill "hello greeter" >/dev/null 2>&1 || exit 2
+out=$(goggins skill run hello world) || exit 3
 jq -nc --arg r "Skill said: $out" '{event:"result",result:{status:"SUCCESS",response:$r}}'
 "#,
     )
@@ -98,13 +98,13 @@ jq -nc --arg r "Skill said: $out" '{event:"result",result:{status:"SUCCESS",resp
     let addr = listener.local_addr().unwrap();
     drop(listener);
 
-    let child = Command::new(env!("CARGO_BIN_EXE_dogged"))
+    let child = Command::new(env!("CARGO_BIN_EXE_goggins"))
         .arg("serve")
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
-        .env("DOGGED_AGY", &fake_agy)
-        .env("DOGGED_ADDR", addr.to_string())
-        .env("DOGGED_TOKEN", TOKEN)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
+        .env("GOGGINS_AGY", &fake_agy)
+        .env("GOGGINS_ADDR", addr.to_string())
+        .env("GOGGINS_TOKEN", TOKEN)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
@@ -147,7 +147,7 @@ fn broken_code_change_rolls_back_and_healthy_change_swaps_binary() {
     memory::init(&p).unwrap();
     let db = Db::open(&p.state_db).unwrap();
     let repo = init_temp_repo(dir.path());
-    let install_bin = dir.path().join("bin/dogged");
+    let install_bin = dir.path().join("bin/goggins");
     fs::create_dir_all(install_bin.parent().unwrap()).unwrap();
     fs::write(&install_bin, b"old-binary").unwrap();
 
@@ -159,10 +159,10 @@ fn broken_code_change_rolls_back_and_healthy_change_swaps_binary() {
     .unwrap();
     fs::set_permissions(&fake_agy, Permissions::from_mode(0o755)).unwrap();
 
-    let real_bin = env!("CARGO_BIN_EXE_dogged");
-    let build_cmd = format!("cp '{real_bin}' \"$DOGGED_CANDIDATE_BIN\"");
+    let real_bin = env!("CARGO_BIN_EXE_goggins");
+    let build_cmd = format!("cp '{real_bin}' \"$GOGGINS_CANDIDATE_BIN\"");
 
-    // Note: run inside child `dogged build` subprocesses to isolate env vars cleanly.
+    // Note: run inside child `goggins build` subprocesses to isolate env vars cleanly.
     let run_build = |test_cmd: &str| {
         let head_before = String::from_utf8(
             Command::new("git")
@@ -174,11 +174,11 @@ fn broken_code_change_rolls_back_and_healthy_change_swaps_binary() {
         .unwrap();
         let outcome = {
             unsafe {
-                std::env::set_var("DOGGED_REPO", &repo);
-                std::env::set_var("DOGGED_AGY", &fake_agy);
-                std::env::set_var("DOGGED_BUILDER_TEST_CMD", test_cmd);
-                std::env::set_var("DOGGED_BUILDER_BUILD_CMD", &build_cmd);
-                std::env::set_var("DOGGED_INSTALL_BIN", &install_bin);
+                std::env::set_var("GOGGINS_REPO", &repo);
+                std::env::set_var("GOGGINS_AGY", &fake_agy);
+                std::env::set_var("GOGGINS_BUILDER_TEST_CMD", test_cmd);
+                std::env::set_var("GOGGINS_BUILDER_BUILD_CMD", &build_cmd);
+                std::env::set_var("GOGGINS_INSTALL_BIN", &install_bin);
             }
             builder::build(
                 &p,
@@ -228,7 +228,7 @@ fn broken_code_change_rolls_back_and_healthy_change_swaps_binary() {
     .unwrap();
     fs::set_permissions(&gate_agy, Permissions::from_mode(0o755)).unwrap();
     unsafe {
-        std::env::set_var("DOGGED_AGY", &gate_agy);
+        std::env::set_var("GOGGINS_AGY", &gate_agy);
     }
 
     let triage_tid = db
@@ -276,10 +276,10 @@ fn broken_code_change_rolls_back_and_healthy_change_swaps_binary() {
     );
 
     unsafe {
-        std::env::remove_var("DOGGED_REPO");
-        std::env::remove_var("DOGGED_AGY");
-        std::env::remove_var("DOGGED_BUILDER_TEST_CMD");
-        std::env::remove_var("DOGGED_BUILDER_BUILD_CMD");
-        std::env::remove_var("DOGGED_INSTALL_BIN");
+        std::env::remove_var("GOGGINS_REPO");
+        std::env::remove_var("GOGGINS_AGY");
+        std::env::remove_var("GOGGINS_BUILDER_TEST_CMD");
+        std::env::remove_var("GOGGINS_BUILDER_BUILD_CMD");
+        std::env::remove_var("GOGGINS_INSTALL_BIN");
     }
 }

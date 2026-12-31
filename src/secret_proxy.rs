@@ -44,9 +44,9 @@ impl Drop for SecretProxyGuard {
     }
 }
 
-/// Read `DOGGED_SECRET_ALLOWLIST` (comma-separated) or return the default agy allowlist.
+/// Read `GOGGINS_SECRET_ALLOWLIST` (comma-separated) or return the default agy allowlist.
 pub fn default_allowlist() -> Vec<String> {
-    if let Ok(raw) = std::env::var("DOGGED_SECRET_ALLOWLIST") {
+    if let Ok(raw) = std::env::var("GOGGINS_SECRET_ALLOWLIST") {
         let items: Vec<String> = raw
             .split(',')
             .map(|s| s.trim().to_ascii_lowercase())
@@ -64,7 +64,7 @@ pub fn start(
     upstream_sock: &Path,
     allowlist: Vec<String>,
 ) -> anyhow::Result<(SecretProxyGuard, PathBuf)> {
-    let dir = std::env::temp_dir().join(format!("dogged-secproxy-{}", uuid::Uuid::new_v4()));
+    let dir = std::env::temp_dir().join(format!("goggins-secproxy-{}", uuid::Uuid::new_v4()));
     fs::DirBuilder::new()
         .recursive(true)
         .mode(0o700)

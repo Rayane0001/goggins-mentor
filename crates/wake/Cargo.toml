@@ -3,7 +3,7 @@ name = "wake"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Offline \"hey Dogged\" keyword spotting, vendored from freefall (MIT, Ivan Malison)."
+description = "Offline \"hey Goggins\" keyword spotting, vendored from freefall (MIT, Ivan Malison)."
 publish = false
 
 [dependencies]

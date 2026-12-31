@@ -1,5 +1,5 @@
-use dogged::creds;
-use dogged::paths::Paths;
+use goggins::creds;
+use goggins::paths::Paths;
 
 #[test]
 fn creds_roundtrip() {

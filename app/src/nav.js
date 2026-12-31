@@ -52,7 +52,7 @@ export function showView(name, { back = true } = {}) {
   if (back) pushBack(() => showView(from, { back: false }));
   current = name;
   // After Android kills the app, it opens where the person was.
-  localStorage.setItem('dogged.view', name);
+  localStorage.setItem('goggins.view', name);
   for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== `view-${name}`;
   for (const b of document.querySelectorAll('.nav-btn, .tab[data-view]')) b.toggleAttribute('aria-current', b.dataset.view === name);
   $('mobile-title').textContent = $(`view-${name}`).dataset.title;

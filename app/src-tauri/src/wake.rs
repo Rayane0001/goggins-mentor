@@ -1,4 +1,4 @@
-//! "Hey Dogged": an offline spotter listening to the microphone while the desktop app runs.
+//! "Hey Goggins": an offline spotter listening to the microphone while the desktop app runs.
 
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -111,7 +111,7 @@ pub async fn wake_set(app: AppHandle, state: State<'_, WakeState>, enabled: bool
     Ok(())
 }
 
-/// Listen for Dogged's name, for "stop Dogged" while it reads aloud, or for nothing while it is talked to.
+/// Listen for Goggins's name, for "stop Goggins" while it reads aloud, or for nothing while it is talked to.
 #[tauri::command]
 pub fn wake_listen(state: State<'_, WakeState>, listen_for: &str) -> Result<(), String> {
     let mode = match listen_for {

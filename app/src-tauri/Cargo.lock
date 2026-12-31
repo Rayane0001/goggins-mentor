@@ -1189,23 +1189,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dogged"
-version = "0.2.0"
-dependencies = [
- "ashpd",
- "futures-util",
- "learn-voice",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-single-instance",
- "ureq",
- "url",
- "wake",
-]
-
-[[package]]
 name = "dom_query"
 version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1857,6 +1840,23 @@ dependencies = [
  "glib-sys",
  "libc",
  "system-deps",
+]
+
+[[package]]
+name = "goggins"
+version = "0.3.0"
+dependencies = [
+ "ashpd",
+ "futures-util",
+ "learn-voice",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-single-instance",
+ "ureq",
+ "url",
+ "wake",
 ]
 
 [[package]]

@@ -71,7 +71,7 @@ function dropLastTurn() {
 }
 
 // What is typed and not sent is kept per chat, for an app Android closes meanwhile; a chat not yet saved shares one.
-const draftKey = () => `dogged.draft.${chats.includes(chat) ? chat.id : 'new'}`;
+const draftKey = () => `goggins.draft.${chats.includes(chat) ? chat.id : 'new'}`;
 function saveDraft() {
   if (editing) return;
   const text = $('prompt-input').value;
@@ -426,13 +426,13 @@ function initChat() {
   document.addEventListener('voicechange', updateSending);
   // Words spoken into an empty composer are sent as they are; while a reply is pending they wait in the composer.
   document.addEventListener('voiceturn', ({ detail }) => {
-    if (/^(stop|cancel|never ?mind)[.!]?$/i.test(detail.text.trim())) return document.dispatchEvent(new Event('dogged-stop'));
+    if (/^(stop|cancel|never ?mind)[.!]?$/i.test(detail.text.trim())) return document.dispatchEvent(new Event('goggins-stop'));
     if (busy()) { edit(detail.text); return updateSending(); }
     updateBanner();
     send(detail.text, true);
   });
-  // The stop shortcut, "stop Dogged" or a turn that only says stop: Dogged goes quiet and drops its reply.
-  document.addEventListener('dogged-stop', () => {
+  // The stop shortcut, "stop Goggins" or a turn that only says stop: Goggins goes quiet and drops its reply.
+  document.addEventListener('goggins-stop', () => {
     cancelVoice();
     stopSpeaking();
     if (busy()) stop();
@@ -454,7 +454,7 @@ function initChat() {
     }
     followAll();
   });
-  document.addEventListener('dogged-synced', ({ detail }) => { if (detail?.approvals) setApprovals(detail.approvals); });
+  document.addEventListener('goggins-synced', ({ detail }) => { if (detail?.approvals) setApprovals(detail.approvals); });
   for (const b of document.querySelectorAll('.starter')) b.addEventListener('click', () => { edit(`${b.textContent} `); updateSending(); });
   scrollBox.addEventListener('scroll', () => ($('jump-latest').hidden = fromBottom() < 96), { passive: true });
   new ResizeObserver(fitSpace).observe(scrollBox);

@@ -1,7 +1,7 @@
 // The real APK on the Android emulator: Back, keyboard, sideways, dark mode, microphone permission and transcription,
-// against a throwaway `dogged serve` (no chat turn is sent, the user's memory is never touched).
+// against a throwaway `goggins serve` (no chat turn is sent, the user's memory is never touched).
 // Start the emulator first, then `node app/tests/phone.mjs <x86_64 apk>`: a debug build, or a release one with `--features tauri/devtools`.
-// DOGGED_BIN, VOICE_DIR (a Dogged voice folder) and VOICE_WAV override the defaults.
+// GOGGINS_BIN, VOICE_DIR (a Goggins voice folder) and VOICE_WAV override the defaults.
 import { createRequire } from 'node:module';
 import { execFileSync, spawn } from 'node:child_process';
 import http2 from 'node:http2';
@@ -15,7 +15,7 @@ const { _android } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_CORE || resolve(root, '../learn-app/node_modules/playwright-core'));
 const apk = process.argv[2];
 if (!apk || !existsSync(apk)) throw new Error('usage: node app/tests/phone.mjs <x86_64 apk>');
-const PKG = 'dev.rayane.dogged';
+const PKG = 'dev.rayane.goggins';
 const TOKEN = 'phone-test';
 const PORT = 7799;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,10 +31,10 @@ const until = async (what, fn, ms = 10000) => {
 const adb = (...args) => execFileSync('adb', ['-s', 'emulator-5554', ...args], { encoding: 'utf8', maxBuffer: 1e8 });
 const sh = (cmd) => adb('shell', cmd);
 
-const data = mkdtempSync(join(tmpdir(), 'dogged-phone-'));
-symlinkSync(process.env.VOICE_DIR || join(homedir(), '.local/share/dogged/voice'), join(data, 'voice'));
-const daemon = spawn(process.env.DOGGED_BIN || join(homedir(), '.local/bin/dogged'), ['serve'], {
-  env: { ...process.env, DOGGED_DATA: data, DOGGED_CREDS: join(data, 'creds'), DOGGED_TOKEN: TOKEN, DOGGED_ADDR: `127.0.0.1:${PORT}` },
+const data = mkdtempSync(join(tmpdir(), 'goggins-phone-'));
+symlinkSync(process.env.VOICE_DIR || join(homedir(), '.local/share/goggins/voice'), join(data, 'voice'));
+const daemon = spawn(process.env.GOGGINS_BIN || join(homedir(), '.local/bin/goggins'), ['serve'], {
+  env: { ...process.env, GOGGINS_DATA: data, GOGGINS_CREDS: join(data, 'creds'), GOGGINS_TOKEN: TOKEN, GOGGINS_ADDR: `127.0.0.1:${PORT}` },
   stdio: ['ignore', 'ignore', 'inherit'],
 });
 
@@ -116,7 +116,7 @@ try {
   });
   await check('asks to notify, and the background service runs as a connected device', async () => {
     await tapText(/^allow$/i);
-    await until('the service', () => /isForeground=true.*types=0x0*10\b/.test(sh(`dumpsys activity services ${PKG}/.DoggedSyncService`)));
+    await until('the service', () => /isForeground=true.*types=0x0*10\b/.test(sh(`dumpsys activity services ${PKG}/.GogginsSyncService`)));
   });
   await check('phone messages ask Android first, then read', async () => {
     await page.click('#android-sync-btn');

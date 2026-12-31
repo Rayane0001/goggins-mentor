@@ -3,13 +3,13 @@ import { $, selectField } from './core.js';
 
 const root = document.documentElement;
 const CHOICES = [
-  { key: 'dogged.theme', id: 'theme', label: 'Theme', fallback: 'system',
+  { key: 'goggins.theme', id: 'theme', label: 'Theme', fallback: 'system',
     options: [['system', 'Same as this device'], ['light', 'Light'], ['dark', 'Dark']],
     apply: (v) => (v === 'system' ? delete root.dataset.theme : (root.dataset.theme = v)) },
-  { key: 'dogged.textSize', id: 'text-size', label: 'Text size', fallback: '1',
+  { key: 'goggins.textSize', id: 'text-size', label: 'Text size', fallback: '1',
     options: [['0.9', 'Small'], ['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Larger'], ['1.5', 'Largest']],
     apply: (v) => root.style.setProperty('--prose-scale', v) },
-  { key: 'dogged.leading', id: 'leading', label: 'Line spacing', fallback: '1.55',
+  { key: 'goggins.leading', id: 'leading', label: 'Line spacing', fallback: '1.55',
     options: [['1.4', 'Compact'], ['1.55', 'Normal'], ['1.8', 'Relaxed']],
     apply: (v) => root.style.setProperty('--leading-read', v) },
 ];

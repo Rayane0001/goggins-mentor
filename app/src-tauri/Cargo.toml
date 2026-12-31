@@ -1,12 +1,12 @@
 [package]
-name = "dogged"
-version = "0.2.0"
-description = "Dogged desktop and Android client"
+name = "goggins"
+version = "0.3.0"
+description = "Goggins Mentor desktop and Android client"
 edition = "2021"
 license = "AGPL-3.0-only"
 
 [lib]
-name = "dogged_app_lib"
+name = "goggins_app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

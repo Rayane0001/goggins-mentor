@@ -1,6 +1,6 @@
-# Dogged design system
+# Goggins design system
 
-The rules for every Dogged client. Tokens are in `tokens.css`, components in `base.css`. App CSS is layout only and never hard-codes a colour, size or duration. This replaced Margin in this app on 28 December 2026; Margin releases no longer apply here.
+The rules for every Goggins client. Tokens are in `tokens.css`, components in `base.css`. App CSS is layout only and never hard-codes a colour, size or duration. This replaced Margin in this app on 28 December 2026; Margin releases no longer apply here.
 
 ## The idea
 
@@ -19,7 +19,7 @@ A road before sunrise. The app holds one line that runs through the day: dashed 
 
 ## The mark
 
-- The stare, the double G of doGGed with one brow, is the logo and the agent's face. Its live poses are idle, listening, thinking, speaking and calling (`app/src/mark.js`).
+- The stare, a double G with one brow, is the logo and the agent's face. Its live poses are idle, listening, thinking, speaking and calling (`app/src/mark.js`).
 - Under 24 px, and in the Android status bar, only the eyes are used.
 - Inside the app it is yellow at night and ink by day; it is in asphalt on yellow for the app icon and the call.
 - `app/icon.svg` is the source of every icon; `app/build-icons.sh` regenerates them.

@@ -1,5 +1,5 @@
 // Headless UI check of the app frontend against a mocked Tauri bridge, at the owner's phone (360 dp) and on desktop.
-// Run from anywhere: `node app/tests/ui.mjs`, or one size alone with `360` or `1280` after it. Screenshots go to /tmp/dogged-ui/.
+// Run from anywhere: `node app/tests/ui.mjs`, or one size alone with `360` or `1280` after it. Screenshots go to /tmp/goggins-ui/.
 import { chromium, SHOTS, VIEWPORTS, openApp, check, assert, T, finish } from './mock.mjs';
 
 const VIEWS = ['today', 'chat', 'memory', 'activity', 'schedules', 'agents', 'settings'];
@@ -143,8 +143,8 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
   });
   await check(n, 'the thread persists in localStorage and survives a reload', async () => {
     const before = await human.count();
-    const saved = await page.evaluate(() => localStorage.getItem('dogged.chats'));
-    assert(saved && saved.includes('What do I do today?'), 'dogged.chats missing or without the thread');
+    const saved = await page.evaluate(() => localStorage.getItem('goggins.chats'));
+    assert(saved && saved.includes('What do I do today?'), 'goggins.chats missing or without the thread');
     await page.reload();
     await go('chat');
     await page.waitForTimeout(200);
@@ -227,7 +227,7 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     await page.evaluate(() => { window.__undoConflict = 0; });
   });
   await check(g, 'unpaired: Refresh and Send say why', async () => {
-    await page.evaluate(() => localStorage.removeItem('dogged.apiToken'));
+    await page.evaluate(() => localStorage.removeItem('goggins.apiToken'));
     await page.click('#activity-refresh', T);
     await page.locator('#setup-banner[data-fresh]').waitFor(T);
     assert(/not paired/.test(await page.locator('#setup-text').innerText()), 'banner without the reason');
@@ -248,8 +248,8 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     await page.fill('#api-token', 'tok');
     await page.click('#settings-form [type="submit"]', T);
     await page.locator('#settings-error').getByText('Allowed server addresses').waitFor(T);
-    assert(await page.evaluate(() => localStorage.getItem('dogged.serverUrl') !== 'not an address'), 'saved anyway');
-    assert(await page.evaluate(() => !localStorage.getItem('dogged.apiToken')), 'key saved with a bad address');
+    assert(await page.evaluate(() => localStorage.getItem('goggins.serverUrl') !== 'not an address'), 'saved anyway');
+    assert(await page.evaluate(() => !localStorage.getItem('goggins.apiToken')), 'key saved with a bad address');
   });
   await check(g, 'connection: a refused key is not saved, the right one hides the banner', async () => {
     await page.fill('#server-url', 'http://127.0.0.1:7717');
@@ -257,7 +257,7 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     await page.click('#settings-form [type="submit"]', T);
     await page.locator('#settings-error').getByText('refused').waitFor(T);
     assert(await visible('#setup-banner'), 'banner hidden by a wrong key');
-    assert(await page.evaluate(() => !localStorage.getItem('dogged.apiToken')), 'refused key saved');
+    assert(await page.evaluate(() => !localStorage.getItem('goggins.apiToken')), 'refused key saved');
     await page.fill('#api-token', 'tok');
     await page.click('#settings-form [type="submit"]', T);
     await page.locator('#settings-saved').waitFor({ state: 'visible', ...T });
@@ -386,9 +386,9 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     await agent.last().locator('.m-status[data-state="thinking"], .step').first().waitFor(T);
     // The kill: the chat as it was saved before this message.
     await page.evaluate(() => {
-      const chats = JSON.parse(localStorage.getItem('dogged.chats'));
-      const id = localStorage.getItem('dogged.currentChat');
-      localStorage.setItem('dogged.chats', JSON.stringify(chats.filter((x) => x.id !== id)));
+      const chats = JSON.parse(localStorage.getItem('goggins.chats'));
+      const id = localStorage.getItem('goggins.currentChat');
+      localStorage.setItem('goggins.chats', JSON.stringify(chats.filter((x) => x.id !== id)));
       localStorage.removeItem('hold');
     });
     await page.reload();
@@ -458,7 +458,7 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     await page.locator('#engine-status').waitFor({ state: 'hidden', ...T });
   });
   await check(t, 'a wrong key, then a good pairing, leaves no stale error behind', async () => {
-    await page.evaluate(() => { localStorage.setItem('dogged.apiToken', 'bad'); window.__slowRefusal = 800; });
+    await page.evaluate(() => { localStorage.setItem('goggins.apiToken', 'bad'); window.__slowRefusal = 800; });
     await go('chat');
     await go('settings');
     if (!(await visible('#api-token'))) await page.click('#connection > summary', T);
@@ -473,14 +473,14 @@ for (const vp of VIEWPORTS.filter((v) => !process.argv[2] || v.label === process
     await page.evaluate(() => { window.__slowRefusal = 0; });
   });
   await check(t, 'unpaired, Today shows the Connect prompt and no empty cards', async () => {
-    await page.evaluate(() => localStorage.removeItem('dogged.apiToken'));
-    await page.evaluate(() => localStorage.setItem('dogged.view', 'today'));
+    await page.evaluate(() => localStorage.removeItem('goggins.apiToken'));
+    await page.evaluate(() => localStorage.setItem('goggins.view', 'today'));
     await page.evaluate(() => { window.__TAURI__.core.invoke = ((orig) => (cmd, a) => (cmd === 'local_daemon' ? Promise.reject('none') : orig(cmd, a)))(window.__TAURI__.core.invoke); });
     await go('today');
     await page.locator('#setup-banner').waitFor({ state: 'visible', ...T });
     assert(!(await page.locator('#view-today .card').first().isVisible()), 'cards shown unpaired');
     await page.screenshot({ path: `${SHOTS}/${g}-today-unpaired.png` });
-    await page.evaluate(() => localStorage.setItem('dogged.apiToken', 'tok'));
+    await page.evaluate(() => localStorage.setItem('goggins.apiToken', 'tok'));
     await go('chat');
   });
 

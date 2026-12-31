@@ -6,10 +6,10 @@ use std::thread;
 use std::time::Duration;
 
 use axum::http::StatusCode;
-use dogged::api::AppState;
-use dogged::memory;
-use dogged::paths::Paths;
-use dogged::serve;
+use goggins::api::AppState;
+use goggins::memory;
+use goggins::paths::Paths;
+use goggins::serve;
 use tempfile::TempDir;
 
 mod common;
@@ -104,13 +104,13 @@ fi
     let addr = listener.local_addr().unwrap();
     drop(listener);
 
-    let child = Command::new(env!("CARGO_BIN_EXE_dogged"))
+    let child = Command::new(env!("CARGO_BIN_EXE_goggins"))
         .arg("serve")
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
-        .env("DOGGED_AGY", &fake_agy)
-        .env("DOGGED_ADDR", addr.to_string())
-        .env("DOGGED_TOKEN", TOKEN)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
+        .env("GOGGINS_AGY", &fake_agy)
+        .env("GOGGINS_ADDR", addr.to_string())
+        .env("GOGGINS_TOKEN", TOKEN)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
@@ -124,12 +124,12 @@ fi
         thread::sleep(Duration::from_millis(25));
     }
 
-    let out = Command::new(env!("CARGO_BIN_EXE_dogged"))
+    let out = Command::new(env!("CARGO_BIN_EXE_goggins"))
         .args(["ritual", "roadmap"])
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
-        .env("DOGGED_ADDR", addr.to_string())
-        .env("DOGGED_TOKEN", TOKEN)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
+        .env("GOGGINS_ADDR", addr.to_string())
+        .env("GOGGINS_TOKEN", TOKEN)
         .output()
         .unwrap();
     assert!(out.status.success(), "stderr: {}", String::from_utf8_lossy(&out.stderr));
@@ -146,12 +146,12 @@ fi
         .detail
         .clone();
 
-    let undo = Command::new(env!("CARGO_BIN_EXE_dogged"))
+    let undo = Command::new(env!("CARGO_BIN_EXE_goggins"))
         .args(["undo", &commit])
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
-        .env("DOGGED_ADDR", addr.to_string())
-        .env("DOGGED_TOKEN", TOKEN)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
+        .env("GOGGINS_ADDR", addr.to_string())
+        .env("GOGGINS_TOKEN", TOKEN)
         .output()
         .unwrap();
     assert!(undo.status.success(), "stderr: {}", String::from_utf8_lossy(&undo.stderr));

@@ -21,7 +21,7 @@ pub const PROTECTED_GATE_FILES: &[&str] = &[
 /// Whether unrestricted full-rights (global agent) mode is active. `Db::open` turns it off in a new database;
 /// one that says nothing is older than that rule and keeps it on.
 pub fn full_rights_enabled(db: &Db) -> bool {
-    if let Ok(v) = std::env::var("DOGGED_FULL_RIGHTS") {
+    if let Ok(v) = std::env::var("GOGGINS_FULL_RIGHTS") {
         match v.trim().to_ascii_lowercase().as_str() {
             "0" | "false" | "off" | "no" => return false,
             "1" | "true" | "on" | "yes" => return true,
@@ -32,7 +32,7 @@ pub fn full_rights_enabled(db: &Db) -> bool {
         Ok(Some(v)) => !matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "false" | "off" | "no"),
         Ok(None) => true,
         Err(e) => {
-            eprintln!("dogged: could not read the full rights setting, running without them: {e:#}");
+            eprintln!("goggins: could not read the full rights setting, running without them: {e:#}");
             false
         }
     }

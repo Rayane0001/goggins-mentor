@@ -67,7 +67,7 @@ pub fn prepare_prompt(p: &Paths, db: &Db, today: i64) -> anyhow::Result<String> 
     Ok(format!(
         "Morning show for {day}.\n\
          Goal: produce today's briefing covering accountability, today, what is due in seven days, mail that needs attention, \
-         relevant news from configured feeds (call `dogged scout` if feeds missed important news), one opportunity, \
+         relevant news from configured feeds (call `goggins scout` if feeds missed important news), one opportunity, \
          and orders for the day including the next step from growth.md.\n\
          Write the written brief to `{SHOW_DRAFT}/brief.md` and a 5 to 8 minute spoken script in plain prose to `{SHOW_DRAFT}/script.md`. \
          Reply briefly confirming both drafts are written.\n\
@@ -123,7 +123,7 @@ pub fn finalize(
 }
 
 fn synthesize_audio(p: &Paths, speaker: &Speaker, script: &str, out_path: &Path) {
-    let mode = std::env::var("DOGGED_SHOW_VOICE")
+    let mode = std::env::var("GOGGINS_SHOW_VOICE")
         .ok()
         .filter(|s| !s.trim().is_empty())
         .unwrap_or_else(|| {
@@ -142,10 +142,10 @@ fn synthesize_audio(p: &Paths, speaker: &Speaker, script: &str, out_path: &Path)
     match speaker.wav_script(&p.voice, script) {
         Ok(bytes) => {
             if let Err(e) = fs::write(out_path, bytes) {
-                eprintln!("Dogged show: writing {}: {e}", out_path.display());
+                eprintln!("Goggins show: writing {}: {e}", out_path.display());
             }
         }
-        Err(e) => eprintln!("Dogged show: Piper audio skipped: {e:#}"),
+        Err(e) => eprintln!("Goggins show: Piper audio skipped: {e:#}"),
     }
 }
 

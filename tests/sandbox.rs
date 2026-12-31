@@ -4,8 +4,8 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use dogged::paths::Paths;
-use dogged::sandbox::{self, Launch, NetworkPolicy, RunOutput};
+use goggins::paths::Paths;
+use goggins::sandbox::{self, Launch, NetworkPolicy, RunOutput};
 use tempfile::TempDir;
 
 fn temp_paths() -> (TempDir, Paths) {
@@ -191,8 +191,8 @@ fn claude_profile_exposes_only_claude() {
 #[test]
 fn env_is_passed() {
     let (_dir, p) = temp_paths();
-    let mut launch = sh_launch("printf '%s' \"$DOGGED_TEST_VAR\"", Duration::from_secs(10));
-    launch.env = vec![("DOGGED_TEST_VAR".into(), "hello-sandbox".into())];
+    let mut launch = sh_launch("printf '%s' \"$GOGGINS_TEST_VAR\"", Duration::from_secs(10));
+    launch.env = vec![("GOGGINS_TEST_VAR".into(), "hello-sandbox".into())];
     let out = sandbox::run(&p, &launch).unwrap();
     assert!(!out.timed_out);
     assert_eq!(out.status, Some(0), "stderr: {}", out.stderr);

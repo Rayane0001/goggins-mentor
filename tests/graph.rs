@@ -2,10 +2,10 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use dogged::markdown::{format_date, parse_date};
-use dogged::paths::Paths;
-use dogged::sandbox::{self, Launch, NetworkPolicy};
-use dogged::{graph, index, memory};
+use goggins::markdown::{format_date, parse_date};
+use goggins::paths::Paths;
+use goggins::sandbox::{self, Launch, NetworkPolicy};
+use goggins::{graph, index, memory};
 use rusqlite::{Connection, params};
 use tempfile::TempDir;
 
@@ -169,7 +169,7 @@ fn facts_include_commitments_cold_goals_week_diff_and_sandbox_works() {
     assert!(diff.nodes_added >= 1 && diff.added_nodes.contains(&"projects/added".to_string()), "{diff:?}");
 
     // Verify both CLI commands work read-only inside bwrap with no write access to index_db.
-    let bin = PathBuf::from(env!("CARGO_BIN_EXE_dogged"));
+    let bin = PathBuf::from(env!("CARGO_BIN_EXE_goggins"));
     let out = sandbox::run(
         &p,
         &Launch {
@@ -193,7 +193,7 @@ fn facts_include_commitments_cold_goals_week_diff_and_sandbox_works() {
     let rel_out = sandbox::run(
         &p,
         &Launch {
-            program: PathBuf::from(env!("CARGO_BIN_EXE_dogged")),
+            program: PathBuf::from(env!("CARGO_BIN_EXE_goggins")),
             args: vec!["related".into(), "career".into()],
             timeout: Duration::from_secs(10),
             extra_ro: Vec::new(),

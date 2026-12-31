@@ -2,7 +2,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use dogged::{memory, paths::Paths, scrub::SecretKind};
+use goggins::{memory, paths::Paths, scrub::SecretKind};
 use tempfile::TempDir;
 
 fn setup() -> (TempDir, Paths) {
@@ -38,7 +38,7 @@ fn commit_scrubs_then_commits() {
 
     let on_disk = fs::read_to_string(&bob).unwrap();
     assert!(!on_disk.contains("4111"));
-    assert_eq!(on_disk, "Bob card: [removed by Dogged: card number]\n");
+    assert_eq!(on_disk, "Bob card: [removed by Goggins: card number]\n");
 
     let in_git = git_stdout(&p.memory, &["show", "HEAD:people/bob.md"]);
     assert!(!in_git.contains("4111"));

@@ -6,11 +6,11 @@ use std::path::PathBuf;
 use std::thread;
 use std::time::Duration;
 
-use dogged::net_proxy;
-use dogged::paths::Paths;
-use dogged::sandbox::{self, Launch, NetworkPolicy};
-use dogged::secret_proxy;
-use dogged::untrusted;
+use goggins::net_proxy;
+use goggins::paths::Paths;
+use goggins::sandbox::{self, Launch, NetworkPolicy};
+use goggins::secret_proxy;
+use goggins::untrusted;
 use tempfile::TempDir;
 
 #[test]

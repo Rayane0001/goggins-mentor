@@ -2,8 +2,8 @@
 import { api } from './core.js';
 
 export const ANDROID = /Android/i.test(navigator.userAgent);
-export const EOS_KEY = 'dogged.eosSeconds';
-export const EARLY_TX_KEY = 'dogged.earlyTranscribe';
+export const EOS_KEY = 'goggins.eosSeconds';
+export const EARLY_TX_KEY = 'goggins.earlyTranscribe';
 
 export const silenceEndSeconds = () => {
   const v = Number(localStorage.getItem(EOS_KEY));
@@ -26,16 +26,16 @@ export function encodePcm16Base64(samples) {
 
 export const MIC_ERRORS = {
   NotAllowedError: ANDROID
-    ? 'Microphone access is off. Allow it for Dogged in Android settings (Apps, Dogged, Permissions), then try again.'
+    ? 'Microphone access is off. Allow it for Goggins in Android settings (Apps, Goggins, Permissions), then try again.'
     : 'Microphone access is off. Allow it for this page in the browser\'s site settings, then try again.',
-  SecurityError: 'This page may not use the microphone. Open Dogged from the app on your phone or computer, or type your message.',
+  SecurityError: 'This page may not use the microphone. Open Goggins from the app on your phone or computer, or type your message.',
   NotFoundError: 'No microphone found. Plug one in or turn it on, then try again.',
   OverconstrainedError: 'No microphone found. Plug one in or turn it on, then try again.',
   NotReadableError: 'The microphone is busy or did not start. Close other apps that use it, then try again.',
   AbortError: 'The microphone is busy or did not start. Close other apps that use it, then try again.',
   NotSupportedError: ANDROID
     ? 'This phone\'s web view cannot record sound. Update "Android System WebView" in the Play Store, then try again, or type your message.'
-    : 'This browser cannot record sound on this page. Open the Dogged app on your computer, or type your message.',
+    : 'This browser cannot record sound on this page. Open the Goggins app on your computer, or type your message.',
 };
 
 async function resampleTo16k(merged, sampleRate) {
@@ -142,11 +142,11 @@ export async function startRemoteCapture({ isCancelled, onSilence, onLimit, onIn
       try {
         return await api('POST', '/transcribe', { pcm16: encodePcm16Base64(samples) });
       } catch (err) {
-        if (err.kind === 'unreachable' && window.DoggedAndroid?.startOfflineSpeech) {
+        if (err.kind === 'unreachable' && window.GogginsAndroid?.startOfflineSpeech) {
           throw new Error('Server unreachable. Tap Mic while offline after enabling Android offline speech recognition.');
         }
         if (err.status === 409 || /HTTP 409\b/.test(err.message)) {
-          throw new Error('Voice model is not installed on your computer. Open Dogged on your computer and download it first.');
+          throw new Error('Voice model is not installed on your computer. Open Goggins on your computer and download it first.');
         }
         throw err;
       }

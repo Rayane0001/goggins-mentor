@@ -5,7 +5,7 @@ use std::net::{SocketAddr, TcpStream};
 use std::path::Path;
 
 use anyhow::Context;
-use dogged::{creds, paths::Paths};
+use goggins::{creds, paths::Paths};
 use serde_json::{Value, json};
 
 use crate::DEFAULT_ADDR;
@@ -36,19 +36,19 @@ pub fn poll_job(addr: SocketAddr, token: &str, id: &str) -> anyhow::Result<()> {
 }
 
 pub fn api_addr() -> anyhow::Result<SocketAddr> {
-    let addr = std::env::var("DOGGED_ADDR")
+    let addr = std::env::var("GOGGINS_ADDR")
         .ok()
         .filter(|v| !v.is_empty())
         .unwrap_or_else(|| DEFAULT_ADDR.into());
     addr.parse()
-        .with_context(|| format!("parsing DOGGED_ADDR={addr:?}"))
+        .with_context(|| format!("parsing GOGGINS_ADDR={addr:?}"))
 }
 
 pub fn task_token() -> anyhow::Result<String> {
-    std::env::var("DOGGED_TASK_TOKEN")
+    std::env::var("GOGGINS_TASK_TOKEN")
         .ok()
         .filter(|v| !v.is_empty())
-        .context("DOGGED_TASK_TOKEN is not set")
+        .context("GOGGINS_TASK_TOKEN is not set")
 }
 
 pub fn dossier_arg(paths: &Paths, dossier: &str) -> String {

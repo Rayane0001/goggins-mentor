@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use axum::http::StatusCode;
 use common::{TOKEN, send, setup};
-use dogged::api::AppState;
+use goggins::api::AppState;
 use serde_json::{Value, json};
 
 async fn push(state: &AppState, chat: Value) -> Value {

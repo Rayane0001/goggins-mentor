@@ -1,4 +1,4 @@
-// Boot: every module wires its own screen; this starts the app once the local Dogged is adopted.
+// Boot: every module wires its own screen; this starts the app once the local Goggins is adopted.
 import { $ } from './core.js';
 import './appearance.js';
 import { adoptLocal } from './connection.js';
@@ -20,7 +20,7 @@ import { startNotificationPoller } from './call.js';
 import './wake.js';
 import './shortcuts.js';
 
-const last = localStorage.getItem('dogged.view');
+const last = localStorage.getItem('goggins.view');
 adoptLocal().then(() => {
   showView(last && $(`view-${last}`) ? last : 'today', { back: false });
   restoreThread().then(followChats);

@@ -39,8 +39,8 @@ pub fn init(p: &Paths) -> anyhow::Result<()> {
     if !p.skills.join(".git").exists() {
         git(&p.skills, &["init"])?;
     }
-    git(&p.skills, &["config", "user.name", "dogged"])?;
-    git(&p.skills, &["config", "user.email", "dogged@localhost"])?;
+    git(&p.skills, &["config", "user.name", "goggins"])?;
+    git(&p.skills, &["config", "user.email", "goggins@localhost"])?;
     Ok(())
 }
 
@@ -128,7 +128,7 @@ fn skill_env_and_cmd(
         let val = creds::get(p, cred_name)
             .with_context(|| format!("decrypting skill credential {cred_name}"))?;
         let key = format!(
-            "DOGGED_SECRET_{}",
+            "GOGGINS_SECRET_{}",
             cred_name.to_ascii_uppercase().replace('-', "_")
         );
         env.push((key, val));

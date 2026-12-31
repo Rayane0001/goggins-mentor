@@ -2,7 +2,7 @@
 use std::fs;
 use std::path::Path;
 
-use dogged::learn_app_model::adopt;
+use goggins::learn_app_model::adopt;
 use learn_voice::model::{MODEL_FILES, model_path};
 
 fn model_in(root: &Path, sizes: impl Fn(u64) -> u64) {

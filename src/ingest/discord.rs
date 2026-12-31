@@ -55,7 +55,7 @@ pub(crate) fn safe_unzip(zip_path: &Path) -> anyhow::Result<TempDirGuard> {
             bail!("refusing unsafe zip entry path: {trimmed}");
         }
     }
-    let tmp = TempDirGuard::create("dogged-zip")?;
+    let tmp = TempDirGuard::create("goggins-zip")?;
     let out = Command::new("unzip")
         .args(["-q", "-o"])
         .arg(zip_path)

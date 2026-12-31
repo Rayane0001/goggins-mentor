@@ -1,6 +1,6 @@
 # Privacy
 
-Dogged has no server of its own, no account, no analytics and no advertising. Its author receives nothing.
+Goggins has no server of its own, no account, no analytics and no advertising. Its author receives nothing.
 
 ## The apps
 

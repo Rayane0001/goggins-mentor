@@ -1,10 +1,10 @@
-// "Hey Dogged" on the desktop: the app listens for its name and starts a voice turn.
+// "Hey Goggins" on the desktop: the app listens for its name and starts a voice turn.
 import { $, invoke } from './core.js';
 import { showView } from './nav.js';
 import { chime, isSpeaking } from './speak.js';
 import { startVoice, voice } from './voice.js';
 
-const KEY = 'dogged.wake';
+const KEY = 'goggins.wake';
 const HINT = $('wake-status').textContent;
 
 async function setWake(on) {
@@ -14,7 +14,7 @@ async function setWake(on) {
   try {
     await invoke('wake_set', { enabled: on });
     localStorage.setItem(KEY, on ? 'on' : '');
-    if (on) $('wake-status').textContent = 'Listening for “Hey Dogged” on this computer. Closing the window keeps Dogged in the taskbar.';
+    if (on) $('wake-status').textContent = 'Listening for “Hey Goggins” on this computer. Closing the window keeps Goggins in the taskbar.';
   } catch (err) {
     on = false;
     localStorage.removeItem(KEY);
@@ -24,7 +24,7 @@ async function setWake(on) {
   btn.disabled = false;
 }
 
-// Dogged must not hear the person already talking to it; while it reads aloud, "stop Dogged" stops it.
+// Goggins must not hear the person already talking to it; while it reads aloud, "stop Goggins" stops it.
 const syncListen = () => invoke('wake_listen', {
   listenFor: voice.starting || ['waiting', 'listening', 'transcribing'].includes(voice.state) ? 'nothing' : isSpeaking() ? 'stop' : 'name',
 });
@@ -44,7 +44,7 @@ async function initWake() {
   });
   await listen('wake-stop', () => {
     chime(false);
-    document.dispatchEvent(new Event('dogged-stop'));
+    document.dispatchEvent(new Event('goggins-stop'));
   });
   // The microphone went away (unplugged, audio restarted): one more try, then the reason stays shown.
   await listen('wake-off', ({ payload }) => {

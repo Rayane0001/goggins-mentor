@@ -26,13 +26,13 @@ impl Paths {
     }
 
     pub fn from_env() -> anyhow::Result<Self> {
-        let data = env_path("DOGGED_DATA", ".local/share/dogged")?;
-        let config = env_path("DOGGED_CONFIG", ".config/dogged")?;
-        let creds = env_path("DOGGED_CREDS", ".config/dogged/credentials")?;
+        let data = env_path("GOGGINS_DATA", ".local/share/goggins")?;
+        let config = env_path("GOGGINS_CONFIG", ".config/goggins")?;
+        let creds = env_path("GOGGINS_CREDS", ".config/goggins/credentials")?;
         Ok(Self {
             memory: data.join("memory"),
             index_db: data.join("index.sqlite"),
-            state_db: data.join("dogged.sqlite"),
+            state_db: data.join("goggins.sqlite"),
             voice: data.join("voice"),
             shows: data.join("shows"),
             skills: data.join("skills"),
@@ -47,7 +47,7 @@ impl Paths {
             data: data.to_path_buf(),
             memory: data.join("memory"),
             index_db: data.join("index.sqlite"),
-            state_db: data.join("dogged.sqlite"),
+            state_db: data.join("goggins.sqlite"),
             config: creds.parent().unwrap_or(creds).to_path_buf(),
             creds: creds.to_path_buf(),
             voice: data.join("voice"),

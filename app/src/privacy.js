@@ -21,7 +21,7 @@ export async function loadPrivacy() {
   $('early-tx-btn').setAttribute('aria-pressed', String(localStorage.getItem(EARLY_TX_KEY) === '1'));
 
   const androidBox = $('android-sources-field');
-  androidBox.hidden = !window.DoggedAndroid;
+  androidBox.hidden = !window.GogginsAndroid;
 
   if (!settings().token) {
     renderPrivacy();
@@ -72,26 +72,26 @@ $('early-tx-btn').addEventListener('click', () => {
 $('android-sync-btn').addEventListener('click', async () => {
   const status = $('android-sources-status');
   status.hidden = false;
-  if (!window.DoggedAndroid) {
+  if (!window.GogginsAndroid) {
     status.textContent = 'Phone sources run inside the Android app.';
     return;
   }
-  if (window.DoggedAndroid.askPhoneSources()) {
+  if (window.GogginsAndroid.askPhoneSources()) {
     status.textContent = 'Answer Android, then tap Sync again.';
     return;
   }
   try {
-    const since = Number(localStorage.getItem('dogged.lastPhoneIngest') || 0);
+    const since = Number(localStorage.getItem('goggins.lastPhoneIngest') || 0);
     const items = [];
-    for (const n of JSON.parse(window.DoggedAndroid.drainNotifications() || '[]')) items.push(n);
-    for (const s of JSON.parse(window.DoggedAndroid.readSms(since) || '[]')) items.push(s);
-    for (const c of JSON.parse(window.DoggedAndroid.readCallLog(since) || '[]')) items.push(c);
+    for (const n of JSON.parse(window.GogginsAndroid.drainNotifications() || '[]')) items.push(n);
+    for (const s of JSON.parse(window.GogginsAndroid.readSms(since) || '[]')) items.push(s);
+    for (const c of JSON.parse(window.GogginsAndroid.readCallLog(since) || '[]')) items.push(c);
     if (!items.length) {
       status.textContent = 'No new SMS, calls, or notifications.';
       return;
     }
     const res = await api('POST', '/ingest/phone', { items });
-    localStorage.setItem('dogged.lastPhoneIngest', String(Date.now()));
+    localStorage.setItem('goggins.lastPhoneIngest', String(Date.now()));
     status.textContent = `Synced ${res.stored} phone item(s).`;
   } catch (err) {
     status.textContent = err.message;

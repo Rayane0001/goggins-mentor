@@ -1,6 +1,6 @@
 {
   "identifier": "default",
-  "description": "Default capability for Dogged client",
+  "description": "Default capability for Goggins client",
   "windows": ["main"],
   "permissions": ["core:default"]
 }

@@ -1,4 +1,4 @@
-// The mark is the agent's face: every .mark-live drawing follows what Dogged is doing.
+// The mark is the agent's face: every .mark-live drawing follows what Goggins is doing.
 import { $ } from './core.js';
 import { isSpeaking, loudness } from './speak.js';
 import { voice } from './voice.js';

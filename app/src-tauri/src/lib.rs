@@ -43,7 +43,7 @@ impl ApiError {
         Self {
             kind: "http",
             message: if body.is_empty() {
-                format!("Dogged answered with an error (HTTP {status}).")
+                format!("Goggins answered with an error (HTTP {status}).")
             } else {
                 body.to_owned()
             },
@@ -168,7 +168,7 @@ async fn daemon_request(
         .map_err(|_| {
             ApiError::new(
                 "unreachable",
-                format!("Cannot reach Dogged at {origin}. Check that your computer is on and the server address in Settings is right."),
+                format!("Cannot reach Goggins at {origin}. Check that your computer is on and the server address in Settings is right."),
             )
         })?;
 
@@ -183,7 +183,7 @@ async fn daemon_request(
                 status,
                 ..ApiError::new(
                     "unauthorized",
-                    "Dogged refused the pairing key. Run \"dogged token\" on your computer and paste its output in Settings.",
+                    "Goggins refused the pairing key. Run \"goggins token\" on your computer and paste its output in Settings.",
                 )
             });
         }
@@ -200,31 +200,31 @@ async fn daemon_request(
         if !is_json {
             return Ok(Value::String(raw));
         }
-        serde_json::from_str::<Value>(&raw).map_err(|_| ApiError::new("http", "Dogged answered with invalid JSON."))
+        serde_json::from_str::<Value>(&raw).map_err(|_| ApiError::new("http", "Goggins answered with invalid JSON."))
     })
     .await
     .map_err(|_| ApiError::new("http", "The request failed inside the app."))?
 }
 
-/// The Dogged installed on this computer: its address and API token, so the desktop app needs no pasting.
+/// The Goggins installed on this computer: its address and API token, so the desktop app needs no pasting.
 /// Fails on the phone, where both are entered in Settings.
 #[tauri::command]
 async fn local_daemon() -> Result<Value, String> {
     tauri::async_runtime::spawn_blocking(|| {
-        let program = dogged_program().ok_or("Dogged is not installed on this computer.")?;
+        let program = goggins_program().ok_or("Goggins is not installed on this computer.")?;
         let out = std::process::Command::new(program)
             .arg("token")
             // The AppImage points these at its bundled libraries, which host binaries must not load.
             .env_remove("LD_LIBRARY_PATH")
             .env_remove("LD_PRELOAD")
             .output()
-            .map_err(|e| format!("running dogged token: {e}"))?;
+            .map_err(|e| format!("running goggins token: {e}"))?;
         let token = String::from_utf8_lossy(&out.stdout).trim().to_owned();
         if !out.status.success() || token.is_empty() {
             return Err(String::from_utf8_lossy(&out.stderr).trim().to_owned());
         }
         // The same variable the daemon and the CLI read.
-        let addr = std::env::var("DOGGED_ADDR").ok().filter(|a| !a.is_empty());
+        let addr = std::env::var("GOGGINS_ADDR").ok().filter(|a| !a.is_empty());
         let url = format!("http://{}", addr.as_deref().unwrap_or("127.0.0.1:7717"));
         Ok(serde_json::json!({ "token": token, "url": url }))
     })
@@ -232,19 +232,19 @@ async fn local_daemon() -> Result<Value, String> {
     .map_err(|e| e.to_string())?
 }
 
-/// `dogged` on PATH, else where `cargo install --root ~/.local` puts it; never this app's own binary,
-/// which is also called dogged and sits on the AppImage's PATH.
-fn dogged_program() -> Option<std::path::PathBuf> {
+/// `goggins` on PATH, else where `cargo install --root ~/.local` puts it; never this app's own binary,
+/// which is also called goggins and sits on the AppImage's PATH.
+fn goggins_program() -> Option<std::path::PathBuf> {
     let path = std::env::var_os("PATH").unwrap_or_default();
     let home = std::env::var_os("HOME").map(|h| std::path::Path::new(&h).join(".local/bin"));
     let own = std::env::current_exe().and_then(std::fs::canonicalize).ok();
     std::env::split_paths(&path)
         .chain(home)
-        .map(|dir| dir.join("dogged"))
+        .map(|dir| dir.join("goggins"))
         .find(|p| p.is_file() && std::fs::canonicalize(p).ok() != own)
 }
 
-/// Show the window in front, as when the person called Dogged from elsewhere.
+/// Show the window in front, as when the person called Goggins from elsewhere.
 #[cfg(not(target_os = "android"))]
 fn bring_forward(app: &tauri::AppHandle) {
     use tauri::Manager;
@@ -298,12 +298,12 @@ pub fn run() {
             shortcuts::shortcuts_bind,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Dogged application");
+        .expect("error while running Goggins application");
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{dogged_program, validate_url, ApiError};
+    use super::{goggins_program, validate_url, ApiError};
 
     #[test]
     fn http_errors_carry_the_daemon_sentence_and_status() {
@@ -317,11 +317,11 @@ mod tests {
         assert!(validate_url("http://127.0.0.1:7717", "/ask").is_ok());
         assert!(validate_url("http://127.0.0.1:8080/", "/jobs/1?wait=25").is_ok());
         assert!(validate_url("http://localhost:7717", "/ask").is_ok());
-        assert!(validate_url("https://dogged.tail1234.ts.net", "/ask").is_ok());
+        assert!(validate_url("https://goggins.tail1234.ts.net", "/ask").is_ok());
         assert!(validate_url("https://box.ts.net:8443/", "/jobs/abc?wait=25").is_ok());
 
         assert!(validate_url("https://127.0.0.1:7717", "/ask").is_err());
-        assert!(validate_url("http://dogged.tail1234.ts.net", "/ask").is_err());
+        assert!(validate_url("http://goggins.tail1234.ts.net", "/ask").is_err());
         assert!(validate_url("https://ts.net", "/ask").is_err());
         assert!(validate_url("https://.ts.net", "/ask").is_err());
         assert!(validate_url("https://evil.com", "/ask").is_err());
@@ -335,19 +335,19 @@ mod tests {
     fn the_daemon_search_skips_this_binary() {
         let own = std::env::current_exe().unwrap();
         let dir = tempfile_dir();
-        std::fs::copy(&own, dir.join("dogged")).unwrap();
+        std::fs::copy(&own, dir.join("goggins")).unwrap();
         let other = dir.join("other");
         std::fs::create_dir_all(&other).unwrap();
-        std::os::unix::fs::symlink(&own, other.join("dogged")).unwrap();
+        std::os::unix::fs::symlink(&own, other.join("goggins")).unwrap();
         // This binary, reached by a symlink, is skipped; a real other file is found.
         std::env::set_var("PATH", std::env::join_paths([other.clone(), dir.clone()]).unwrap());
         std::env::set_var("HOME", &dir);
-        assert_eq!(dogged_program(), Some(dir.join("dogged")));
+        assert_eq!(goggins_program(), Some(dir.join("goggins")));
         std::fs::remove_dir_all(dir).unwrap();
     }
 
     fn tempfile_dir() -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("dogged-app-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("goggins-app-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         dir
     }

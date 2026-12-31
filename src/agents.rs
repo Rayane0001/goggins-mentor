@@ -72,7 +72,7 @@ pub(crate) fn egress_hosts(subscription: &str) -> Vec<String> {
         &["*.googleapis.com", "*.google.com", "*.gstatic.com"]
     };
     let mut hosts: Vec<String> = base.iter().map(|s| (*s).to_owned()).collect();
-    if let Ok(extra) = std::env::var("DOGGED_EGRESS_ALLOWLIST") {
+    if let Ok(extra) = std::env::var("GOGGINS_EGRESS_ALLOWLIST") {
         for item in extra.split(',').map(str::trim).filter(|s| !s.is_empty()) {
             hosts.push(item.to_owned());
         }
@@ -147,7 +147,7 @@ fn run_agy(
     let out = sandbox::run_with(
         p,
         &Launch {
-            program: program("DOGGED_AGY", "agy"),
+            program: program("GOGGINS_AGY", "agy"),
             args: vec![
                 "-p".into(),
                 prompt,
@@ -208,7 +208,7 @@ pub(crate) fn claude_launch(
         args.extend(["--permission-mode".into(), "bypassPermissions".into()]);
     }
     Launch {
-        program: program("DOGGED_CLAUDE", "claude"),
+        program: program("GOGGINS_CLAUDE", "claude"),
         args,
         timeout,
         extra_ro: ssl_cert_ro(),

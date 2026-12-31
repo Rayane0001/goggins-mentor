@@ -54,47 +54,47 @@ pub(super) fn label(tool: &str, params: &Value, memory_root: &Path) -> String {
     truncate(text)
 }
 
-/// A shell line in the user's words: its Dogged command when one is chained in, else its first command.
+/// A shell line in the user's words: its Goggins command when one is chained in, else its first command.
 pub(super) fn command_label(line: &str) -> String {
     let mut parts = line
         .split(['&', '|', ';'])
         .map(str::trim)
         .filter(|p| !p.is_empty());
     let first = parts.clone().next().unwrap_or(line);
-    let cmd = parts.find(|p| p.starts_with("dogged ")).unwrap_or(first);
+    let cmd = parts.find(|p| p.starts_with("goggins ")).unwrap_or(first);
     let rest = |prefix: &str| {
         cmd.strip_prefix(prefix)
             .map(|r| r.trim().trim_matches(['"', '\'']))
     };
-    if let Some(q) = rest("dogged search ") {
+    if let Some(q) = rest("goggins search ") {
         format!("Searching memory for {q}")
-    } else if let Some(e) = rest("dogged related ") {
+    } else if let Some(e) = rest("goggins related ") {
         format!("Looking at what is linked to {e}")
-    } else if cmd.starts_with("dogged facts") {
+    } else if cmd.starts_with("goggins facts") {
         "Checking accountability and patterns".into()
-    } else if let Some(q) = rest("dogged scout ") {
+    } else if let Some(q) = rest("goggins scout ") {
         format!("Searching the web: {q}")
-    } else if cmd.starts_with("dogged screen") {
+    } else if cmd.starts_with("goggins screen") {
         "Looking at your screen".into()
-    } else if cmd.starts_with("dogged triage-set") {
+    } else if cmd.starts_with("goggins triage-set") {
         "Triaging incoming items".into()
-    } else if cmd.starts_with("dogged notify") {
+    } else if cmd.starts_with("goggins notify") {
         "Sending a notification".into()
-    } else if cmd.starts_with("dogged schedule add") {
+    } else if cmd.starts_with("goggins schedule add") {
         "Setting up a schedule".into()
-    } else if cmd.starts_with("dogged schedule") {
+    } else if cmd.starts_with("goggins schedule") {
         "Checking the schedules".into()
-    } else if cmd.starts_with("dogged call") {
+    } else if cmd.starts_with("goggins call") {
         "Calling you".into()
-    } else if cmd.starts_with("dogged email-self") {
+    } else if cmd.starts_with("goggins email-self") {
         "Sending you an email".into()
-    } else if cmd.starts_with("dogged skill list") {
+    } else if cmd.starts_with("goggins skill list") {
         "Listing skills".into()
-    } else if let Some(rest_s) = rest("dogged skill run ") {
+    } else if let Some(rest_s) = rest("goggins skill run ") {
         format!("Running skill {rest_s}")
-    } else if let Some(need) = rest("dogged build ") {
+    } else if let Some(need) = rest("goggins build ") {
         format!("Building {need}")
-    } else if cmd.starts_with("dogged strategist") {
+    } else if cmd.starts_with("goggins strategist") {
         "Thinking it through in depth".into()
     } else {
         format!("Running {cmd}")

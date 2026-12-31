@@ -1,7 +1,7 @@
 {
-  "productName": "Dogged",
-  "version": "0.2.0",
-  "identifier": "dev.rayane.dogged",
+  "productName": "Goggins Mentor",
+  "version": "0.3.0",
+  "identifier": "dev.rayane.goggins",
   "build": {
     "frontendDist": "../src"
   },
@@ -9,7 +9,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Dogged",
+        "title": "Goggins Mentor",
         "width": 1180,
         "height": 780,
         "minWidth": 360,

@@ -2,7 +2,7 @@ use std::fs::{self, File};
 use std::process::Command;
 use std::time::{Duration, SystemTime};
 
-use dogged::{index, memory, paths::Paths};
+use goggins::{index, memory, paths::Paths};
 use tempfile::TempDir;
 
 fn setup() -> (TempDir, Paths) {
@@ -142,16 +142,16 @@ fn archive_is_indexed_and_cli_works() {
     )
     .unwrap();
 
-    let bin = env!("CARGO_BIN_EXE_dogged");
+    let bin = env!("CARGO_BIN_EXE_goggins");
     let idx_out = Command::new(bin)
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
         .arg("index")
         .output()
         .unwrap();
     assert!(
         idx_out.status.success(),
-        "dogged index failed: {}",
+        "goggins index failed: {}",
         String::from_utf8_lossy(&idx_out.stderr)
     );
 
@@ -160,14 +160,14 @@ fn archive_is_indexed_and_cli_works() {
     assert_eq!(arch[0].path, "archive/old.md");
 
     let search_out = Command::new(bin)
-        .env("DOGGED_DATA", &p.data)
-        .env("DOGGED_CREDS", &p.creds)
+        .env("GOGGINS_DATA", &p.data)
+        .env("GOGGINS_CREDS", &p.creds)
         .args(["search", "deep", "work"])
         .output()
         .unwrap();
     assert!(
         search_out.status.success(),
-        "dogged search failed: {}",
+        "goggins search failed: {}",
         String::from_utf8_lossy(&search_out.stderr)
     );
     let stdout = String::from_utf8_lossy(&search_out.stdout);

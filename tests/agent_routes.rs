@@ -4,7 +4,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::process::Command;
 
 use axum::http::StatusCode;
-use dogged::serve;
+use goggins::serve;
 use serde_json::json;
 
 mod common;
@@ -169,7 +169,7 @@ async fn screen_route_captures_into_ignored_memory_and_the_task_end_removes_it()
     let use_spectacle = |body: &str| {
         fs::write(&spectacle, body).unwrap();
         fs::set_permissions(&spectacle, Permissions::from_mode(0o755)).unwrap();
-        unsafe { std::env::set_var("DOGGED_SPECTACLE", &spectacle) };
+        unsafe { std::env::set_var("GOGGINS_SPECTACLE", &spectacle) };
     };
 
     // spectacle -b -n -f -o <file>

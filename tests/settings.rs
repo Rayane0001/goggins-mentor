@@ -1,5 +1,5 @@
-use dogged::db::Db;
-use dogged::settings::{self, Catalog, Settings};
+use goggins::db::Db;
+use goggins::settings::{self, Catalog, Settings};
 use serde_json::{Value, json};
 
 fn claude_discovered() -> Vec<settings::DiscoveredModel> {

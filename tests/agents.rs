@@ -6,14 +6,14 @@ use std::process::Command;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Mutex, MutexGuard};
 
-use dogged::agents;
-use dogged::api::{self, AppState};
-use dogged::coordinator;
-use dogged::db::Db;
-use dogged::live::Registry;
-use dogged::memory;
-use dogged::paths::Paths;
-use dogged::settings::Engine;
+use goggins::agents;
+use goggins::api::{self, AppState};
+use goggins::coordinator;
+use goggins::db::Db;
+use goggins::live::Registry;
+use goggins::memory;
+use goggins::paths::Paths;
+use goggins::settings::Engine;
 use tempfile::TempDir;
 
 /// The cancel flag of a run nobody stops.
@@ -98,14 +98,14 @@ fn scout_has_no_memory() {
         dir.path(),
         "fake-agy.sh",
         r#"
-if cat core.md >/dev/null 2>&1 || cat "$DOGGED_DATA/memory/core.md" >/dev/null 2>&1; then
+if cat core.md >/dev/null 2>&1 || cat "$GOGGINS_DATA/memory/core.md" >/dev/null 2>&1; then
     echo "LEAKED"
     exit 0
 fi
 printf 'clean pwd=%s\n' "$(pwd)"
 "#,
     );
-    let _env = EnvGuard::set(&[("DOGGED_AGY", agy.to_str().unwrap())]);
+    let _env = EnvGuard::set(&[("GOGGINS_AGY", agy.to_str().unwrap())]);
 
     let (engine, ans) = agents::scout(&p, &db, "latest rust release", &NOT_STOPPED)
         .unwrap()
@@ -134,8 +134,8 @@ fn dossier_outside_memory_is_refused() {
     );
     let agy = write_script(dir.path(), "fake-agy.sh", "echo SHOULD_NOT_RUN");
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
     ]);
 
     for bad in ["../x.md", "/etc/passwd", "dossiers/escape.md"] {
@@ -162,8 +162,8 @@ fn quota_falls_back_and_cools_down() {
         &format!("{PARSE_AGY_ARGS}\nprintf 'from %s\\n' \"$MODEL\""),
     );
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
     ]);
 
     let first = agents::strategist(&p, &db, "dossiers/q.md", &NOT_STOPPED)
@@ -207,8 +207,8 @@ fn other_failure_falls_back_without_cooldown() {
         &format!("{PARSE_AGY_ARGS}\nprintf 'from %s\\n' \"$MODEL\""),
     );
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
     ]);
 
     let first = agents::strategist(&p, &db, "dossiers/q.md", &NOT_STOPPED)
@@ -253,7 +253,7 @@ case "$MODEL" in
     claude-opus-5-5-high) echo "agy-opus-boom" >&2; exit 1 ;;
     gemini-4-hydrogen-xhigh) echo "agy-hydrogen-boom" >&2; exit 1 ;;
     gemini-4-hydrogen-high)
-        err=$(dogged strategist dossiers/q.md 2>&1)
+        err=$(goggins strategist dossiers/q.md 2>&1)
         code=$?
         jq -nc --arg r "tool_exit=$code err=$err" '{{event:"result",result:{{status:"SUCCESS",response:$r}}}}'
         ;;
@@ -275,9 +275,9 @@ esac"#
     });
 
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
-        ("DOGGED_ADDR", &addr.to_string()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_ADDR", &addr.to_string()),
     ]);
 
     let err = agents::strategist(&p, &db, "dossiers/q.md", &NOT_STOPPED)
@@ -294,7 +294,7 @@ esac"#
         assert!(err.contains(needle), "missing {needle:?} in {err}");
     }
 
-    // End-to-end Coordinator task calls `dogged strategist`, gets non-zero exit + all failures,
+    // End-to-end Coordinator task calls `goggins strategist`, gets non-zero exit + all failures,
     // and still completes its own task.
     let task_id = state.db().create_task("hard decision", None, None).unwrap();
     let task_token = state.db().set_running(&task_id).unwrap();
@@ -360,8 +360,8 @@ printf 'model=%s | head=%s | tail=%s\n' "$MODEL" "$(printf '%s' "$PROMPT" | head
         ),
     );
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
     ]);
 
     // Engine 1: claude opus receives roles/strategist.md as --system-prompt.
@@ -423,20 +423,20 @@ fn cli_scout_and_strategist_paths() {
     });
 
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
     ]);
 
     let task_id = state.db().create_task("cli check", None, None).unwrap();
     let task_token = state.db().set_running(&task_id).unwrap();
 
     let run_cli = |args: &[&str]| {
-        Command::new(env!("CARGO_BIN_EXE_dogged"))
+        Command::new(env!("CARGO_BIN_EXE_goggins"))
             .args(args)
-            .env("DOGGED_DATA", &p.data)
-            .env("DOGGED_CREDS", &p.creds)
-            .env("DOGGED_ADDR", addr.to_string())
-            .env("DOGGED_TASK_TOKEN", &task_token)
+            .env("GOGGINS_DATA", &p.data)
+            .env("GOGGINS_CREDS", &p.creds)
+            .env("GOGGINS_ADDR", addr.to_string())
+            .env("GOGGINS_TASK_TOKEN", &task_token)
             .output()
             .unwrap()
     };
@@ -512,8 +512,8 @@ printf '{"is_error":false,"result":"model=%s effort=%s"}\n' "$MODEL" "$EFFORT"
         &format!("{PARSE_AGY_ARGS}\nprintf 'model=%s\\n' \"$MODEL\""),
     );
     let _env = EnvGuard::set(&[
-        ("DOGGED_CLAUDE", claude.to_str().unwrap()),
-        ("DOGGED_AGY", agy.to_str().unwrap()),
+        ("GOGGINS_CLAUDE", claude.to_str().unwrap()),
+        ("GOGGINS_AGY", agy.to_str().unwrap()),
     ]);
     let engine = |subscription: &str, model: &str, effort: Option<&str>| Engine {
         subscription: subscription.into(),

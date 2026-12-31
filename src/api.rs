@@ -245,10 +245,10 @@ async fn undo(State(s): State<AppState>, Path(commit): Path<String>) -> ApiResul
             Some(memory::Refused::Unknown) => StatusCode::NOT_FOUND,
             Some(_) => StatusCode::CONFLICT,
             None => {
-                eprintln!("dogged undo {commit}: {e:#}");
+                eprintln!("goggins undo {commit}: {e:#}");
                 return ApiError(
                     StatusCode::INTERNAL_SERVER_ERROR,
-                    "Dogged could not undo that change.".into(),
+                    "Goggins could not undo that change.".into(),
                 );
             }
         };

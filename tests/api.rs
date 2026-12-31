@@ -1,7 +1,7 @@
 use std::fs;
 
 use axum::http::StatusCode;
-use dogged::serve;
+use goggins::serve;
 use serde_json::{Value, json};
 
 mod common;
@@ -393,7 +393,7 @@ async fn running_job_shows_its_steps_and_stop_drops_its_changes() {
     assert!(step["input"].is_null(), "the poll carries step details");
     let steps_uri = format!("/jobs/{id}/steps");
     let (_, steps) = send(&state, "GET", &steps_uri, Some(TOKEN), &[], None).await;
-    assert_eq!(steps[0]["input"], "dogged search sleep");
+    assert_eq!(steps[0]["input"], "goggins search sleep");
 
     let stop = format!("/jobs/{id}/stop");
     let (status, _) = send(&state, "POST", &stop, Some(TOKEN), &[], None).await;
@@ -402,7 +402,7 @@ async fn running_job_shows_its_steps_and_stop_drops_its_changes() {
     let job = wait(&state, &id).await;
     assert!(started.elapsed().as_secs() < 5, "stop must kill the run");
     assert_eq!(job["status"], "failed", "{job}");
-    assert_eq!(job["failure"], dogged::coordinator::STOPPED);
+    assert_eq!(job["failure"], goggins::coordinator::STOPPED);
     assert!(job["live"].is_null());
     assert_eq!(job["work"], "Searched 1 time");
     let (_, steps) = send(&state, "GET", &steps_uri, Some(TOKEN), &[], None).await;

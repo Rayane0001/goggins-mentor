@@ -578,40 +578,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dogged"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "axum",
- "base64 0.22.1",
- "clap",
- "futures-core",
- "graphify-analyze",
- "graphify-cluster",
- "graphify-core",
- "learn-voice",
- "libc",
- "ort",
- "quick-xml",
- "regex",
- "reqwest",
- "rusqlite",
- "rustls",
- "rustls-native-certs",
- "rustls-pki-types",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "tokio",
- "tokio-rustls",
- "toml",
- "tower",
- "uuid",
- "walkdir",
-]
-
-[[package]]
 name = "dunce"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -840,6 +806,40 @@ name = "glob"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
+
+[[package]]
+name = "goggins"
+version = "0.3.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "base64 0.22.1",
+ "clap",
+ "futures-core",
+ "graphify-analyze",
+ "graphify-cluster",
+ "graphify-core",
+ "learn-voice",
+ "libc",
+ "ort",
+ "quick-xml",
+ "regex",
+ "reqwest",
+ "rusqlite",
+ "rustls",
+ "rustls-native-certs",
+ "rustls-pki-types",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "tokio",
+ "tokio-rustls",
+ "toml",
+ "tower",
+ "uuid",
+ "walkdir",
+]
 
 [[package]]
 name = "graphify-analyze"

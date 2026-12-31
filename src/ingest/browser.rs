@@ -116,7 +116,7 @@ fn scan_profile_roots(roots: &[PathBuf], filename: &str) -> Vec<PathBuf> {
 
 /// Copy a SQLite file and any `-wal`/`-shm` sidecars into a temp dir so live locks never fail.
 pub(crate) fn copy_sqlite_snapshot(db_path: &Path) -> anyhow::Result<(TempDirGuard, PathBuf)> {
-    let guard = TempDirGuard::create("dogged-sqlite")?;
+    let guard = TempDirGuard::create("goggins-sqlite")?;
     let name = db_path
         .file_name()
         .and_then(|s| s.to_str())

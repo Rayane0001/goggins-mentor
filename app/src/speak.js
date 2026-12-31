@@ -58,7 +58,7 @@ export function unlockAudio() {
   restAudio();
 }
 
-/** A short tone: rising when Dogged starts listening, falling when it was told to stop. */
+/** A short tone: rising when Goggins starts listening, falling when it was told to stop. */
 export function chime(up = true) {
   unlockAudio();
   const t = ctx.currentTime;

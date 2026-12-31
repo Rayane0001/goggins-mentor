@@ -102,7 +102,7 @@ fn redact<'a>(
             out.reserve(line.len());
         }
         out.push_str(&line[last..m.start()]);
-        out.push_str(&format!("[removed by Dogged: {kind}]"));
+        out.push_str(&format!("[removed by Goggins: {kind}]"));
         last = m.end();
         removed.push((line_no, kind));
     }
@@ -163,11 +163,11 @@ mod tests {
     #[test]
     fn card_number_luhn_valid_is_scrubbed() {
         let (out, removed) = scrub("card: 4111 1111 1111 1111\n");
-        assert_eq!(out, "card: [removed by Dogged: card number]\n");
+        assert_eq!(out, "card: [removed by Goggins: card number]\n");
         assert_eq!(removed, vec![(1, SecretKind::CardNumber)]);
 
         let (dashes, removed) = scrub("4111-1111-1111-1111");
-        assert_eq!(dashes, "[removed by Dogged: card number]");
+        assert_eq!(dashes, "[removed by Goggins: card number]");
         assert_eq!(removed, vec![(1, SecretKind::CardNumber)]);
     }
 
@@ -182,7 +182,7 @@ mod tests {
     #[test]
     fn iban_valid_is_scrubbed_and_invalid_kept() {
         let (out, removed) = scrub("pay to FR76 3000 6000 0112 3456 7890 189 please\n");
-        assert_eq!(out, "pay to [removed by Dogged: iban] please\n");
+        assert_eq!(out, "pay to [removed by Goggins: iban] please\n");
         assert_eq!(removed, vec![(1, SecretKind::Iban)]);
 
         let bad = "FR76 3000 6000 0112 3456 7890 188\n";
@@ -197,7 +197,7 @@ mod tests {
         let (out, removed) = scrub(input);
         assert_eq!(
             out,
-            "clean line\n[removed by Dogged: password]\n[removed by Dogged: password]\n[removed by Dogged: password]\n[removed by Dogged: password]\n"
+            "clean line\n[removed by Goggins: password]\n[removed by Goggins: password]\n[removed by Goggins: password]\n[removed by Goggins: password]\n"
         );
         assert_eq!(
             removed,

@@ -22,10 +22,10 @@ val keystore = Properties().apply {
 
 android {
     compileSdk = 37
-    namespace = "dev.rayane.dogged"
+    namespace = "dev.rayane.goggins"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "dev.rayane.dogged"
+        applicationId = "dev.rayane.goggins"
         minSdk = 24
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

@@ -26,8 +26,8 @@ export async function loadEngine() {
   saved = set.value ?? null;
   const err = set.reason ?? cat.reason;
   engineStatus(!err || PAIRING_KINDS.includes(err.kind) ? ''
-    : saved ? 'Dogged could not list the models right now, so the model cannot be changed. Open the chat again to retry.'
-    : `Dogged could not read its engine settings: ${err.message}`);
+    : saved ? 'Goggins could not list the models right now, so the model cannot be changed. Open the chat again to retry.'
+    : `Goggins could not read its engine settings: ${err.message}`);
   renderEngine();
 }
 
@@ -46,7 +46,7 @@ export function renderEngine() {
     return field;
   };
   const value = `${engine.subscription}|${model}`;
-  $('engine').replaceChildren(pick('engine-model', 'Model', 'The model Dogged answers with in every chat. Fallbacks are in Agents.', value,
+  $('engine').replaceChildren(pick('engine-model', 'Model', 'The model Goggins answers with in every chat. Fallbacks are in Agents.', value,
     catalog ? subs.map((s) => [s.label, modelsOf(s).map((m) => [`${s.id}|${m.id}`, m.label])]) : [[value, model]],
     (v) => { const [id, m] = v.split('|'); setEngine(joinEngine(subscription(id), m, effort)); }));
   if (efforts.length) {

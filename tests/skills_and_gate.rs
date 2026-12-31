@@ -1,13 +1,13 @@
 use std::fs;
 
 use axum::http::StatusCode;
-use dogged::api::AppState;
-use dogged::creds;
-use dogged::db::Db;
-use dogged::gate::{self, Sensitivity, SkillManifest};
-use dogged::memory;
-use dogged::paths::Paths;
-use dogged::skills::{self, SkillRunResult};
+use goggins::api::AppState;
+use goggins::creds;
+use goggins::db::Db;
+use goggins::gate::{self, Sensitivity, SkillManifest};
+use goggins::memory;
+use goggins::paths::Paths;
+use goggins::skills::{self, SkillRunResult};
 use serde_json::json;
 use tempfile::TempDir;
 
@@ -68,7 +68,7 @@ credentials = ["feed-key"]
 sensitivity = "none"
 read_only = true
 "#,
-        r#"printf 'arg=%s feed=%s api=%s' "$1" "$DOGGED_SECRET_FEED_KEY" "$DOGGED_SECRET_API_TOKEN""#,
+        r#"printf 'arg=%s feed=%s api=%s' "$1" "$GOGGINS_SECRET_FEED_KEY" "$GOGGINS_SECRET_API_TOKEN""#,
     );
 
     let res = skills::run_through_gate(&p, &db, None, "reader", &["hi".into()]).unwrap();

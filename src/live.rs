@@ -133,7 +133,7 @@ impl Registry {
         self.with(|m| m.get(id).and_then(|l| l.conversation.clone()))
     }
 
-    /// Add words of Dogged's own to a request's steps.
+    /// Add words of Goggins's own to a request's steps.
     pub fn note(&self, id: &str, text: &str) {
         self.with(|m| {
             if let Some(live) = m.get_mut(id) {

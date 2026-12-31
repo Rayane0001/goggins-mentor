@@ -8,7 +8,7 @@ pub(super) fn bad_gateway(m: String) -> ApiError {
 
 /// Run the agy CLI outside the sandbox for a read-only report, killed after `secs`.
 pub(super) async fn agy(args: &[&str], secs: u64) -> ApiResult<std::process::Output> {
-    let run = tokio::process::Command::new(agents::program("DOGGED_AGY", "agy"))
+    let run = tokio::process::Command::new(agents::program("GOGGINS_AGY", "agy"))
         .args(args)
         .current_dir(std::env::temp_dir())
         .stdin(std::process::Stdio::null())
@@ -35,7 +35,7 @@ pub(super) async fn usage() -> ApiResult<Json<Value>> {
 /// Query Claude Code's live model and effort catalog via `stream-json` `initialize` control request.
 pub(super) async fn claude_models() -> Result<Vec<settings::DiscoveredModel>, String> {
     use tokio::io::AsyncWriteExt;
-    let mut child = tokio::process::Command::new(agents::program("DOGGED_CLAUDE", "claude"))
+    let mut child = tokio::process::Command::new(agents::program("GOGGINS_CLAUDE", "claude"))
         .args([
             "-p",
             "--verbose",
@@ -100,7 +100,7 @@ pub(super) async fn load_catalog() -> ApiResult<Catalog> {
     };
     if agy_models.is_empty() && claude_list.is_empty() {
         return Err(bad_gateway(
-            "Dogged could not get the model list from agy or claude. Check that at least one CLI is signed in on your computer, then try again.".into(),
+            "Goggins could not get the model list from agy or claude. Check that at least one CLI is signed in on your computer, then try again.".into(),
         ));
     }
     Ok(settings::catalog(agy_models, claude_list))

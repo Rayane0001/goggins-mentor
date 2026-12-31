@@ -2,11 +2,11 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use dogged::api::{self, AppState};
-use dogged::coordinator;
-use dogged::memory;
-use dogged::paths::Paths;
-use dogged::sandbox::{self, Launch, NetworkPolicy};
+use goggins::api::{self, AppState};
+use goggins::coordinator;
+use goggins::memory;
+use goggins::paths::Paths;
+use goggins::sandbox::{self, Launch, NetworkPolicy};
 
 #[test]
 #[ignore]
@@ -22,7 +22,7 @@ fn e2e_answers_from_memory() {
     .unwrap();
     memory::commit(&p, "seed core.md").unwrap();
 
-    let out = coordinator::handle(&p, "What is my five-year goal?", None, None, "e2e-1", "", &dogged::live::Registry::default()).unwrap();
+    let out = coordinator::handle(&p, "What is my five-year goal?", None, None, "e2e-1", "", &goggins::live::Registry::default()).unwrap();
     assert!(
         out.failure.is_none(),
         "coordinator failed: {:?}, answer: {:?}",
@@ -72,7 +72,7 @@ fn e2e_no_plugins_inside() {
 #[test]
 #[ignore]
 fn e2e_opus_only_when_complex() {
-    let _ = env!("CARGO_BIN_EXE_dogged");
+    let _ = env!("CARGO_BIN_EXE_goggins");
     let dir = tempfile::tempdir().unwrap();
     let p = Paths::at(&dir.path().join("data"), &dir.path().join("creds"));
     memory::init(&p).unwrap();
@@ -98,13 +98,13 @@ fn e2e_opus_only_when_complex() {
             .unwrap();
     });
 
-    let prev_addr = std::env::var_os("DOGGED_ADDR");
-    unsafe { std::env::set_var("DOGGED_ADDR", addr.to_string()) };
+    let prev_addr = std::env::var_os("GOGGINS_ADDR");
+    unsafe { std::env::set_var("GOGGINS_ADDR", addr.to_string()) };
 
     let run = |req: &str| {
         let id = state.db().create_task(req, None, None).unwrap();
         let tok = state.db().set_running(&id).unwrap();
-        let out = coordinator::handle(&p, req, None, None, &id, &tok, &dogged::live::Registry::default()).unwrap();
+        let out = coordinator::handle(&p, req, None, None, &id, &tok, &goggins::live::Registry::default()).unwrap();
         state
             .db()
             .finish(&id, out.answer.as_deref(), out.failure.as_deref())
@@ -126,8 +126,8 @@ fn e2e_opus_only_when_complex() {
 
     unsafe {
         match prev_addr {
-            Some(v) => std::env::set_var("DOGGED_ADDR", v),
-            None => std::env::remove_var("DOGGED_ADDR"),
+            Some(v) => std::env::set_var("GOGGINS_ADDR", v),
+            None => std::env::remove_var("GOGGINS_ADDR"),
         }
     }
     server.abort();
