@@ -1,6 +1,6 @@
 [package]
 name = "goggins"
-version = "0.3.0"
+version = "0.3.1"
 description = "Goggins Mentor desktop and Android client"
 edition = "2021"
 license = "AGPL-3.0-only"

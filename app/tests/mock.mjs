@@ -107,7 +107,7 @@ export function mockTauri() {
       }
       return { today, items: window.__commitments };
     }
-    if (p === '/usage') return [{ name: 'agy', buckets: [{ window: '5h', reset_time: new Date().toISOString(), remaining_fraction: 0.62 }, { window: 'weekly', remaining_fraction: 1 }] }];
+    if (p === '/usage') return window.__noAgy ? [] : [{ name: 'agy', buckets: [{ window: '5h', reset_time: new Date().toISOString(), remaining_fraction: 0.62 }, { window: 'weekly', remaining_fraction: 1 }] }];
     if (p === '/memory') return ['commitments.md', 'core.md', 'journal/2025-12-27.md', 'journal/2025-12-28.md', 'people/a-very-long-folder-name/someone-with-a-long-name.md'];
     if (p.startsWith('/memory/')) return '# Core\n\n- Wake at 5.\n- **No** excuses, `ever`.\n\nA paragraph of text, see [[commitments]] and [[people/a-very-long-folder-name/someone-with-a-long-name|Someone]], not `[[code]]`.';
     if (p === '/catalog') {

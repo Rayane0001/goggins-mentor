@@ -53,7 +53,7 @@ The Android app talks only to your own computer, through your private [Tailscale
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph apps [Your devices]
     D[Desktop app]
     A[Android app]

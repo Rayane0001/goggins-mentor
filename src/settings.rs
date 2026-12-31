@@ -3,6 +3,8 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::agents;
+
 /// One engine of a role's chain: a subscription CLI and the model it runs.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Engine {
@@ -40,12 +42,24 @@ pub struct RoleSpec {
     pub subscriptions: &'static [&'static str],
     pub max_chain: usize,
     #[serde(skip)]
-    default: &'static [(&'static str, &'static str, Option<&'static str>)],
+    default: &'static [DefaultEngine],
 }
+
+/// Subscription, model, effort.
+type DefaultEngine = (&'static str, &'static str, Option<&'static str>);
+const CLAUDE: DefaultEngine = ("claude", "opus", Some("high"));
 
 impl RoleSpec {
     pub fn default_chain(&self) -> Vec<Engine> {
-        self.default
+        // Most defaults run on agy, and would fail the first message of someone who has only Claude Code.
+        let default = if !agents::installed("GOGGINS_AGY", "agy")
+            && agents::installed("GOGGINS_CLAUDE", "claude")
+        {
+            &[CLAUDE]
+        } else {
+            self.default
+        };
+        default
             .iter()
             .map(|&(subscription, model, effort)| Engine {
                 subscription: subscription.into(),
@@ -77,7 +91,7 @@ pub static ROLES: [RoleSpec; 4] = [
         subscriptions: &["agy", "claude"],
         max_chain: 3,
         default: &[
-            ("claude", "opus", Some("high")),
+            CLAUDE,
             ("agy", "claude-opus-5-5-high", None),
             ("agy", "gemini-4-hydrogen-xhigh", None),
         ],

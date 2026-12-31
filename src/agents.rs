@@ -51,6 +51,10 @@ pub(crate) fn program(env: &str, default: &str) -> PathBuf {
     }
 }
 
+pub(crate) fn installed(env: &str, default: &str) -> bool {
+    sandbox::resolve_program(&program(env, default)).is_ok()
+}
+
 pub(crate) fn ssl_cert_ro() -> Vec<PathBuf> {
     std::env::var_os("SSL_CERT_FILE")
         .filter(|v| !v.is_empty())

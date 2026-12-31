@@ -123,7 +123,7 @@ fn push_env(args: &mut Vec<String>, key: &str, val: &str) {
     args.push(val.into());
 }
 
-fn resolve_program(program: &Path) -> anyhow::Result<PathBuf> {
+pub(crate) fn resolve_program(program: &Path) -> anyhow::Result<PathBuf> {
     let candidate = if program.components().count() == 1 && !program.is_absolute() {
         let path_var = std::env::var_os("PATH").context("PATH is not set")?;
         std::env::split_paths(&path_var)

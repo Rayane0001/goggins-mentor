@@ -25,6 +25,14 @@ await Promise.all(VIEWPORTS.map(async (vp) => {
     assert(!/Invalid/.test(text) && /weekly left$/m.test(text) && /5 hours left · resets/.test(text), text);
   });
 
+  await check(g, 'today: no quota card without agy', async () => {
+    await page.evaluate(() => { window.__noAgy = true; });
+    await go('chat');
+    await go('today');
+    await page.locator('#quota').waitFor({ state: 'hidden', ...T });
+    assert(!await page.getByRole('heading', { name: 'Subscription' }).isVisible(), 'the empty card shows');
+  });
+
   await go('chat');
   await check(g, 'a table renders as one and scrolls inside its message', async () => {
     await send('Réveil à 6 h');

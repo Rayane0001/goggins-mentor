@@ -21,7 +21,11 @@ pub(super) async fn agy(args: &[&str], secs: u64) -> ApiResult<std::process::Out
 }
 
 /// The agy subscription quota groups, as reported by `agy -p /usage`.
+/// Empty when agy is not installed.
 pub(super) async fn usage() -> ApiResult<Json<Value>> {
+    if !agents::installed("GOGGINS_AGY", "agy") {
+        return Ok(Json(Value::Array(Vec::new())));
+    }
     let out = agy(&["-p", "/usage", "--output-format", "json"], 75).await?;
     let stderr = String::from_utf8_lossy(&out.stderr);
     let report: Value = serde_json::from_slice(&out.stdout)

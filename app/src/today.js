@@ -122,6 +122,7 @@ async function loadQuota() {
   box.append(el('span', 'm-status', 'Checking agy…'));
   try {
     const groups = await api('GET', '/usage');
+    box.closest('.card').hidden = !groups.length;
     const list = el('dl', 'm-metrics');
     for (const g of groups) {
       for (const b of g.buckets) {
@@ -137,6 +138,7 @@ async function loadQuota() {
     }
     box.replaceChildren(list);
   } catch (err) {
+    box.closest('.card').hidden = false;
     showError(box, err);
   }
 }
